@@ -9,7 +9,7 @@
 <meta name="description" content="Cao Lầu FC cung cấp nhân hạt điều Việt Nam W240, W320, W450, hạt vỡ, SSP và hạt rang muối cho bán buôn & xuất khẩu, đóng gói OEM/nhãn riêng. Vietnamese cashew kernels for wholesale and export." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Fraunces:opsz,wght@9..144,600..900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Fraunces:opsz,wght@9..144,600..900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&family=Noto+Sans+Arabic:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
@@ -89,14 +89,14 @@ header.site.scrolled .bar{min-height:66px}
 .logo-link{flex:none;display:block}
 .logo-link img{height:72px;width:auto;transition:height .4s var(--ease)}
 header.site.scrolled .logo-link img{height:54px}
-nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main{display:flex;gap:4px;margin-inline-start:auto}
 nav.main a{position:relative;color:var(--ink);text-decoration:none;font-weight:700;font-size:.97rem;padding:10px 13px;min-height:44px;display:inline-flex;align-items:center}
 nav.main a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:3px;background:var(--yellow);
   transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 nav.main a:hover{color:var(--navy)}
 nav.main a:hover::after{transform:scaleX(1)}
 .header-cta{flex:none;min-height:48px;padding:10px 24px}
-.burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid #cfc9bc;border-radius:6px;
+.burger{display:none;margin-inline-start:auto;width:48px;height:48px;border:1px solid #cfc9bc;border-radius:6px;
   background:transparent;color:var(--navy);place-items:center}
 .burger svg{width:22px;height:22px}
 .mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 24px 24px;background:var(--paper)}
@@ -130,11 +130,11 @@ header.site.menu-open .mobile-nav{display:block}
 @keyframes heroFade{to{opacity:1;transform:none}}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 48px}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.35)}
-.hero-stats .stat{padding:24px 26px 30px;border-left:1px solid rgba(255,255,255,.35)}
-.hero-stats .stat:first-child{border-left:0;padding-left:0}
+.hero-stats .stat{padding:24px 26px 30px;border-inline-start:1px solid rgba(255,255,255,.35)}
+.hero-stats .stat:first-child{border-inline-start:0;padding-inline-start:0}
 .stat .num{font-size:clamp(1.55rem,3.2vw,2.35rem);color:var(--gold-soft);line-height:1.28;padding-block:.06em}
 .stat .lbl{font-size:.92rem;color:rgba(255,255,255,.85);margin-top:4px}
-.hero-cap{position:absolute;right:24px;top:22px;z-index:2;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.85);
+.hero-cap{position:absolute;inset-inline-end:24px;top:22px;z-index:2;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.85);
   background:rgba(10,10,10,.6);padding:5px 12px;border-radius:4px}
 
 /* ---------- marquee ---------- */
@@ -150,8 +150,8 @@ header.site.menu-open .mobile-nav{display:block}
 /* ---------- trust strip ---------- */
 .trust-strip{background:var(--paper);border-bottom:1px solid var(--line)}
 .trust-grid{display:grid;grid-template-columns:repeat(5,1fr)}
-.trust-item{display:flex;align-items:center;gap:14px;padding:26px 22px;border-left:1px solid var(--line)}
-.trust-item:first-child{border-left:0;padding-left:0}
+.trust-item{display:flex;align-items:center;gap:14px;padding:26px 22px;border-inline-start:1px solid var(--line)}
+.trust-item:first-child{border-inline-start:0;padding-inline-start:0}
 .trust-item .ic{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--yellow);
   color:var(--navy);display:grid;place-items:center;background:var(--cream)}
 .trust-item .ic svg{width:22px;height:22px}
@@ -166,16 +166,16 @@ header.site.menu-open .mobile-nav{display:block}
 .chapter:last-of-type{padding-bottom:16px}
 .chapter.rev{grid-template-columns:.95fr 1.05fr}
 .chapter.rev .ch-media{order:2}
-.ch-num{position:absolute;top:6px;right:0;z-index:0;font-size:clamp(6rem,13vw,11rem);font-weight:900;
+.ch-num{position:absolute;top:6px;inset-inline-end:0;z-index:0;font-size:clamp(6rem,13vw,11rem);font-weight:900;
   line-height:1;color:transparent;-webkit-text-stroke:2px var(--tan);opacity:.38;pointer-events:none}
-.chapter.rev .ch-num{right:auto;left:0}
+.chapter.rev .ch-num{inset-inline-end:auto;inset-inline-start:0}
 .ch-media{position:relative;z-index:1;margin-bottom:30px}
 .ch-media .main{border-radius:10px;overflow:hidden}
 .ch-media .main img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
 .ch-media:hover .main img{transform:scale(1.04)}
-.ch-media .inset{position:absolute;bottom:-30px;right:-16px;width:40%;border:6px solid var(--cream);
+.ch-media .inset{position:absolute;bottom:-30px;inset-inline-end:-16px;width:40%;border:6px solid var(--cream);
   border-radius:8px;overflow:hidden;box-shadow:0 12px 28px rgba(17,17,17,.22)}
-.chapter.rev .ch-media .inset{right:auto;left:-16px}
+.chapter.rev .ch-media .inset{inset-inline-end:auto;inset-inline-start:-16px}
 .ch-media .inset img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ch-copy{position:relative;z-index:1}
 .chapter h3{font-size:clamp(1.65rem,3.2vw,2.35rem);text-transform:uppercase;color:var(--navy);
@@ -198,7 +198,7 @@ header.site.menu-open .mobile-nav{display:block}
 .prod-card .ph img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s var(--ease)}
 .prod-card.narrow .ph img{aspect-ratio:16/11.4}
 .prod-card:hover .ph img{transform:scale(1.07)}
-.prod-card .ph .tag{position:absolute;left:16px;bottom:16px;background:rgba(17,17,17,.88);color:#fff;
+.prod-card .ph .tag{position:absolute;inset-inline-start:16px;bottom:16px;background:rgba(17,17,17,.88);color:#fff;
   font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:5px 12px;border-radius:4px}
 .prod-card .body{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
 .prod-card h3{font-size:1.4rem;text-transform:uppercase;color:var(--navy);margin-bottom:12px;line-height:1.32;padding-block:.06em}
@@ -213,7 +213,7 @@ header.site.menu-open .mobile-nav{display:block}
 .spec-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:44px;align-items:start}
 .spec-wrap{border:1px solid #d8d3c8;border-radius:8px;overflow:hidden;background:#fff}
 table.spec{width:100%;border-collapse:collapse;font-size:.97rem}
-table.spec thead th{background:var(--navy);color:#fff;text-align:left;padding:16px 18px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+table.spec thead th{background:var(--navy);color:#fff;text-align:start;padding:16px 18px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
 table.spec tbody td{padding:17px 18px;border-top:1px solid var(--line);vertical-align:middle}
 table.spec tbody tr{transition:background .3s}
 table.spec tbody tr:hover{background:var(--cream)}
@@ -233,12 +233,12 @@ table.spec td.muted{color:var(--muted)}
 
 /* ---------- factory gallery ---------- */
 .factory{background:var(--navy);color:#fff;overflow:hidden}
-.factory .ghost{position:absolute;top:26px;right:0;font-size:clamp(6rem,16vw,13rem);font-weight:900;
+.factory .ghost{position:absolute;top:26px;inset-inline-end:0;font-size:clamp(6rem,16vw,13rem);font-weight:900;
   line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.13);text-transform:uppercase;pointer-events:none;white-space:nowrap}
 .factory-banner{border-radius:10px;overflow:hidden;position:relative;margin-bottom:26px;cursor:zoom-in}
 .factory-banner img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 38%;transition:transform 1s var(--ease)}
 .factory-banner:hover img{transform:scale(1.04)}
-.factory-banner figcaption{position:absolute;left:22px;bottom:22px;background:rgba(10,10,10,.72);color:#fff;
+.factory-banner figcaption{position:absolute;inset-inline-start:22px;bottom:22px;background:rgba(10,10,10,.72);color:#fff;
   font-weight:600;padding:8px 14px;border-radius:4px;font-size:.95rem}
 .gallery{columns:3;column-gap:22px}
 .g-item{break-inside:avoid;margin-bottom:22px;border-radius:8px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--navy2)}
@@ -253,11 +253,11 @@ table.spec td.muted{color:var(--muted)}
 /* ---------- process ---------- */
 .process{background:var(--cream)}
 .step-row{display:grid;grid-template-columns:110px 1fr 220px;gap:30px;align-items:center;padding:30px 10px;
-  border-top:2px solid var(--line);transition:background .45s,padding-left .45s var(--ease)}
+  border-top:2px solid var(--line);transition:background .45s,padding .45s var(--ease)}
 .step-row:last-child{border-bottom:2px solid var(--line)}
 .step-row .no{font-size:3.1rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px var(--tan);
   transition:color .45s,-webkit-text-stroke-color .45s}
-.step-row.active{background:#fff;padding-left:26px;border-radius:8px}
+.step-row.active{background:#fff;padding-inline-start:26px;border-radius:8px}
 .step-row.active .no{color:var(--yellow);-webkit-text-stroke-color:#7d6124}
 .step-row h3{font-size:1.22rem;text-transform:uppercase;color:var(--navy);margin-bottom:6px;line-height:1.34;padding-block:.06em}
 .step-row p{color:var(--muted);max-width:620px}
@@ -271,22 +271,14 @@ table.spec td.muted{color:var(--muted)}
 .reel-rail::-webkit-scrollbar{display:none}
 .reel-rail.dragging{cursor:grabbing;scroll-snap-type:none}
 .reel-card{flex:0 0 272px;scroll-snap-align:start}
-.reel-frame{position:relative;aspect-ratio:9/15.4;background:var(--navy);border-radius:10px;overflow:hidden;
+.reel-frame{position:relative;aspect-ratio:9/16;background:var(--navy);border-radius:10px;overflow:hidden;
   box-shadow:0 6px 18px rgba(17,17,17,.16)}
 .reel-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.reel-facade{position:absolute;inset:0;width:100%;border:0;text-align:left;color:#fff;padding:0;background:none}
-.reel-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.reel-facade:hover img{transform:scale(1.07)}
-.reel-facade .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.42),transparent 34%,transparent 52%,rgba(10,10,10,.92))}
-.reel-facade .fb-tag{position:absolute;top:18px;left:18px;font-size:.72rem;font-weight:900;letter-spacing:.16em;
   text-transform:uppercase;color:#1d2a38;background:var(--yellow);padding:4px 10px;border-radius:4px}
-.reel-facade .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;
   background:rgba(255,255,255,.94);display:grid;place-items:center;transition:transform .4s var(--ease);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.reel-facade:hover .play{transform:translate(-50%,-50%) scale(1.12)}
-.reel-facade .play svg{width:28px;height:28px;color:var(--navy);margin-left:4px}
-.reel-facade .meta{position:absolute;left:20px;right:20px;bottom:20px}
-.reel-facade .r-title{display:block;font-weight:800;font-size:1.06rem;line-height:1.4}
-.reel-facade .r-date{display:block;color:rgba(255,255,255,.78);font-size:.86rem;margin-top:4px}
+.reel-caption{padding:14px 2px 0}
+.reel-caption .r-title{display:block;font-weight:800;font-size:1rem;line-height:1.45;color:var(--navy)}
+.reel-caption .r-date{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
 .reel-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:.92rem;text-decoration:none}
 .reel-link:hover{text-decoration:underline}
 .reels-foot{margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:flex-end}
@@ -323,7 +315,7 @@ table.spec td.muted{color:var(--muted)}
 .about-photo{border-radius:10px;overflow:hidden;position:relative;cursor:zoom-in}
 .about-photo img{width:100%;aspect-ratio:16/10.5;object-fit:cover;transition:transform .8s var(--ease)}
 .about-photo:hover img{transform:scale(1.05)}
-.about-photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(10,10,10,.72);color:#fff;
+.about-photo figcaption{position:absolute;inset-inline-start:18px;bottom:18px;background:rgba(10,10,10,.72);color:#fff;
   font-weight:600;padding:7px 13px;border-radius:4px;font-size:.9rem}
 
 /* ---------- packing ---------- */
@@ -401,7 +393,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.85);padding:76px 0 0;overf
   letter-spacing:0;margin-bottom:48px;padding-block:.1em;font-variation-settings:"opsz" 144}
 .foot-big .accent{color:var(--gold-soft)}
 .foot-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:48px;padding-bottom:48px}
-.foot-logo{background:#fff;display:inline-block;padding:12px 16px;border-radius:8px;margin-bottom:20px}
+.foot-logo{display:inline-block;margin-bottom:20px}
 .foot-logo img{height:108px;width:auto}
 footer p{font-size:.94rem;margin-bottom:8px}
 footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;line-height:1.5}
@@ -412,12 +404,12 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
 .foot-bottom{border-top:1px solid rgba(255,255,255,.2);
   padding:20px 0 calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;font-size:.88rem}
-.float-wa{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+.float-wa{position:fixed;inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   z-index:55;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;
   box-shadow:0 6px 18px rgba(0,0,0,.24);text-decoration:none;transition:transform .35s var(--ease)}
 .float-wa:hover{transform:scale(1.06)}
 .float-wa svg{width:29px;height:29px;color:#fff}
-.back-top{position:fixed;right:22px;z-index:55;width:48px;height:48px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+.back-top{position:fixed;inset-inline-end:22px;z-index:55;width:48px;height:48px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
   bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;
   box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(10px);
@@ -432,14 +424,14 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
 .lightbox figure{max-width:min(1060px,100%);text-align:center}
 .lightbox img{max-height:82svh;width:auto;margin-inline:auto;border-radius:8px;box-shadow:0 24px 56px rgba(0,0,0,.5)}
 .lightbox figcaption{color:#fff;font-weight:700;margin-top:16px}
-.lb-close{position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);
+.lb-close{position:absolute;top:20px;inset-inline-end:20px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);
   background:transparent;color:#fff;font-size:1.4rem;line-height:1}
 .lb-close:hover{background:#fff;color:var(--navy);border-color:#fff}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .trust-grid{grid-template-columns:repeat(3,1fr)}
-  .trust-item:nth-child(4){border-left:0;padding-left:0}
+  .trust-item:nth-child(4){border-inline-start:0;padding-inline-start:0}
   .trust-item:nth-child(n+4){border-top:1px solid var(--line)}
   nav.main,.header-cta{display:none}
   .burger{display:grid}
@@ -454,15 +446,15 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
   .hero-inner{width:calc(100% - 36px);padding-top:120px}
   .hero-stats{grid-template-columns:1fr 1fr}
   .hero-stats .stat{padding:18px 16px 22px}
-  .hero-stats .stat:first-child{padding-left:0}
-  .hero-stats .stat:nth-child(3){border-left:0;border-top:1px solid rgba(255,255,255,.35);padding-left:0}
+  .hero-stats .stat:first-child{padding-inline-start:0}
+  .hero-stats .stat:nth-child(3){border-inline-start:0;border-top:1px solid rgba(255,255,255,.35);padding-inline-start:0}
   .hero-stats .stat:nth-child(4){border-top:1px solid rgba(255,255,255,.35)}
   .prod-card,.prod-card.wide,.prod-card.narrow{grid-column:span 12}
   .about-grid,.pack-grid,.contact-grid,.orchard-inner{grid-template-columns:1fr;gap:40px}
   .chapter,.chapter.rev{grid-template-columns:1fr;gap:40px;padding:44px 0}
   .chapter.rev .ch-media{order:0}
   .ch-num{font-size:5.2rem;opacity:.26}
-  .ch-media .inset,.chapter.rev .ch-media .inset{right:12px;left:auto;width:42%;bottom:-24px}
+  .ch-media .inset,.chapter.rev .ch-media .inset{inset-inline-end:12px;inset-inline-start:auto;width:42%;bottom:-24px}
   .orchard-inner{padding:84px 0}
   .orchard .side{max-width:420px}
   .foot-grid{grid-template-columns:1fr;gap:36px}
@@ -500,7 +492,7 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
   .pack-item{grid-template-columns:1fr}
   .trust-grid{grid-template-columns:1fr 1fr}
   .trust-item{padding:20px 14px;gap:10px}
-  .trust-item:nth-child(odd){border-left:0;padding-left:0}
+  .trust-item:nth-child(odd){border-inline-start:0;padding-inline-start:0}
   .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
   .trust-item:nth-child(5){grid-column:1/-1}
   .trust-item .ic{width:38px;height:38px}
@@ -536,10 +528,10 @@ header.site{background:transparent;border-bottom:1px solid transparent;
 header.site.scrolled,header.site.menu-open{background:rgba(252,251,248,.84);
   backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);
   border-bottom-color:var(--line);box-shadow:0 8px 28px rgba(35,31,24,.07)}
-.logo-link{background:rgba(255,255,255,.94);padding:4px 10px;border-radius:8px;
-  box-shadow:0 2px 16px rgba(20,17,12,.16)}
-header.site.scrolled .logo-link,header.site.menu-open .logo-link{box-shadow:none;
-  outline:1px solid var(--line);outline-offset:-1px}
+/* transparent logo sits directly on the hero photo / frosted header */
+.logo-link{background:transparent;padding:0;border-radius:0;box-shadow:none}
+header.site:not(.scrolled):not(.menu-open) .logo-link img{
+  filter:drop-shadow(0 2px 10px rgba(15,12,9,.38))}
 nav.main a{color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
   text-shadow:0 1px 14px rgba(20,17,12,.55)}
 nav.main a:hover{color:#fff;opacity:.85}
@@ -575,7 +567,7 @@ header.site.scrolled .header-cta:hover{background:#33302b}
 .hero-sub{text-shadow:0 1px 18px rgba(15,12,9,.5)}
 .hero .btn-ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hero-stats{border-top-color:rgba(255,255,255,.42)}
-.hero-stats .stat{border-left-color:rgba(255,255,255,.42)}
+.hero-stats .stat{border-inline-start-color:rgba(255,255,255,.42)}
 .stat .num{color:#fff;font-weight:700}
 .hero-cap{top:150px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -603,7 +595,6 @@ table.spec thead th{background:#f1eee5;color:#1a1a1a;border-bottom:1px solid var
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .g-item{background:#eee9df}
 .reel-frame{background:#e9e4d8;box-shadow:0 8px 24px rgba(35,31,24,.1)}
-.reel-facade .fb-tag{background:rgba(255,255,255,.92);color:#161616}
 .orchard-shade{background:linear-gradient(90deg,rgba(20,17,13,.74) 0%,rgba(20,17,13,.44) 52%,rgba(20,17,13,.1) 100%)}
 .orchard .side{box-shadow:0 16px 36px rgba(15,12,9,.25)}
 .pack-item:hover{box-shadow:0 10px 24px rgba(35,31,24,.07)}
@@ -623,7 +614,7 @@ table.spec thead th{background:#f1eee5;color:#1a1a1a;border-bottom:1px solid var
 footer{background:#f7f5f0;color:#55524c;border-top:1px solid var(--line)}
 .foot-big{color:#1a1a1a;font-weight:680}
 .foot-big .accent{color:#1a1a1a}
-.foot-logo{border:1px solid var(--line)}
+
 footer h4{color:var(--tan)}
 .foot-links a{color:#3d3a35}
 .foot-links a:hover{color:#000}
@@ -650,6 +641,80 @@ footer h4{color:var(--tan)}
   .js .hero h1 .line>span{transform:none}
   .marquee-track{animation:none}
 }
+
+/* ---------- multilingual: zh-CN / ja / ar (RTL) ---------- */
+:root{--font-body:"Be Vietnam Pro",Arial,sans-serif}
+body{font-family:var(--font-body)}
+html[lang="zh-CN"]{--font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif}
+html[lang="ja"]{--font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --font-display:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+html[lang="ar"]{--font-body:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-display:"Noto Naskh Arabic","Amiri",serif}
+html[lang="zh-CN"] body,html[lang="ja"] body{line-height:1.78}
+html[lang="ar"] body{line-height:1.92}
+.factory .ghost{font-family:var(--font-display)}
+/* brand wordmark + outline numerals keep Fraunces in every language */
+html[lang="zh-CN"] .foot-big,html[lang="ja"] .foot-big,html[lang="ar"] .foot-big,
+html[lang="zh-CN"] .sec-no,html[lang="ja"] .sec-no,html[lang="ar"] .sec-no,
+html[lang="zh-CN"] .ch-num,html[lang="ja"] .ch-num,html[lang="ar"] .ch-num,
+html[lang="zh-CN"] .step-row .no,html[lang="ja"] .step-row .no,html[lang="ar"] .step-row .no{
+  font-family:"Fraunces",Georgia,"Times New Roman",serif}
+/* generous headline leading so CJK / Arabic glyphs never clip */
+html[lang="zh-CN"] .hero h1,html[lang="ja"] .hero h1{
+  font-size:clamp(2.05rem,5.4vw,4.3rem);line-height:1.4;font-weight:900}
+html[lang="ar"] .hero h1{font-size:clamp(2rem,5.2vw,4.15rem);line-height:1.62;font-weight:700}
+html[lang="zh-CN"] .sec-head h2,html[lang="ja"] .sec-head h2,
+html[lang="zh-CN"] .about-copy h2,html[lang="ja"] .about-copy h2,
+html[lang="zh-CN"] .chapter h3,html[lang="ja"] .chapter h3,
+html[lang="zh-CN"] .prod-card h3,html[lang="ja"] .prod-card h3,
+html[lang="zh-CN"] .step-row h3,html[lang="ja"] .step-row h3{line-height:1.45}
+html[lang="ar"] .sec-head h2,html[lang="ar"] .about-copy h2,html[lang="ar"] .chapter h3,
+html[lang="ar"] .prod-card h3,html[lang="ar"] .step-row h3{line-height:1.68;font-weight:700}
+html[lang="ar"] .stat .num{font-weight:700}
+/* letter-spacing breaks Arabic letter joining; ease it for CJK */
+html[lang="ar"] body *{letter-spacing:normal!important}
+html[lang="ar"] .eyebrow,html[lang="ar"] nav.main a,html[lang="ar"] .hero-tag,
+html[lang="ar"] .marquee-track .seq,html[lang="ar"] .mobile-nav a{text-transform:none}
+html[lang="zh-CN"] .eyebrow,html[lang="ja"] .eyebrow{letter-spacing:.08em}
+html[lang="zh-CN"] nav.main a,html[lang="ja"] nav.main a{letter-spacing:.03em}
+html[lang="zh-CN"] .marquee-track .seq,html[lang="ja"] .marquee-track .seq{letter-spacing:.06em}
+
+/* language selector (dropdown) */
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;
+  background:transparent;border:0;color:#fff;font-weight:700;font-size:.9rem;border-radius:6px;white-space:nowrap}
+.lang-btn svg{width:17px;height:17px;flex:none}
+.lang-btn .chev{width:14px;height:14px;transition:transform .3s var(--ease)}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:216px;z-index:120;
+  background:#fff;color:#1c1c1e;border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 18px 44px rgba(20,17,12,.22);padding:6px;text-shadow:none}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
+  padding:10px 14px;background:none;border:0;border-radius:7px;text-align:start;
+  font-weight:600;font-size:.98rem;color:#2b2925}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--cream)}
+.lang-menu button[aria-selected="true"]{background:var(--cream)}
+.lang-menu .check{width:18px;height:18px;flex:none;color:var(--tan);opacity:0}
+.lang-menu button[aria-selected="true"] .check{opacity:1}
+.lang-menu .code{margin-inline-start:auto;font-size:.72rem;font-weight:800;
+  letter-spacing:.08em;color:var(--muted)}
+body:has(header.site.menu-open) .lang-btn{color:#2b2925}
+
+/* RTL mirroring */
+[dir="rtl"] nav.main a::after{transform-origin:right}
+[dir="rtl"] .orchard-shade{background:linear-gradient(270deg,rgba(20,17,13,.74) 0%,rgba(20,17,13,.44) 52%,rgba(20,17,13,.1) 100%)}
+[dir="rtl"] .foot-links a:hover{transform:translateX(-4px)}
+[dir="rtl"] .btn svg:has(use[href="#i-arrow"]),[dir="rtl"] .quote-link svg{transform:scaleX(-1)}
+[dir="rtl"] .btn:hover svg:has(use[href="#i-arrow"]),
+[dir="rtl"] .quote-link:hover svg{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .marquee-track{animation-name:marqueeRtl}
+@keyframes marqueeRtl{to{transform:translateX(50%)}}
+/* phone / email / URLs stay LTR inside Arabic text */
+[dir="rtl"] a[href^="tel:"],[dir="rtl"] a[href^="mailto:"],
+[dir="rtl"] a[href*="wa.me"]:not(.float-wa),[dir="rtl"] a[href*="facebook.com"]{
+  direction:ltr;unicode-bidi:isolate}
 </style>
 <link rel="canonical" href="https://cuunon9x.github.io/caolaufc/" />
 <meta property="og:type" content="website" />
@@ -662,7 +727,7 @@ footer h4{color:var(--tan)}
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="CAO LẦU FC — Vietnamese Cashew Kernels for Export" />
 <meta name="twitter:description" content="W240 · W320 · W450 · Broken/SSP · Roasted salted — wholesale & export, OEM/private label, samples on request." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CÔNG TY TNHH THƯƠNG MẠI VÀ XUẤT NHẬP KHẨU CAO LẦU FC","alternateName":"Cao Lau FC Trading & Import-Export Co., Ltd.","url":"https://cuunon9x.github.io/caolaufc/","email":"ntlam1229@gmail.com","telephone":"+84-932-155-039","taxID":"3604040586","address":{"@type":"PostalAddress","streetAddress":"Số 68, tổ 7, Ấp 2, Xã Xuân Bắc","addressRegion":"Đồng Nai","addressCountry":"VN"},"sameAs":["https://www.facebook.com/caolaufc/"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","name":"Nguyễn Thành Lâm","telephone":"+84-932-155-039","email":"ntlam1229@gmail.com","availableLanguage":["vi","en"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CÔNG TY TNHH THƯƠNG MẠI VÀ XUẤT NHẬP KHẨU CAO LẦU FC","alternateName":"Cao Lau FC Trading & Import-Export Co., Ltd.","url":"https://cuunon9x.github.io/caolaufc/","email":"ntlam1229@gmail.com","telephone":"+84-932-155-039","taxID":"3604040586","address":{"@type":"PostalAddress","streetAddress":"Số 68, tổ 7, Ấp 2, Xã Xuân Bắc","addressRegion":"Đồng Nai","addressCountry":"VN"},"sameAs":["https://www.facebook.com/caolaufc/"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","name":"Nguyễn Thành Lâm","telephone":"+84-932-155-039","email":"ntlam1229@gmail.com","availableLanguage":["vi","en","zh","ja","ar"]}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -677,6 +742,9 @@ footer h4{color:var(--tan)}
 <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4L12 2z"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/></g></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></g></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5v6c0 4.8 3.2 8.4 7.5 10.5C16.3 19.4 19.5 15.8 19.5 11V5L12 2.5z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></g></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5 10-11"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></g></symbol>
 </defs></svg>
 
@@ -687,17 +755,25 @@ footer h4{color:var(--tan)}
     <span class="hide-m" data-i18n="top_addr">Xuân Bắc, Đồng Nai, Việt Nam</span>
     <span class="spacer"></span>
     <span class="std hide-m">HACCP · ISO 22000:2018</span>
-    <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
-      <button type="button" id="lang-vi" class="active" aria-pressed="true">VI</button>
-      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    <div class="lang" id="langBox">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Ngôn ngữ: VI">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg><span id="langCurrent">VI</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+        <button type="button" role="option" data-lang="vi" aria-selected="true"><svg class="check" aria-hidden="true"><use href="#i-check"/></svg><span>Tiếng Việt</span><span class="code">VI</span></button>
+        <button type="button" role="option" data-lang="en" aria-selected="false"><svg class="check" aria-hidden="true"><use href="#i-check"/></svg><span>English</span><span class="code">EN</span></button>
+        <button type="button" role="option" data-lang="zh" aria-selected="false"><svg class="check" aria-hidden="true"><use href="#i-check"/></svg><span lang="zh-CN">简体中文</span><span class="code">中文</span></button>
+        <button type="button" role="option" data-lang="ja" aria-selected="false"><svg class="check" aria-hidden="true"><use href="#i-check"/></svg><span lang="ja">日本語</span><span class="code">JA</span></button>
+        <button type="button" role="option" data-lang="ar" aria-selected="false"><svg class="check" aria-hidden="true"><use href="#i-check"/></svg><span lang="ar">العربية</span><span class="code">AR</span></button>
+      </div>
     </div>
   </div>
 </div>
 
 <header class="site" id="header">
   <div class="wrap bar">
-    <a class="logo-link" href="#top" aria-label="CAO LẦU FC — Import &amp; Export"><img src="img01.webp" alt="Logo CAO LẦU FC — Import &amp; Export" /></a>
-    <nav class="main" aria-label="Main">
+    <a class="logo-link" id="logoLink" href="#top" aria-label="CAO LẦU FC — Import &amp; Export"><img src="img01.webp" alt="Logo CAO LẦU FC — Import &amp; Export" /></a>
+    <nav class="main" id="mainNav" aria-label="Main">
       <a href="#products" data-i18n="nav_products">Sản phẩm</a>
       <a href="#story" data-i18n="nav_story">Câu chuyện</a>
       <a href="#factory" data-i18n="nav_factory">Nhà máy</a>
@@ -766,7 +842,7 @@ footer h4{color:var(--tan)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">01</div>
-      <span class="eyebrow">Our Products</span>
+      <span class="eyebrow" data-i18n="prod_eyebrow">Our Products</span>
       <div>
         <h2 data-i18n="prod_title">Sản phẩm hạt điều</h2>
         <p class="sub" data-i18n="prod_sub">Bốn nhóm sản phẩm chính phục vụ bán buôn, xuất khẩu và chế biến thực phẩm. Bấm “Báo giá” để gửi yêu cầu kèm nhóm sản phẩm đã chọn.</p>
@@ -801,10 +877,10 @@ footer h4{color:var(--tan)}
         </div>
       </article>
       <article class="prod-card wide rv d1">
-        <div class="ph"><img src="img06.webp" alt="Hũ và túi hạt điều đóng gói bán lẻ / Retail jars and pouches of packed cashews" loading="lazy" /><span class="tag">OEM · Private Label</span></div>
+        <div class="ph"><img src="img06.webp" alt="Hũ và túi hạt điều đóng gói bán lẻ / Retail jars and pouches of packed cashews" loading="lazy" /><span class="tag" data-i18n="p4_tag">OEM · Private Label</span></div>
         <div class="body">
           <h3 data-i18n="p4_t">Đóng gói OEM / nhãn riêng</h3>
-          <div><span class="chip">OEM</span><span class="chip">Private Label</span></div>
+          <div><span class="chip">OEM</span><span class="chip" data-i18n="p4_code2">Private Label</span></div>
           <p data-i18n="p4_d">Đóng gói theo thương hiệu của khách hàng: bao bulk cho chế biến, túi bán lẻ và bao bì in nhãn riêng theo thiết kế được cung cấp.</p>
           <button type="button" class="quote-link" data-grade="other"><span data-i18n="quote_link">Báo giá nhóm này</span><svg><use href="#i-arrow"/></svg></button>
         </div>
@@ -845,7 +921,7 @@ footer h4{color:var(--tan)}
           <img src="img08.webp" alt="Catalogue cung ứng hạt điều Cao Lầu FC / Cao Lau FC premium cashew supply catalogue" loading="lazy" />
           <figcaption data-i18n="poster2_cap">Catalogue cung ứng hạt điều</figcaption>
         </figure>
-        <a class="btn btn-navy poster-download" href="catalogue.pdf" download download><svg><use href="#i-download"/></svg><span data-i18n="download_catalogue">Tải catalogue</span></a>
+        <a class="btn btn-navy poster-download" href="catalogue.pdf" download><svg><use href="#i-download"/></svg><span data-i18n="download_catalogue">Tải catalogue</span></a>
       </div>
     </div>
   </div>
@@ -922,7 +998,7 @@ footer h4{color:var(--tan)}
 
 <!-- FACTORY -->
 <section id="factory" class="factory on-navy">
-  <div class="ghost" aria-hidden="true">Factory</div>
+  <div class="ghost" aria-hidden="true" data-i18n="ghost_factory">Factory</div>
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">04</div>
@@ -971,7 +1047,7 @@ footer h4{color:var(--tan)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">05</div>
-      <span class="eyebrow">Production Process</span>
+      <span class="eyebrow" data-i18n="proc_eyebrow">Production Process</span>
       <div>
         <h2 data-i18n="proc_title">Quy trình sản xuất &amp; đóng gói</h2>
         <p class="sub" data-i18n="proc_sub">Sáu bước từ tiếp nhận nguyên liệu đến giao hàng, kiểm soát theo quy cách đã thỏa thuận trong từng đơn hàng.</p>
@@ -993,7 +1069,7 @@ footer h4{color:var(--tan)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">06</div>
-      <span class="eyebrow">Inside the Facility</span>
+      <span class="eyebrow" data-i18n="reel_eyebrow">Inside the Facility</span>
       <div>
         <h2 data-i18n="reel_title">Video thực tế tại xưởng</h2>
         <p class="sub" data-i18n="reel_sub">Video ngắn quay tại xưởng và vùng trồng điều, đăng trên trang Facebook của công ty. Bấm vào từng video để xem trực tiếp tại đây — kéo ngang để xem thêm.</p>
@@ -1010,7 +1086,7 @@ footer h4{color:var(--tan)}
 <section id="about">
   <div class="wrap about-grid">
     <div class="about-copy rv-l">
-      <span class="eyebrow">Welcome to Cao Lau FC</span>
+      <span class="eyebrow" data-i18n="about_eyebrow">Welcome to Cao Lau FC</span>
       <h2 data-i18n="about_title">Giới thiệu công ty</h2>
       <p data-i18n="about_p1">Công ty TNHH Thương mại và Xuất Nhập Khẩu Cao Lầu FC chuyên cung cấp nhân hạt điều Việt Nam cho bán buôn và xuất khẩu: nhân trắng W240, W320, W450, hạt vỡ, hạt băm SSP và hạt nguyên rang muối.</p>
       <p data-i18n="about_p2">Với công suất đóng gói 5 tấn/ngày, quy cách đóng gói linh hoạt và hỗ trợ bao bì OEM/nhãn riêng, công ty đồng hành cùng khách hàng từ gửi mẫu, báo giá đến đóng gói và giao hàng. Mọi yêu cầu được trao đổi trực tiếp với người đại diện — anh Nguyễn Thành Lâm.</p>
@@ -1038,7 +1114,7 @@ footer h4{color:var(--tan)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">07</div>
-      <span class="eyebrow">Packing &amp; Ordering</span>
+      <span class="eyebrow" data-i18n="pack_eyebrow">Packing &amp; Ordering</span>
       <div><h2 data-i18n="pack_title">Đóng gói &amp; cách đặt hàng</h2></div>
     </div>
     <div class="pack-grid">
@@ -1071,7 +1147,7 @@ footer h4{color:var(--tan)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">08</div>
-      <span class="eyebrow">FAQ</span>
+      <span class="eyebrow" data-i18n="faq_eyebrow">FAQ</span>
       <div><h2 data-i18n="faq_title">Câu hỏi thường gặp</h2></div>
     </div>
     <div class="faq-list rv">
@@ -1089,7 +1165,7 @@ footer h4{color:var(--tan)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">09</div>
-      <span class="eyebrow">Contact Us</span>
+      <span class="eyebrow" data-i18n="contact_eyebrow">Contact Us</span>
       <div>
         <h2 data-i18n="contact_title">Liên hệ &amp; yêu cầu báo giá</h2>
         <p class="sub" data-i18n="contact_sub">Gửi grade, số lượng dự kiến, quy cách đóng gói và điểm giao hàng — công ty sẽ phản hồi kèm báo giá và phương án gửi mẫu.</p>
@@ -1152,7 +1228,7 @@ footer h4{color:var(--tan)}
           <a href="#process" data-i18n="nav_process">Quy trình</a>
           <a href="#about" data-i18n="nav_about">Giới thiệu</a>
           <a href="#packing" data-i18n="foot_packing">Đóng gói &amp; đặt hàng</a>
-          <a href="#faq">FAQ</a>
+          <a href="#faq" data-i18n="foot_faq">FAQ</a>
         </div>
       </div>
       <div>
@@ -1163,7 +1239,7 @@ footer h4{color:var(--tan)}
           <a href="mailto:ntlam1229@gmail.com">ntlam1229@gmail.com</a>
           <a href="https://www.facebook.com/caolaufc/" target="_blank" rel="noopener">facebook.com/caolaufc</a>
           <a href="https://www.facebook.com/caolaufc/reels/" target="_blank" rel="noopener" data-i18n="foot_reels">Reel nhà máy trên Facebook</a>
-          <a href="catalogue.pdf" download download data-i18n="download_catalogue">Tải catalogue</a>
+          <a href="catalogue.pdf" download data-i18n="download_catalogue">Tải catalogue</a>
         </div>
       </div>
     </div>
@@ -1175,7 +1251,7 @@ footer h4{color:var(--tan)}
 </footer>
 
 <button class="back-top" id="backTop" type="button" aria-label="Về đầu trang"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
-<a class="float-wa" href="https://wa.me/84932155039" target="_blank" rel="noopener" aria-label="WhatsApp +84 932 155 039"><svg><use href="#i-wa"/></svg></a>
+<a class="float-wa" id="floatWa" href="https://wa.me/84932155039" target="_blank" rel="noopener" aria-label="WhatsApp +84 932 155 039"><svg><use href="#i-wa"/></svg></a>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
@@ -1206,6 +1282,14 @@ vi:{
   ch3_a:"Bao bulk & túi bán lẻ linh hoạt",ch3_b:"OEM / nhãn riêng theo thiết kế của bạn",ch3_c:"Gửi mẫu & báo giá theo yêu cầu",
   foot_cert:"HACCP · ISO 22000:2018 · Công suất đóng gói 5 tấn/ngày",
   doc_title:"CAO LẦU FC — Nhân hạt điều Việt Nam xuất khẩu | W240 · W320 · W450 · OEM",
+  meta_desc:"Cao Lầu FC cung cấp nhân hạt điều Việt Nam W240, W320, W450, hạt vỡ, SSP và hạt rang muối cho bán buôn & xuất khẩu, đóng gói OEM/nhãn riêng.",
+  prod_eyebrow:"Our Products",proc_eyebrow:"Production Process",reel_eyebrow:"Inside the Facility",
+  about_eyebrow:"Welcome to Cao Lau FC",pack_eyebrow:"Packing & Ordering",faq_eyebrow:"FAQ",
+  contact_eyebrow:"Contact Us",ghost_factory:"Factory",foot_faq:"FAQ",
+  p4_tag:"OEM · Private Label",p4_code2:"Private Label",
+  aria_lang:"Ngôn ngữ",aria_logo:"CAO LẦU FC — Import & Export",aria_main_nav:"Điều hướng chính",
+  aria_mobile_nav:"Điều hướng di động",aria_menu:"Menu",aria_wa_float:"WhatsApp +84 932 155 039",
+  aria_lightbox:"Xem ảnh",aria_close:"Đóng",
   top_addr:"Xuân Bắc, Đồng Nai, Việt Nam",
   nav_about:"Giới thiệu",nav_products:"Sản phẩm",nav_process:"Quy trình",nav_factory:"Nhà máy",nav_contact:"Liên hệ",nav_quote:"Nhận báo giá",
   hero_tag:"Bán buôn · Xuất khẩu · OEM",
@@ -1323,6 +1407,14 @@ en:{
   ch3_a:"Flexible bulk bags & retail pouches",ch3_b:"OEM / private label from your artwork",ch3_c:"Samples & quotations on request",
   foot_cert:"HACCP · ISO 22000:2018 · 5 tons/day packing capacity",
   doc_title:"CAO LAU FC — Vietnamese Cashew Kernels for Export | W240 · W320 · W450 · OEM",
+  meta_desc:"Cao Lau FC supplies Vietnamese cashew kernels W240, W320, W450, broken pieces, SSP and roasted salted cashews for wholesale and export, with OEM/private-label packing.",
+  prod_eyebrow:"Our Products",proc_eyebrow:"Production Process",reel_eyebrow:"Inside the Facility",
+  about_eyebrow:"Welcome to Cao Lau FC",pack_eyebrow:"Packing & Ordering",faq_eyebrow:"FAQ",
+  contact_eyebrow:"Contact Us",ghost_factory:"Factory",foot_faq:"FAQ",
+  p4_tag:"OEM · Private Label",p4_code2:"Private Label",
+  aria_lang:"Language",aria_logo:"CAO LẦU FC — Import & Export",aria_main_nav:"Main navigation",
+  aria_mobile_nav:"Mobile navigation",aria_menu:"Menu",aria_wa_float:"WhatsApp +84 932 155 039",
+  aria_lightbox:"Image viewer",aria_close:"Close",
   top_addr:"Xuan Bac, Dong Nai, Vietnam",
   nav_about:"About",nav_products:"Products",nav_process:"Process",nav_factory:"Factory",nav_contact:"Contact",nav_quote:"Request a Quote",
   hero_tag:"Wholesale · Export · OEM",
@@ -1419,52 +1511,472 @@ en:{
   msg_name:"Name",msg_company:"Company",msg_country:"Country/destination",msg_product:"Product/Grade",
   msg_qty:"Estimated quantity",msg_note:"Requirements",msg_subject:"Cashew quote request — ",
   msg_interest:function(g){return "I am interested in "+g+". Please send a quotation and sample information.";}
+},
+zh:{
+  nav_story:"我们的故事",download_catalogue:"下载产品目录",stat4_lbl:"自有品牌包装",
+  trust1_t:"HACCP",trust1_d:"食品安全",
+  trust2_t:"ISO 22000:2018",trust2_d:"食品安全管理",
+  trust3_t:"5 吨/天",trust3_d:"包装产能",
+  trust4_t:"OEM / 自有品牌",trust4_d:"按您的品牌包装",
+  trust5_t:"可提供样品",trust5_d:"下单前先确认等级",
+  story_eyebrow:"我们的故事",story_title:"三个篇章，一条供应链",
+  story_sub:"从越南腰果产区到印有您品牌的成品包装——同一段旅程的三个阶段。",
+  ch1_k:"原料来源",ch1_t:"源自越南腰果产区",
+  ch1_p:"腰果采购自越南各腰果产区，在加工包装前按等级挑选。每一批货物都会进行外观检查，并按与客户约定的规格核对参数。",
+  ch1_a:"采购自越南腰果产区",ch1_b:"按等级挑选原料",ch1_c:"逐批外观检查",
+  ch2_k:"加工与包装",ch2_t:"在工厂分级、检验与包装",
+  ch2_p:"在加工包装工厂，腰果仁经过去皮、按等级分级、质量检验和称重装袋，包装产能为 5 吨/天，执行 HACCP · ISO 22000:2018 标准。",
+  ch2_a:"白仁 W240–W450、碎仁与 SSP",ch2_b:"每袋成品称重检验",ch2_c:"HACCP · ISO 22000:2018 标准",
+  ch3_k:"出口与 OEM",ch3_t:"从大包装袋到您的自有品牌",
+  ch3_p:"成品可采用供食品加工企业的大包装袋、可直接上架的零售袋，或按客户设计稿制作的 OEM/自有品牌包装。可应要求提供样品与报价，出口单证按约定准备。",
+  ch3_a:"大包装袋与零售袋灵活可选",ch3_b:"按您的设计稿做 OEM / 自有品牌",ch3_c:"可应要求提供样品与报价",
+  foot_cert:"HACCP · ISO 22000:2018 · 包装产能 5 吨/天",
+  doc_title:"CAO LẦU FC — 越南腰果仁出口 | W240 · W320 · W450 · OEM",
+  meta_desc:"Cao Lầu FC 供应越南腰果仁 W240、W320、W450、碎仁、SSP 与盐焗腰果，面向批发与出口，并提供 OEM/自有品牌包装。",
+  prod_eyebrow:"我们的产品",proc_eyebrow:"生产流程",reel_eyebrow:"工厂实景",
+  about_eyebrow:"欢迎了解 Cao Lầu FC",pack_eyebrow:"包装与订购",faq_eyebrow:"常见问题",
+  contact_eyebrow:"联系我们",ghost_factory:"工厂",foot_faq:"常见问题",
+  p4_tag:"OEM · 自有品牌",p4_code2:"自有品牌",
+  aria_lang:"语言",aria_logo:"CAO LẦU FC — 进出口",aria_main_nav:"主导航",
+  aria_mobile_nav:"移动端导航",aria_menu:"菜单",aria_wa_float:"WhatsApp +84 932 155 039",
+  aria_lightbox:"图片查看器",aria_close:"关闭",
+  top_addr:"越南 · 同奈省春北",
+  nav_about:"公司介绍",nav_products:"产品",nav_process:"流程",nav_factory:"工厂",nav_contact:"联系我们",nav_quote:"获取报价",
+  hero_tag:"批发 · 出口 · OEM",
+  hero_l1:"越南腰果",hero_l2:"走向全球市场",
+  hero_sub:"白仁 W240、W320、W450、碎仁、SSP 小碎粒与盐焗腰果，面向进口商、经销商与食品加工企业。包装灵活，支持 OEM/自有品牌，可应要求提供样品与报价。",
+  hero_cta1:"获取报价",hero_cta2:"查看工厂实景",
+  hero_cap:"加工包装工厂实拍照片",
+  stat1_unit:"吨/天",stat1_lbl:"包装产能",stat2_lbl:"白仁、碎仁与 SSP",
+  marquee:["W240","W320","W450","碎仁","SSP","盐焗腰果","OEM / 自有品牌","出口"],
+  prod_title:"腰果产品",
+  prod_sub:"四大产品系列，面向批发、出口与食品加工。点击“获取报价”，即可发送已选好产品系列的询价。",
+  p1_t:"整粒白仁",p1_d:"多种规格的整粒白仁，适用于零售、盐焗、礼盒与自有品牌包装。W320 是国际市场最常见的等级。",
+  p2_t:"碎仁与 SSP 小碎粒",p2_code1:"碎仁",p2_d:"为烘焙、糖果、冰淇淋、谷物与配料企业提供的经济型原料——保留完整腰果风味，成本低于整仁。",
+  p3_t:"盐焗腰果",p3_code1:"整粒",p3_tag:"盐焗",p3_d:"整粒腰果烘烤至金黄、盐味适中，可直接用于零售包装、礼盒产品或客户自有品牌。",
+  p4_t:"OEM / 自有品牌包装",p4_d:"按客户品牌包装：供加工使用的大包装袋、零售袋，以及按所提供设计稿印刷的自有品牌包装。",
+  quote_link:"为该系列询价",spec_quote:"报价",
+  spec_eyebrow:"等级表",spec_title:"各等级规格",
+  spec_sub:"越南腰果仁的通用等级规格——点击海报查看公司产品目录。",
+  th_grade:"等级",th_desc:"说明",th_count:"粒数 / 磅",th_use:"典型用途",
+  spec_note:"注：每磅粒数为通用等级规格。每一批货物的详细参数——水分、破碎率、包装形式——将在每份报价中确认。",
+  poster1_cap:"腰果仁等级目录",poster2_cap:"优质腰果供应目录",
+  factory_eyebrow:"实拍照片",factory_title:"加工包装工厂内景",
+  factory_sub:"工厂与仓库实拍：分级、检验、称重装袋与入库存放。点击任意照片可放大查看。",
+  g_banner_cap:"包装区——成品袋与分级周转筐",
+  g1_cap:"按等级手工分级腰果仁",
+  g2_cap:"每袋成品称重检验",
+  g3_cap:"在工厂检验腰果仁质量",
+  g4_cap:"成品袋入库存放，待发货",
+  g5_cap:"在工厂院内接收原料腰果",
+  g6_cap:"真空包装的烘烤腰果",
+  factory_note:"加工包装工厂实拍照片，发布于公司 Facebook 主页。",
+  proc_title:"生产与包装流程",
+  proc_sub:"从原料接收到发货的六个步骤，均按每份订单约定的规格进行控制。",
+  s1_t:"原料接收",s1_d:"接收并挑选适合各等级与客户要求的越南腰果仁。",
+  s2_t:"去壳与去皮",s2_d:"机器去硬壳与种皮，保持果仁完整洁净。",
+  s3_t:"按等级分级",s3_d:"按大小分级白仁 W240、W320、W450、碎仁与 SSP 小碎粒。",
+  s4_t:"质量检验",s4_d:"按订单确认的规格进行外观检查与参数核对。",
+  s5_t:"包装",s5_d:"大包装袋、零售袋或 OEM/自有品牌包装——产能 5 吨/天。",
+  s6_t:"发货与出口",s6_d:"按约定准备货物与单证，交付运输。",
+  reel_title:"工厂实拍视频",
+  reel_sub:"在工厂与腰果园拍摄的短视频，发布于公司 Facebook 主页。点击任意视频即可在此观看——横向拖动查看更多。",
+  reel_all:"查看全部视频",reel_watch:"在 Facebook 观看 ↗",reel_play:"播放视频",
+  orchard_eyebrow:"原料来源",orchard_l1:"源自越南",orchard_l2:"腰果园",
+  orchard_p:"腰果采购自越南各腰果产区，在加工包装前按等级挑选。每一批货物都会进行外观检查，并按与客户约定的规格核对参数。",
+  about_title:"公司介绍",
+  about_p1:"Cao Lầu FC 贸易进出口有限公司专业供应面向批发与出口的越南腰果仁：白仁 W240、W320、W450、碎仁、SSP 小碎粒与整粒盐焗腰果。",
+  about_p2:"公司包装产能为 5 吨/天，包装形式灵活，支持 OEM/自有品牌包装，从寄样、报价到包装与发货全程陪伴客户。所有询价均由公司代表 Nguyễn Thành Lâm 先生直接对接。",
+  serve_t:"服务客户：",serve_d:"进口商、经销商与食品加工企业。越南国内零售与礼盒产品线使用 Bếp Phèn Food 品牌。",
+  legal_name_k:"法定名称",legal_name_v:"Cao Lầu FC 贸易进出口有限公司",
+  legal_tax_k:"税号",legal_addr_k:"地址",
+  legal_addr_v:"越南同奈省春北社 2 邑 7 组 68 号",
+  legal_rep_k:"法定代表人",legal_std_k:"执行标准",
+  about_cap:"工厂包装区",
+  pack_title:"包装与订购方式",
+  pk1_t:"批发大包装袋",pk1_d:"为食品加工企业与经销商提供大袋包装；袋型与重量按每份订单确认。",
+  pk2_t:"零售与礼盒袋装",pk2_d:"可直接上架的袋装产品，面向零售与礼盒渠道，包括越南国内的 Bếp Phèn Food 产品线。",
+  pk3_t:"OEM / 自有品牌",pk3_d:"按客户品牌设计稿印刷与包装；发送设计文件即可获得规格建议。",
+  pk4_t:"出口单证",pk4_d:"按进口市场要求与合同约定准备全套单证。",
+  pack_img1_cap:"盐焗腰果——零售包装",pack_img2_cap:"真空密封袋",
+  ord_title:"报价流程",
+  o1_t:"发送询价",o1_d:"告知等级、预计数量、包装形式与交货地点。",
+  o2_t:"报价与样品",o2_d:"公司按您的需求报价，并寄送样品供等级与质量检验。",
+  o3_t:"确认订单",o3_d:"双方确认规格、包装、价格与交货条件。",
+  o4_t:"包装与发货",o4_d:"按订单生产包装，并按约定交付运输。",
+  ord_cta:"发送报价请求",
+  faq_title:"常见问题",
+  faq1_q:"如何申请样品？",
+  faq1_a:"通过 WhatsApp、电子邮件或下方报价表单联系我们，告知等级与预计数量。公司将在寄送前确认寄样方式及样品运费（如有）。",
+  faq2_q:"价格如何报价？",
+  faq2_a:"价格取决于等级、数量、包装形式与交货条件。发送包含这些信息的询价，即可获得针对您订单的报价。",
+  faq3_q:"有哪些包装选择？",
+  faq3_a:"可按要求灵活包装：供食品加工企业的大包装袋、零售袋与 OEM/自有品牌包装。详细规格按每份订单确认。",
+  faq4_q:"公司提供自有品牌（private label）服务吗？",
+  faq4_a:"提供。Cao Lầu FC 支持按客户品牌设计稿进行 OEM/自有品牌包装。请发送包装规格需求，以便获得建议与报价。",
+  faq5_q:"最快的联系方式是什么？",
+  faq5_a:"拨打或通过 WhatsApp/Zalo 联系 +84 932 155 039，可直接与 Nguyễn Thành Lâm 先生沟通；也可发送电子邮件至 ntlam1229@gmail.com。您还可以通过公司 Facebook 主页留言。",
+  contact_title:"联系我们与报价请求",
+  contact_sub:"发送等级、预计数量、包装形式与交货地点——公司将回复报价与寄样方案。",
+  c_addr_k:"地址",c_rep_k:"联系人",c_rep_v:"Nguyễn Thành Lâm 先生——公司代表",c_phone_k:"电话 / Zalo",
+  form_title:"报价请求",form_sub:"填写以下信息，内容将预先编辑好，可通过 WhatsApp 或电子邮件发送。",
+  f_name:"姓名 *",f_name_ph:"您的姓名",f_company:"公司",f_company_ph:"公司名称",
+  f_country:"国家 / 交货地点",f_country_ph:"例如：阿联酋、印度、荷兰…",f_product:"产品 / 等级 *",
+  f_qty:"预计数量",f_qty_ph:"例如：1 个 20 英尺集装箱、每月 5 吨…",
+  f_msg:"需求说明",f_msg_ph:"包装形式、自有品牌、样品需求…",
+  f_send_wa:"通过 WhatsApp 发送",f_send_mail:"通过电子邮件发送",
+  f_note:"此表单会打开您的 WhatsApp/电子邮件应用并预填内容——本页不会保存任何信息。",
+  f_required:"请输入您的姓名，以便我们在回复时称呼您。",
+  f_other:"其他 / OEM——自有品牌",
+  back_top:"返回顶部",
+  foot_links:"快速链接",foot_contact:"联系我们",foot_packing:"包装与订购",
+  foot_reels:"Facebook 上的工厂视频",foot_rights:"版权所有。",
+  foot_retail:"Bếp Phèn Food 是 Cao Lầu FC 的零售与礼盒产品线。",
+  msg_hello:"您好，Cao Lầu FC，我想咨询腰果报价：",
+  msg_name:"姓名",msg_company:"公司",msg_country:"国家/交货地点",msg_product:"产品/等级",
+  msg_qty:"预计数量",msg_note:"需求说明",msg_subject:"腰果报价请求——",
+  msg_interest:function(g){return "我对"+g+"感兴趣。请提供报价与样品信息。";}
+},
+ja:{
+  nav_story:"私たちの物語",download_catalogue:"カタログをダウンロード",stat4_lbl:"プライベートブランド包装",
+  trust1_t:"HACCP",trust1_d:"食品安全",
+  trust2_t:"ISO 22000:2018",trust2_d:"食品安全マネジメント",
+  trust3_t:"1日5トン",trust3_d:"包装能力",
+  trust4_t:"OEM / プライベートブランド",trust4_d:"貴社ブランドで包装",
+  trust5_t:"サンプル対応",trust5_d:"発注前にグレードを確認",
+  story_eyebrow:"私たちの物語",story_title:"3つの章、ひとつのサプライチェーン",
+  story_sub:"ベトナムのカシュー産地から、貴社ブランドの完成品パックまで——ひとつの旅の3つの段階です。",
+  ch1_k:"原料調達",ch1_t:"ベトナムのカシュー産地から",
+  ch1_p:"カシューはベトナムの各産地から調達し、加工・包装の前にグレードごとに選別します。すべてのロットは外観検査を行い、お客様と合意した仕様に照らして確認します。",
+  ch1_a:"ベトナムのカシュー産地から調達",ch1_b:"グレードごとに原料を選別",ch1_c:"全ロットの外観検査",
+  ch2_k:"加工・包装",ch2_t:"工場での選別・検査・包装",
+  ch2_p:"加工・包装工場では、カーネルの皮むき、グレード選別、品質検査、計量・袋詰めを行います。包装能力は1日5トン、HACCP · ISO 22000:2018 基準で管理しています。",
+  ch2_a:"ホワイト W240–W450、ブロークン・SSP",ch2_b:"完成品の全袋を計量検査",ch2_c:"HACCP · ISO 22000:2018 基準",
+  ch3_k:"輸出・OEM",ch3_t:"バルク袋から貴社ブランドまで",
+  ch3_p:"完成品は、食品メーカー向けバルク袋、棚にそのまま並べられる小売用パウチ、または貴社デザインによるOEM／プライベートブランド包装で出荷します。サンプルとお見積もりはご要望に応じて対応し、輸出書類は合意に基づき準備します。",
+  ch3_a:"バルク袋・小売用パウチに柔軟対応",ch3_b:"貴社デザインでOEM／プライベートブランド",ch3_c:"サンプル・お見積もり対応",
+  foot_cert:"HACCP · ISO 22000:2018 · 包装能力 1日5トン",
+  doc_title:"CAO LẦU FC — ベトナム産カシューナッツ輸出 | W240 · W320 · W450 · OEM",
+  meta_desc:"Cao Lầu FCは、卸・輸出向けにベトナム産カシューカーネル W240、W320、W450、ブロークンピース、SSP、塩味ローストを供給し、OEM／プライベートブランド包装にも対応します。",
+  prod_eyebrow:"製品紹介",proc_eyebrow:"製造工程",reel_eyebrow:"工場の様子",
+  about_eyebrow:"Cao Lầu FCへようこそ",pack_eyebrow:"包装・ご注文",faq_eyebrow:"よくある質問",
+  contact_eyebrow:"お問い合わせ",ghost_factory:"工場",foot_faq:"よくある質問",
+  p4_tag:"OEM · プライベートブランド",p4_code2:"プライベートブランド",
+  aria_lang:"言語",aria_logo:"CAO LẦU FC — 輸出入",aria_main_nav:"メインナビゲーション",
+  aria_mobile_nav:"モバイルナビゲーション",aria_menu:"メニュー",aria_wa_float:"WhatsApp +84 932 155 039",
+  aria_lightbox:"画像ビューア",aria_close:"閉じる",
+  top_addr:"ベトナム・ドンナイ省スアンバック",
+  nav_about:"会社概要",nav_products:"製品",nav_process:"工程",nav_factory:"工場",nav_contact:"お問い合わせ",nav_quote:"見積もり依頼",
+  hero_tag:"卸売 · 輸出 · OEM",
+  hero_l1:"ベトナム産カシュー",hero_l2:"世界の市場へ",
+  hero_sub:"ホワイトカーネル W240、W320、W450、ブロークンピース、SSP小粒チョップ、塩味ローストカシューを、輸入業者・流通業者・食品メーカーへ。柔軟な包装、OEM／プライベートブランド対応、サンプルとお見積もりはご要望に応じて承ります。",
+  hero_cta1:"見積もり依頼",hero_cta2:"工場を見る",
+  hero_cap:"加工・包装工場の実写写真",
+  stat1_unit:"トン/日",stat1_lbl:"包装能力",stat2_lbl:"ホワイト・ブロークン・SSP",
+  marquee:["W240","W320","W450","ブロークンピース","SSP","塩味ロースト","OEM / プライベートブランド","輸出"],
+  prod_title:"カシュー製品",
+  prod_sub:"卸売・輸出・食品加工向けの4つの主要製品グループ。「見積もり依頼」を押すと、選択したグループでお問い合わせを送信できます。",
+  p1_t:"ホールホワイトカーネル",p1_d:"小売、塩味ロースト、ギフト、プライベートブランド包装向けの各種サイズのホールホワイト。W320は国際市場で最も広く取引されるグレードです。",
+  p2_t:"ブロークンピース・SSP",p2_code1:"ブロークン",p2_d:"製菓・製パン、アイスクリーム、シリアル、トッピングメーカー向けの経済的な原料——ホールより低コストで、カシュー本来の風味を活かせます。",
+  p3_t:"塩味ローストカシュー",p3_code1:"ホール",p3_tag:"塩味ロースト",p3_d:"黄金色にローストし、ほどよく塩味をつけたホールカシュー。小売パック、ギフト商品、貴社プライベートブランドにそのまま使えます。",
+  p4_t:"OEM / プライベートブランド包装",p4_d:"貴社ブランドで包装します：加工向けバルク袋、小売用パウチ、ご提供のデザインによる印刷プライベートブランド包装。",
+  quote_link:"このグループを見積もる",spec_quote:"見積もり",
+  spec_eyebrow:"グレード表",spec_title:"グレード仕様",
+  spec_sub:"ベトナム産カシューカーネルの標準グレード——ポスターをクリックすると会社カタログをご覧いただけます。",
+  th_grade:"グレード",th_desc:"説明",th_count:"粒数 / lb",th_use:"主な用途",
+  spec_note:"注：粒数/lbは標準グレードの定義です。各ロットの詳細仕様——水分、破砕率、包装形態——はお見積もりごとに確認します。",
+  poster1_cap:"カシューカーネル・グレードカタログ",poster2_cap:"プレミアムカシュー供給カタログ",
+  factory_eyebrow:"実写写真",factory_title:"加工・包装工場の内部",
+  factory_sub:"工場と倉庫の実写写真：選別、検査、計量・袋詰め、保管。写真をクリックすると拡大表示されます。",
+  g_banner_cap:"包装エリア——完成品の袋と選別クレート",
+  g1_cap:"グレードごとに手作業で選別",
+  g2_cap:"完成品の全袋を計量検査",
+  g3_cap:"工場でのカーネル品質検査",
+  g4_cap:"倉庫に保管された完成品の袋、出荷待ち",
+  g5_cap:"工場ヤードでの原料カシュー受け入れ",
+  g6_cap:"真空包装のローストカシュー",
+  factory_note:"加工・包装工場の実写写真。会社のFacebookページに掲載されたものです。",
+  proc_title:"製造・包装工程",
+  proc_sub:"原料の受け入れから出荷まで6つのステップを、各注文で合意した仕様に基づいて管理します。",
+  s1_t:"原料の受け入れ",s1_d:"各グレードとお客様の要件に適したベトナム産カシューカーネルを受け入れ、選別します。",
+  s2_t:"脱殻・皮むき",s2_d:"機械で硬い殻と薄皮を取り除き、カーネルをホールで清潔に保ちます。",
+  s3_t:"グレード選別",s3_d:"ホワイト W240、W320、W450、ブロークンピース、SSPをサイズごとに選別します。",
+  s4_t:"品質検査",s4_d:"確定した注文仕様に基づく外観検査と仕様確認を行います。",
+  s5_t:"包装",s5_d:"バルク袋、小売用パウチ、OEM／プライベートブランド包装——1日5トン。",
+  s6_t:"出荷・輸出",s6_d:"合意に基づき商品と書類を準備し、輸送へ引き渡します。",
+  reel_title:"工場の実写動画",
+  reel_sub:"工場とカシュー園で撮影し、会社のFacebookページに掲載された短い動画です。動画をクリックするとここで再生できます——横にドラッグするとさらに表示されます。",
+  reel_all:"すべての動画を見る",reel_watch:"Facebookで見る ↗",reel_play:"動画を再生",
+  orchard_eyebrow:"原料調達",orchard_l1:"ベトナムの",orchard_l2:"カシュー園から",
+  orchard_p:"カシューはベトナムの各産地から調達し、加工・包装の前にグレードごとに選別します。すべてのロットは外観検査を行い、お客様と合意した仕様に照らして確認します。",
+  about_title:"会社概要",
+  about_p1:"Cao Lầu FC 貿易輸出入有限会社は、卸売・輸出向けにベトナム産カシューカーネルを供給しています：ホワイト W240、W320、W450、ブロークンピース、SSP小粒チョップ、ホール塩味ローストカシュー。",
+  about_p2:"包装能力は1日5トン。柔軟な包装形態とOEM／プライベートブランド対応により、サンプル、お見積もりから包装、出荷までお客様をサポートします。すべてのお問い合わせは、会社代表の Nguyễn Thành Lâm が直接対応します。",
+  serve_t:"主な取引先：",serve_d:"輸入業者、流通業者、食品メーカー。ベトナム国内の小売・ギフトラインは Bếp Phèn Food ブランドで販売しています。",
+  legal_name_k:"正式名称",legal_name_v:"Cao Lầu FC 貿易輸出入有限会社",
+  legal_tax_k:"税務コード",legal_addr_k:"所在地",
+  legal_addr_v:"ベトナム、ドンナイ省スアンバック社2集落7組68番地",
+  legal_rep_k:"代表者",legal_std_k:"基準",
+  about_cap:"工場の包装エリア",
+  pack_title:"包装・ご注文方法",
+  pk1_t:"卸売用バルク袋",pk1_d:"食品メーカー・流通業者向けの大袋包装。袋の形態と重量は注文ごとに確認します。",
+  pk2_t:"小売・ギフト用パウチ",pk2_d:"小売・ギフトチャネル向けに棚へそのまま並べられるパウチ。ベトナム国内の Bếp Phèn Food ラインを含みます。",
+  pk3_t:"OEM / プライベートブランド",pk3_d:"貴社ブランドのデザインで印刷・包装します。デザインファイルをお送りいただければ形態をご提案します。",
+  pk4_t:"輸出書類",pk4_d:"輸入市場の要件と契約の合意に基づき、書類一式を準備します。",
+  pack_img1_cap:"塩味ローストカシュー——小売包装",pack_img2_cap:"真空密封パウチ",
+  ord_title:"お見積もりの流れ",
+  o1_t:"お問い合わせ送信",o1_d:"グレード、予定数量、包装形態、納品先をお知らせください。",
+  o2_t:"お見積もり・サンプル",o2_d:"ご要望に合わせてお見積もりし、グレードと品質確認用のサンプルをお送りします。",
+  o3_t:"注文確定",o3_d:"双方で仕様、包装、価格、納品条件を確認します。",
+  o4_t:"包装・出荷",o4_d:"注文に基づき製造・包装し、合意どおり輸送へ引き渡します。",
+  ord_cta:"見積もり依頼を送る",
+  faq_title:"よくある質問",
+  faq1_q:"サンプルはどう依頼すればよいですか？",
+  faq1_a:"WhatsApp、メール、または下記見積もりフォームから、グレードと予定数量をお知らせください。発送前に、サンプルの送付方法と送料（かかる場合）を確認します。",
+  faq2_q:"価格はどのように見積もられますか？",
+  faq2_a:"価格はグレード、数量、包装形態、納品条件によって決まります。これらの情報を添えてお問い合わせいただければ、貴社のご注文に合わせたお見積もりをご提示します。",
+  faq3_q:"包装にはどのような選択肢がありますか？",
+  faq3_a:"ご要望に応じて柔軟に対応します：食品メーカー向けバルク袋、小売用パウチ、OEM／プライベートブランド包装。詳細な形態は注文ごとに確認します。",
+  faq4_q:"プライベートブランドに対応していますか？",
+  faq4_a:"はい。Cao Lầu FCは、貴社ブランドのデザインに基づくOEM／プライベートブランド包装に対応しています。包装仕様のご要望をお送りいただければ、ご提案とお見積もりをいたします。",
+  faq5_q:"最も早い連絡方法は何ですか？",
+  faq5_a:"+84 932 155 039 へ電話、またはWhatsApp/Zaloでメッセージをお送りいただければ、代表の Nguyễn Thành Lâm が直接対応します。メールは ntlam1229@gmail.com です。会社のFacebookページからもメッセージできます。",
+  contact_title:"お問い合わせ・見積もり依頼",
+  contact_sub:"グレード、予定数量、包装形態、納品先をお送りください——お見積もりとサンプルのご案内を返信いたします。",
+  c_addr_k:"所在地",c_rep_k:"担当者",c_rep_v:"Nguyễn Thành Lâm——会社代表",c_phone_k:"電話 / Zalo",
+  form_title:"見積もり依頼",form_sub:"下記をご入力ください。WhatsAppまたはメール用にメッセージが自動で作成されます。",
+  f_name:"お名前 *",f_name_ph:"お名前",f_company:"会社名",f_company_ph:"会社名",
+  f_country:"国 / 納品先",f_country_ph:"例：UAE、インド、オランダ…",f_product:"製品 / グレード *",
+  f_qty:"予定数量",f_qty_ph:"例：20ftコンテナ1本、月5トン…",
+  f_msg:"ご要望",f_msg_ph:"包装形態、プライベートブランド、サンプル希望…",
+  f_send_wa:"WhatsAppで送る",f_send_mail:"メールで送る",
+  f_note:"このフォームは、作成済みメッセージでWhatsApp／メールアプリを開きます——このページに情報は保存されません。",
+  f_required:"返信時のお呼び方のため、お名前をご入力ください。",
+  f_other:"その他 / OEM——プライベートブランド",
+  back_top:"トップへ戻る",
+  foot_links:"クイックリンク",foot_contact:"お問い合わせ",foot_packing:"包装・ご注文",
+  foot_reels:"Facebookの工場動画",foot_rights:"無断転載を禁じます。",
+  foot_retail:"Bếp Phèn Food は Cao Lầu FC の小売・ギフトラインです。",
+  msg_hello:"Cao Lầu FC 御中、カシューナッツのお見積もりをお願いいたします：",
+  msg_name:"名前",msg_company:"会社",msg_country:"国/納品先",msg_product:"製品/グレード",
+  msg_qty:"予定数量",msg_note:"ご要望",msg_subject:"カシュー見積もり依頼——",
+  msg_interest:function(g){return g+"に関心があります。お見積もりとサンプル情報をお送りください。";}
+},
+ar:{
+  nav_story:"قصتنا",download_catalogue:"تنزيل الكتالوج",stat4_lbl:"تعبئة بالعلامة الخاصة",
+  trust1_t:"HACCP",trust1_d:"سلامة الغذاء",
+  trust2_t:"ISO 22000:2018",trust2_d:"إدارة سلامة الغذاء",
+  trust3_t:"5 أطنان/يوم",trust3_d:"طاقة التعبئة",
+  trust4_t:"OEM / علامة خاصة",trust4_d:"تعبئة تحمل علامتكم التجارية",
+  trust5_t:"عيّنات عند الطلب",trust5_d:"تحققوا من الدرجة قبل الطلب",
+  story_eyebrow:"قصتنا",story_title:"ثلاثة فصول، سلسلة توريد واحدة",
+  story_sub:"من مناطق زراعة الكاجو في فيتنام إلى عبوات جاهزة تحمل علامتكم التجارية — ثلاث مراحل لرحلة واحدة.",
+  ch1_k:"مصدر المواد الخام",ch1_t:"من مناطق زراعة الكاجو في فيتنام",
+  ch1_p:"يُشترى الكاجو من مناطق زراعته في فيتنام ويُختار حسب الدرجة قبل المعالجة والتعبئة. تُفحص كل دفعة بصريًا وتُتحقق مواصفاتها وفق ما اتُّفق عليه مع العميل.",
+  ch1_a:"شراء من مناطق زراعة الكاجو في فيتنام",ch1_b:"اختيار المواد الخام حسب الدرجة",ch1_c:"فحص بصري لكل دفعة",
+  ch2_k:"المعالجة والتعبئة",ch2_t:"الفرز والفحص والتعبئة في المصنع",
+  ch2_p:"في مصنع المعالجة والتعبئة، تُقشّر حبات الكاجو وتُفرز حسب الدرجة وتُفحص جودتها وتُوزن وتُعبّأ في أكياس بطاقة 5 أطنان/يوم، وفق معايير HACCP · ISO 22000:2018.",
+  ch2_a:"حبات بيضاء W240–W450 وقطع مكسّرة وSSP",ch2_b:"وزن وفحص كل كيس جاهز",ch2_c:"معايير HACCP · ISO 22000:2018",
+  ch3_k:"التصدير وOEM",ch3_t:"من أكياس الجملة إلى علامتكم الخاصة",
+  ch3_p:"تُعبّأ المنتجات الجاهزة في أكياس كبيرة لمصانع الأغذية، أو أكياس تجزئة جاهزة للعرض على الرفوف، أو عبوات OEM/علامة خاصة وفق تصميم العميل. العيّنات وعروض الأسعار عند الطلب، ومستندات التصدير تُجهّز وفق الاتفاق.",
+  ch3_a:"أكياس جملة وأكياس تجزئة مرنة",ch3_b:"OEM / علامة خاصة وفق تصميمكم",ch3_c:"عيّنات وعروض أسعار عند الطلب",
+  foot_cert:"HACCP · ISO 22000:2018 · طاقة التعبئة 5 أطنان/يوم",
+  doc_title:"CAO LẦU FC — كاجو فيتنامي للتصدير | W240 · W320 · W450 · OEM",
+  meta_desc:"توفر Cao Lầu FC حبات كاجو فيتنامية W240 وW320 وW450 وقطعًا مكسّرة وSSP وكاجو محمّصًا مملّحًا للجملة والتصدير، مع تعبئة OEM/علامة خاصة.",
+  prod_eyebrow:"منتجاتنا",proc_eyebrow:"عملية الإنتاج",reel_eyebrow:"داخل المصنع",
+  about_eyebrow:"مرحبًا بكم في Cao Lầu FC",pack_eyebrow:"التعبئة والطلب",faq_eyebrow:"الأسئلة الشائعة",
+  contact_eyebrow:"اتصلوا بنا",ghost_factory:"المصنع",foot_faq:"الأسئلة الشائعة",
+  p4_tag:"OEM · علامة خاصة",p4_code2:"علامة خاصة",
+  aria_lang:"اللغة",aria_logo:"CAO LẦU FC — استيراد وتصدير",aria_main_nav:"التنقل الرئيسي",
+  aria_mobile_nav:"تنقل الجوال",aria_menu:"القائمة",aria_wa_float:"WhatsApp +84 932 155 039",
+  aria_lightbox:"عارض الصور",aria_close:"إغلاق",
+  top_addr:"شوان باك، دونغ ناي، فيتنام",
+  nav_about:"من نحن",nav_products:"المنتجات",nav_process:"العملية",nav_factory:"المصنع",nav_contact:"اتصلوا بنا",nav_quote:"اطلبوا عرض سعر",
+  hero_tag:"جملة · تصدير · OEM",
+  hero_l1:"كاجو فيتنامي",hero_l2:"للأسواق العالمية",
+  hero_sub:"حبات بيضاء W240 وW320 وW450 وقطع مكسّرة وقطع SSP الصغيرة وكاجو محمّص مملّح للمستوردين والموزّعين ومصنّعي الأغذية. تعبئة مرنة ودعم OEM/علامة خاصة، وعيّنات وعروض أسعار عند الطلب.",
+  hero_cta1:"اطلبوا عرض سعر",hero_cta2:"شاهدوا المصنع",
+  hero_cap:"صورة حقيقية من مصنع المعالجة والتعبئة",
+  stat1_unit:"طن/يوم",stat1_lbl:"طاقة التعبئة",stat2_lbl:"حبات بيضاء ومكسّرة وSSP",
+  marquee:["W240","W320","W450","قطع مكسّرة","SSP","محمّص مملّح","OEM / علامة خاصة","تصدير"],
+  prod_title:"منتجات الكاجو",
+  prod_sub:"أربع مجموعات منتجات رئيسية للجملة والتصدير وتصنيع الأغذية. اضغطوا «اطلبوا عرض سعر» لإرسال استفسار مع تحديد المجموعة مسبقًا.",
+  p1_t:"حبات بيضاء كاملة",p1_d:"حبات بيضاء كاملة بأحجام متعددة للتجزئة والتحميص المملّح والهدايا وتعبئة العلامة الخاصة. W320 هي الدرجة الأكثر تداولًا في السوق العالمية.",
+  p2_t:"قطع مكسّرة وSSP",p2_code1:"قطع مكسّرة",p2_d:"مكوّن اقتصادي لمصانع المخبوزات والحلويات والآيس كريم والحبوب والإضافات — نكهة كاجو كاملة بتكلفة أقل من الحبات الكاملة.",
+  p3_t:"كاجو محمّص مملّح",p3_code1:"حبات كاملة",p3_tag:"محمّص مملّح",p3_d:"حبات كاملة محمّصة حتى اللون الذهبي ومملّحة باعتدال، جاهزة لعبوات التجزئة ومنتجات الهدايا أو علامتكم الخاصة.",
+  p4_t:"تعبئة OEM / علامة خاصة",p4_d:"تعبئة تحمل علامة العميل: أكياس كبيرة للتصنيع، وأكياس تجزئة، وعبوات علامة خاصة مطبوعة وفق التصميم المقدّم.",
+  quote_link:"اطلبوا سعر هذه المجموعة",spec_quote:"عرض سعر",
+  spec_eyebrow:"جدول الدرجات",spec_title:"مواصفات الدرجات",
+  spec_sub:"درجات حبات الكاجو الفيتنامية القياسية — اضغطوا على الملصق لعرض كتالوج الشركة.",
+  th_grade:"الدرجة",th_desc:"الوصف",th_count:"عدد الحبات / رطل",th_use:"الاستخدامات المعتادة",
+  spec_note:"ملاحظة: عدد الحبات/رطل هو تعريف الدرجات القياسية. المواصفات التفصيلية لكل دفعة — الرطوبة ونسبة الكسر وشكل التعبئة — تُؤكّد في كل عرض سعر.",
+  poster1_cap:"كتالوج درجات حبات الكاجو",poster2_cap:"كتالوج توريد الكاجو الفاخر",
+  factory_eyebrow:"صور حقيقية",factory_title:"داخل مصنع المعالجة والتعبئة",
+  factory_sub:"صور حقيقية من المصنع والمستودع: الفرز والفحص والوزن والتعبئة والتخزين. اضغطوا على أي صورة لتكبيرها.",
+  g_banner_cap:"منطقة التعبئة — أكياس جاهزة وصناديق فرز",
+  g1_cap:"فرز حبات الكاجو يدويًا حسب الدرجة",
+  g2_cap:"وزن وفحص كل كيس جاهز",
+  g3_cap:"فحص جودة حبات الكاجو في المصنع",
+  g4_cap:"أكياس جاهزة مخزّنة في المستودع، جاهزة للشحن",
+  g5_cap:"استلام الكاجو الخام في ساحة المصنع",
+  g6_cap:"كاجو محمّص معبّأ بتفريغ الهواء",
+  factory_note:"صور حقيقية من مصنع المعالجة والتعبئة، منشورة على صفحة الشركة في فيسبوك.",
+  proc_title:"عملية الإنتاج والتعبئة",
+  proc_sub:"ست خطوات من استلام المواد الخام إلى الشحن، مضبوطة وفق المواصفات المتفق عليها في كل طلب.",
+  s1_t:"استلام المواد الخام",s1_d:"استلام واختيار حبات الكاجو الفيتنامية المناسبة لكل درجة ومتطلبات العميل.",
+  s2_t:"إزالة القشرة والتقشير",s2_d:"إزالة القشرة الصلبة والقشرة الرقيقة آليًا، مع الحفاظ على الحبات كاملة ونظيفة.",
+  s3_t:"الفرز حسب الدرجة",s3_d:"فرز الحبات البيضاء W240 وW320 وW450 والقطع المكسّرة وSSP حسب الحجم.",
+  s4_t:"فحص الجودة",s4_d:"فحص بصري وتحقق من المواصفات وفق متطلبات الطلب المؤكدة.",
+  s5_t:"التعبئة",s5_d:"أكياس جملة أو أكياس تجزئة أو عبوات OEM/علامة خاصة — بطاقة 5 أطنان/يوم.",
+  s6_t:"الشحن والتصدير",s6_d:"تجهيز البضائع والمستندات وفق الاتفاق وتسليمها للنقل.",
+  reel_title:"فيديوهات حقيقية من المصنع",
+  reel_sub:"فيديوهات قصيرة صُوّرت في المصنع وبساتين الكاجو ونُشرت على صفحة الشركة في فيسبوك. اضغطوا على أي فيديو لمشاهدته هنا — واسحبوا أفقيًا لمشاهدة المزيد.",
+  reel_all:"شاهدوا كل الفيديوهات",reel_watch:"شاهدوا على فيسبوك ↖",reel_play:"تشغيل الفيديو",
+  orchard_eyebrow:"مصدر المواد الخام",orchard_l1:"من بساتين الكاجو",orchard_l2:"في فيتنام",
+  orchard_p:"يُشترى الكاجو من مناطق زراعته في فيتنام ويُختار حسب الدرجة قبل المعالجة والتعبئة. تُفحص كل دفعة بصريًا وتُتحقق مواصفاتها وفق ما اتُّفق عليه مع العميل.",
+  about_title:"نبذة عن الشركة",
+  about_p1:"شركة Cao Lầu FC للتجارة والاستيراد والتصدير المحدودة توفر حبات الكاجو الفيتنامية للجملة والتصدير: حبات بيضاء W240 وW320 وW450 وقطع مكسّرة وقطع SSP الصغيرة وكاجو كامل محمّص مملّح.",
+  about_p2:"بطاقة تعبئة تبلغ 5 أطنان/يوم، وخيارات تعبئة مرنة ودعم OEM/علامة خاصة، ترافق الشركة العملاء من العيّنات وعروض الأسعار إلى التعبئة والشحن. جميع الاستفسارات يتعامل معها مباشرة ممثل الشركة، السيد Nguyễn Thành Lâm.",
+  serve_t:"عملاؤنا:",serve_d:"المستوردون والموزّعون ومصنّعو الأغذية. خط التجزئة والهدايا المحلي يحمل علامة Bếp Phèn Food.",
+  legal_name_k:"الاسم القانوني",legal_name_v:"شركة Cao Lầu FC للتجارة والاستيراد والتصدير المحدودة",
+  legal_tax_k:"الرقم الضريبي",legal_addr_k:"العنوان",
+  legal_addr_v:"رقم 68، المجموعة 7، القرية 2، بلدية شوان باك، محافظة دونغ ناي، فيتنام",
+  legal_rep_k:"الممثل القانوني",legal_std_k:"المعايير",
+  about_cap:"منطقة التعبئة في المصنع",
+  pack_title:"التعبئة وكيفية الطلب",
+  pk1_t:"أكياس جملة كبيرة",pk1_d:"أكياس كبيرة لمصنّعي الأغذية والموزّعين؛ يُؤكّد شكل الكيس ووزنه في كل طلب.",
+  pk2_t:"أكياس تجزئة وهدايا",pk2_d:"أكياس جاهزة للعرض على الرفوف لقنوات التجزئة والهدايا، بما فيها خط Bếp Phèn Food المحلي.",
+  pk3_t:"OEM / علامة خاصة",pk3_d:"طباعة وتعبئة وفق تصميم علامة العميل؛ أرسلوا ملفات التصميم للحصول على إرشادات الشكل.",
+  pk4_t:"مستندات التصدير",pk4_d:"تُجهّز مجموعات المستندات وفق متطلبات سوق الاستيراد وما اتُّفق عليه في العقد.",
+  pack_img1_cap:"كاجو محمّص مملّح — تعبئة تجزئة",pack_img2_cap:"كيس مفرّغ من الهواء",
+  ord_title:"خطوات طلب عرض السعر",
+  o1_t:"أرسلوا الاستفسار",o1_d:"أخبرونا بالدرجة والكمية المتوقعة وشكل التعبئة ووجهة التسليم.",
+  o2_t:"عرض السعر والعيّنات",o2_d:"نقدّم عرض سعر وفق احتياجاتكم ونرسل عيّنات لفحص الدرجة والجودة.",
+  o3_t:"تأكيد الطلب",o3_d:"يؤكد الطرفان المواصفات والتعبئة والسعر وشروط التسليم.",
+  o4_t:"التعبئة والشحن",o4_d:"الإنتاج والتعبئة وفق الطلب، والتسليم للنقل كما اتُّفق.",
+  ord_cta:"أرسلوا طلب عرض سعر",
+  faq_title:"الأسئلة الشائعة",
+  faq1_q:"كيف أطلب عيّنة؟",
+  faq1_a:"تواصلوا عبر WhatsApp أو البريد الإلكتروني أو نموذج عرض السعر أدناه، مع ذكر الدرجة والكمية المتوقعة. ستؤكد الشركة طريقة إرسال العيّنة وتكلفة شحنها (إن وجدت) قبل الإرسال.",
+  faq2_q:"كيف تُسعّر المنتجات؟",
+  faq2_a:"يعتمد السعر على الدرجة والكمية وشكل التعبئة وشروط التسليم. أرسلوا استفسارًا يتضمن هذه المعلومات للحصول على عرض سعر خاص بطلبكم.",
+  faq3_q:"ما خيارات التعبئة المتاحة؟",
+  faq3_a:"تعبئة مرنة عند الطلب: أكياس كبيرة لمصنّعي الأغذية، وأكياس تجزئة، وعبوات OEM/علامة خاصة. تُؤكّد الأشكال التفصيلية في كل طلب.",
+  faq4_q:"هل توفر الشركة العلامة الخاصة (private label)؟",
+  faq4_a:"نعم. تدعم Cao Lầu FC تعبئة OEM/علامة خاصة وفق تصميم علامة العميل. أرسلوا متطلبات التعبئة للحصول على الإرشادات وعرض السعر.",
+  faq5_q:"ما أسرع طريقة للتواصل؟",
+  faq5_a:"اتصلوا أو راسلوا عبر WhatsApp/Zalo على الرقم +84 932 155 039 للتواصل مباشرة مع السيد Nguyễn Thành Lâm، أو أرسلوا بريدًا إلكترونيًا إلى ntlam1229@gmail.com. يمكنكم أيضًا مراسلة صفحة الشركة على فيسبوك.",
+  contact_title:"التواصل وطلب عرض السعر",
+  contact_sub:"أرسلوا الدرجة والكمية المتوقعة وشكل التعبئة ووجهة التسليم — وسنرد بعرض السعر وخيارات العيّنات.",
+  c_addr_k:"العنوان",c_rep_k:"جهة الاتصال",c_rep_v:"السيد Nguyễn Thành Lâm — ممثل الشركة",c_phone_k:"الهاتف / Zalo",
+  form_title:"طلب عرض سعر",form_sub:"املأوا المعلومات أدناه، وسيُجهّز النص مسبقًا للإرسال عبر WhatsApp أو البريد الإلكتروني.",
+  f_name:"الاسم الكامل *",f_name_ph:"اسمكم",f_company:"الشركة",f_company_ph:"اسم الشركة",
+  f_country:"الدولة / وجهة التسليم",f_country_ph:"مثال: الإمارات، الهند، هولندا…",f_product:"المنتج / الدرجة *",
+  f_qty:"الكمية المتوقعة",f_qty_ph:"مثال: حاوية 20 قدمًا واحدة، 5 أطنان/شهر…",
+  f_msg:"متطلباتكم",f_msg_ph:"شكل التعبئة، العلامة الخاصة، طلب العيّنات…",
+  f_send_wa:"إرسال عبر WhatsApp",f_send_mail:"إرسال عبر البريد الإلكتروني",
+  f_note:"يفتح هذا النموذج تطبيق WhatsApp/البريد الإلكتروني لديكم مع رسالة مجهّزة مسبقًا — لا تُحفظ أي معلومات في هذه الصفحة.",
+  f_required:"يرجى إدخال اسمكم حتى نعرف كيف نخاطبكم عند الرد.",
+  f_other:"أخرى / OEM — علامة خاصة",
+  back_top:"العودة إلى الأعلى",
+  foot_links:"روابط سريعة",foot_contact:"التواصل",foot_packing:"التعبئة والطلب",
+  foot_reels:"فيديوهات المصنع على فيسبوك",foot_rights:"جميع الحقوق محفوظة.",
+  foot_retail:"Bếp Phèn Food هو خط التجزئة والهدايا التابع لـ Cao Lầu FC.",
+  msg_hello:"مرحبًا Cao Lầu FC، أود طلب عرض سعر للكاجو:",
+  msg_name:"الاسم",msg_company:"الشركة",msg_country:"الدولة/وجهة التسليم",msg_product:"المنتج/الدرجة",
+  msg_qty:"الكمية المتوقعة",msg_note:"المتطلبات",msg_subject:"طلب عرض سعر كاجو — ",
+  msg_interest:function(g){return "أنا مهتم بـ"+g+". يرجى إرسال عرض السعر ومعلومات العيّنات.";}
 }};
 
 var GRADES = [
-{id:"w240",code:"W240",desc:{vi:"Nhân trắng nguyên hạt, cỡ lớn",en:"Whole white kernels, large"},count:"220–240",
- use:{vi:"Bán lẻ cao cấp, quà tặng",en:"Premium retail, gift packs"}},
-{id:"w320",code:"W320",desc:{vi:"Nhân trắng nguyên hạt, grade phổ biến",en:"Whole white kernels, standard grade"},count:"300–320",
- use:{vi:"Bán lẻ, rang muối, OEM",en:"Retail, roasted salted, OEM"}},
-{id:"w450",code:"W450",desc:{vi:"Nhân trắng nguyên hạt, cỡ nhỏ",en:"Whole white kernels, smaller size"},count:"400–450",
- use:{vi:"Snack, dòng giá tốt, chế biến",en:"Snacks, value lines, processing"}},
-{id:"broken",code:{vi:"Hạt vỡ",en:"Broken"},desc:{vi:"Nhân vỡ (WS / LP / SP) cho chế biến",en:"Broken pieces (WS / LP / SP) for processing"},count:"—",
- use:{vi:"Bánh kẹo, kem, ngũ cốc",en:"Bakery, ice cream, cereals"}},
-{id:"ssp",code:"SSP",desc:{vi:"Hạt băm nhỏ SSP",en:"SSP small chopped pieces"},count:"—",
- use:{vi:"Topping, bánh kẹo, kem, nhân thực phẩm",en:"Toppings, bakery, ice cream, fillings"}},
-{id:"roasted",code:{vi:"Rang muối",en:"Roasted"},desc:{vi:"Hạt nguyên rang muối",en:"Whole roasted salted cashews"},count:{vi:"Theo grade",en:"By grade"},
- use:{vi:"Bán lẻ, quà tặng, OEM",en:"Retail, gift packs, OEM"}}
+{id:"w240",code:"W240",
+ desc:{vi:"Nhân trắng nguyên hạt, cỡ lớn",en:"Whole white kernels, large",zh:"整粒白仁，大规格",ja:"ホールホワイトカーネル（大粒）",ar:"حبات بيضاء كاملة، حجم كبير"},count:"220–240",
+ use:{vi:"Bán lẻ cao cấp, quà tặng",en:"Premium retail, gift packs",zh:"高端零售、礼盒",ja:"高級小売、ギフト",ar:"تجزئة فاخرة وهدايا"}},
+{id:"w320",code:"W320",
+ desc:{vi:"Nhân trắng nguyên hạt, grade phổ biến",en:"Whole white kernels, standard grade",zh:"整粒白仁，通用等级",ja:"ホールホワイトカーネル（標準グレード）",ar:"حبات بيضاء كاملة، درجة قياسية"},count:"300–320",
+ use:{vi:"Bán lẻ, rang muối, OEM",en:"Retail, roasted salted, OEM",zh:"零售、盐焗、OEM",ja:"小売、塩味ロースト、OEM",ar:"تجزئة ومحمّص مملّح وOEM"}},
+{id:"w450",code:"W450",
+ desc:{vi:"Nhân trắng nguyên hạt, cỡ nhỏ",en:"Whole white kernels, smaller size",zh:"整粒白仁，小规格",ja:"ホールホワイトカーネル（小粒）",ar:"حبات بيضاء كاملة، حجم أصغر"},count:"400–450",
+ use:{vi:"Snack, dòng giá tốt, chế biến",en:"Snacks, value lines, processing",zh:"零食、经济型产品线、食品加工",ja:"スナック、バリューライン、加工",ar:"وجبات خفيفة وخطوط اقتصادية وتصنيع"}},
+{id:"broken",code:{vi:"Hạt vỡ",en:"Broken",zh:"碎仁",ja:"ブロークン",ar:"قطع مكسّرة"},
+ desc:{vi:"Nhân vỡ (WS / LP / SP) cho chế biến",en:"Broken pieces (WS / LP / SP) for processing",zh:"供食品加工的碎仁（WS / LP / SP）",ja:"加工用ブロークンピース（WS / LP / SP）",ar:"قطع مكسّرة (WS / LP / SP) للتصنيع"},count:"—",
+ use:{vi:"Bánh kẹo, kem, ngũ cốc",en:"Bakery, ice cream, cereals",zh:"烘焙、冰淇淋、谷物",ja:"製菓・製パン、アイスクリーム、シリアル",ar:"مخبوزات وآيس كريم وحبوب"}},
+{id:"ssp",code:"SSP",
+ desc:{vi:"Hạt băm nhỏ SSP",en:"SSP small chopped pieces",zh:"SSP 小碎粒",ja:"SSP小粒チョップ",ar:"قطع SSP الصغيرة المفرومة"},count:"—",
+ use:{vi:"Topping, bánh kẹo, kem, nhân thực phẩm",en:"Toppings, bakery, ice cream, fillings",zh:"配料、烘焙、冰淇淋、食品馅料",ja:"トッピング、製菓、アイスクリーム、フィリング",ar:"إضافات ومخبوزات وآيس كريم وحشوات"}},
+{id:"roasted",code:{vi:"Rang muối",en:"Roasted",zh:"盐焗",ja:"塩味ロースト",ar:"محمّص مملّح"},
+ desc:{vi:"Hạt nguyên rang muối",en:"Whole roasted salted cashews",zh:"整粒盐焗腰果",ja:"ホール塩味ローストカシュー",ar:"كاجو كامل محمّص مملّح"},
+ count:{vi:"Theo grade",en:"By grade",zh:"按等级",ja:"グレードによる",ar:"حسب الدرجة"},
+ use:{vi:"Bán lẻ, quà tặng, OEM",en:"Retail, gift packs, OEM",zh:"零售、礼盒、OEM",ja:"小売、ギフト、OEM",ar:"تجزئة وهدايا وOEM"}}
 ];
 
 var REELS = [
 {url:"https://www.facebook.com/reel/3296140237214215",img:"img13.webp",
- title:{vi:"Đóng gói hạt điều tại nhà máy",en:"Cashew packing at the factory"},
- date:{vi:"Tháng 6/2026",en:"Jun 2026"}},
+ title:{vi:"Đóng gói hạt điều tại nhà máy",en:"Cashew packing at the factory",zh:"工厂腰果包装",ja:"工場でのカシュー包装",ar:"تعبئة الكاجو في المصنع"},
+ date:{vi:"Tháng 6/2026",en:"Jun 2026",zh:"2026年6月",ja:"2026年6月",ar:"يونيو 2026"}},
 {url:"https://www.facebook.com/reel/1697187544757590",img:"img02.webp",
- title:{vi:"Máy tách vỏ lụa đang vận hành",en:"Skin-peeling machine in operation"},
- date:{vi:"Tháng 5/2026",en:"May 2026"}},
+ title:{vi:"Máy tách vỏ lụa đang vận hành",en:"Skin-peeling machine in operation",zh:"去皮机运行中",ja:"皮むき機の稼働の様子",ar:"آلة التقشير أثناء العمل"},
+ date:{vi:"Tháng 5/2026",en:"May 2026",zh:"2026年5月",ja:"2026年5月",ar:"مايو 2026"}},
 {url:"https://www.facebook.com/reel/819483987512360",img:"img04.webp",
- title:{vi:"Nhà máy hoạt động ổn định mỗi ngày",en:"A factory that runs steadily every day"},
- date:{vi:"Tháng 5/2026",en:"May 2026"}},
+ title:{vi:"Nhà máy hoạt động ổn định mỗi ngày",en:"A factory that runs steadily every day",zh:"工厂每天稳定运转",ja:"毎日安定して稼働する工場",ar:"مصنع يعمل بثبات كل يوم"},
+ date:{vi:"Tháng 5/2026",en:"May 2026",zh:"2026年5月",ja:"2026年5月",ar:"مايو 2026"}},
 {url:"https://www.facebook.com/reel/1448261750120145",img:"img15.webp",
- title:{vi:"Sản phẩm đóng gói & nguồn hàng ổn định",en:"Packed products & stable supply"},
- date:{vi:"Tháng 4/2026",en:"Apr 2026"}},
+ title:{vi:"Sản phẩm đóng gói & nguồn hàng ổn định",en:"Packed products & stable supply",zh:"包装成品与稳定货源",ja:"包装済み製品と安定した供給",ar:"منتجات معبّأة وإمداد مستقر"},
+ date:{vi:"Tháng 4/2026",en:"Apr 2026",zh:"2026年4月",ja:"2026年4月",ar:"أبريل 2026"}},
 {url:"https://www.facebook.com/reel/1515427673843684",img:"img09.webp",
- title:{vi:"Vùng trồng điều vào mùa thu hoạch",en:"Cashew orchards before harvest"},
- date:{vi:"Tháng 3/2026",en:"Mar 2026"}},
+ title:{vi:"Vùng trồng điều vào mùa thu hoạch",en:"Cashew orchards before harvest",zh:"收获季前的腰果产区",ja:"収穫期を迎えるカシュー産地",ar:"بساتين الكاجو قبل الحصاد"},
+ date:{vi:"Tháng 3/2026",en:"Mar 2026",zh:"2026年3月",ja:"2026年3月",ar:"مارس 2026"}},
 {url:"https://www.facebook.com/reel/1273329998198479",img:"img10.webp",
- title:{vi:"Vườn điều",en:"Cashew grove"},
- date:{vi:"Tháng 3/2026",en:"Mar 2026"}}
+ title:{vi:"Vườn điều",en:"Cashew grove",zh:"腰果园",ja:"カシュー園",ar:"بستان كاجو"},
+ date:{vi:"Tháng 3/2026",en:"Mar 2026",zh:"2026年3月",ja:"2026年3月",ar:"مارس 2026"}}
 ];
 
+/* image alt text for zh/ja/ar, keyed by the original VI/EN alt (VI/EN keep the original) */
+var ALT_I18N = {
+"Logo CAO LẦU FC — Import & Export":{zh:"CAO LẦU FC 标志——进出口",ja:"CAO LẦU FC ロゴ——輸出入",ar:"شعار CAO LẦU FC — استيراد وتصدير"},
+"Logo CAO LẦU FC — Quality, Import & Export":{zh:"CAO LẦU FC 标志——品质、进出口",ja:"CAO LẦU FC ロゴ——品質、輸出入",ar:"شعار CAO LẦU FC — جودة واستيراد وتصدير"},
+"Xưởng chế biến hạt điều với đống nhân điều và công nhân phân loại / Cashew processing facility with kernel pile and sorting workers":{zh:"腰果加工工厂，堆放的腰果仁与分级工人",ja:"カシュー加工工場、カーネルの山と選別作業員",ar:"مصنع معالجة كاجو مع كومة حبات وعمال فرز"},
+"Nhân điều trắng nguyên hạt / Whole white cashew kernels":{zh:"整粒白腰果仁",ja:"ホールホワイトカシューカーネル",ar:"حبات كاجو بيضاء كاملة"},
+"Công nhân phân loại nhân điều tại xưởng / Workers sorting cashew kernels at the facility":{zh:"工人在工厂分级腰果仁",ja:"工場でカシューカーネルを選別する作業員",ar:"عمال يفرزون حبات الكاجو في المصنع"},
+"Hạt điều nguyên rang muối / Roasted salted whole cashews":{zh:"整粒盐焗腰果",ja:"ホール塩味ローストカシュー",ar:"كاجو كامل محمّص مملّح"},
+"Hũ và túi hạt điều đóng gói bán lẻ / Retail jars and pouches of packed cashews":{zh:"零售包装的腰果罐与袋",ja:"小売包装のカシューの瓶とパウチ",ar:"برطمانات وأكياس كاجو معبّأة للتجزئة"},
+"Catalogue các grade nhân điều Cao Lầu FC / Cao Lau FC cashew kernel grades catalogue":{zh:"Cao Lầu FC 腰果仁等级目录",ja:"Cao Lầu FC カシューカーネル・グレードカタログ",ar:"كتالوج درجات حبات الكاجو من Cao Lầu FC"},
+"Catalogue cung ứng hạt điều Cao Lầu FC / Cao Lau FC premium cashew supply catalogue":{zh:"Cao Lầu FC 优质腰果供应目录",ja:"Cao Lầu FC プレミアムカシュー供給カタログ",ar:"كتالوج توريد الكاجو الفاخر من Cao Lầu FC"},
+"Hoa điều nở trên cành / Cashew blossoms on the branch":{zh:"枝头绽放的腰果花",ja:"枝に咲くカシューの花",ar:"أزهار الكاجو على الغصن"},
+"Cây điều trong vườn / Cashew tree in the orchard":{zh:"果园里的腰果树",ja:"果樹園のカシューの木",ar:"شجرة كاجو في البستان"},
+"Bao hạt điều trên cân điện tử / Cashew sack on a digital scale":{zh:"电子秤上的腰果袋",ja:"デジタル秤の上のカシューの袋",ar:"كيس كاجو على ميزان رقمي"},
+"Túi hạt điều rang hút chân không / Vacuum-packed roasted cashews":{zh:"真空包装的烘烤腰果",ja:"真空包装のローストカシュー",ar:"كاجو محمّص معبّأ بتفريغ الهواء"},
+"Khu vực đóng gói với bao hạt điều và két nhựa xanh / Packing area with cashew sacks and blue crates":{zh:"包装区，腰果袋与蓝色周转筐",ja:"包装エリア、カシューの袋と青いクレート",ar:"منطقة التعبئة مع أكياس كاجو وصناديق زرقاء"},
+"Công nhân phân loại nhân điều bằng tay / Workers hand-sorting cashew kernels":{zh:"工人手工分级腰果仁",ja:"手作業でカシューカーネルを選別する作業員",ar:"عمال يفرزون حبات الكاجو يدويًا"},
+"Kiểm tra nhân điều tại bàn phân loại / Inspecting kernels at the sorting table":{zh:"在分级台检验腰果仁",ja:"選別台でのカーネル検査",ar:"فحص الحبات على طاولة الفرز"},
+"Bao hạt điều trắng xếp chồng trong kho / Stacked white cashew sacks in the warehouse":{zh:"仓库里堆叠的白色腰果袋",ja:"倉庫に積まれた白いカシューの袋",ar:"أكياس كاجو بيضاء مكدّسة في المستودع"},
+"Xe tải chở hạt điều thô tại sân xưởng / Truck with raw cashews in the facility yard":{zh:"工厂院内装载原料腰果的卡车",ja:"工場ヤードの原料カシューを積んだトラック",ar:"شاحنة تحمل كاجو خامًا في ساحة المصنع"},
+"Túi hạt điều rang còn vỏ hút chân không / Vacuum-packed roasted in-shell cashews":{zh:"真空包装的带壳烘烤腰果",ja:"真空包装の殻付きローストカシュー",ar:"كاجو محمّص بقشره معبّأ بتفريغ الهواء"},
+"Xe tải hạt điều thô / Raw cashew truck":{zh:"原料腰果卡车",ja:"原料カシューのトラック",ar:"شاحنة كاجو خام"},
+"Xưởng chế biến hạt điều / Cashew processing facility":{zh:"腰果加工工厂",ja:"カシュー加工工場",ar:"مصنع معالجة الكاجو"},
+"Phân loại nhân điều / Sorting cashew kernels":{zh:"分级腰果仁",ja:"カシューカーネルの選別",ar:"فرز حبات الكاجو"},
+"Kiểm tra chất lượng nhân điều / Kernel quality inspection":{zh:"腰果仁质量检验",ja:"カーネルの品質検査",ar:"فحص جودة الحبات"},
+"Cân đóng bao hạt điều / Weighing packed cashew sacks":{zh:"称重已包装的腰果袋",ja:"包装済みカシュー袋の計量",ar:"وزن أكياس الكاجو المعبّأة"},
+"Bao thành phẩm trong kho / Finished sacks in warehouse":{zh:"仓库里的成品袋",ja:"倉庫の完成品の袋",ar:"أكياس جاهزة في المستودع"},
+"Khu vực đóng gói hạt điều / Cashew packing area":{zh:"腰果包装区",ja:"カシュー包装エリア",ar:"منطقة تعبئة الكاجو"},
+"Poster hạt điều rang muối Cao Lầu FC / Cao Lau FC salt roasted cashew poster":{zh:"Cao Lầu FC 盐焗腰果海报",ja:"Cao Lầu FC 塩味ローストカシューのポスター",ar:"ملصق الكاجو المحمّص المملّح من Cao Lầu FC"},
+"Túi hút chân không hạt điều rang / Vacuum bag of roasted cashews":{zh:"烘烤腰果真空袋",ja:"ローストカシューの真空袋",ar:"كيس مفرّغ من الهواء للكاجو المحمّص"}
+};
+
+var LANGS = {
+vi:{html:"vi",dir:"ltr",label:"VI"},en:{html:"en",dir:"ltr",label:"EN"},
+zh:{html:"zh-CN",dir:"ltr",label:"中文"},ja:{html:"ja",dir:"ltr",label:"日本語"},
+ar:{html:"ar",dir:"rtl",label:"العربية"}};
 var lang = "vi";
 var autoMsg = "";
+var autoGradeId = "";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function t(k){ return I18N[lang][k] || k; }
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || I18N.vi[k] || k; }
+function loc(o){ return typeof o === "string" ? o : (o[lang] || o.en || o.vi); }
 function $(s){ return document.querySelector(s); }
 function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
-function gradeCode(g){ return typeof g.code === "string" ? g.code : g.code[lang]; }
-function gradeCount(g){ return typeof g.count === "string" ? g.count : g.count[lang]; }
+function gradeCode(g){ return loc(g.code); }
+function gradeCount(g){ return loc(g.count); }
 
 function renderMarquee(){
   var track = $("#marqueeTrack"); track.innerHTML = "";
@@ -1484,11 +1996,11 @@ function renderSpec(){
     tr.innerHTML = '<td class="g"></td><td data-label=""></td><td class="muted" data-label=""></td><td class="muted" data-label=""></td><td></td>';
     var c = tr.children;
     c[0].textContent = gradeCode(g);
-    c[1].textContent = g.desc[lang]; c[1].setAttribute("data-label", t("th_desc"));
+    c[1].textContent = loc(g.desc); c[1].setAttribute("data-label", t("th_desc"));
     c[2].textContent = gradeCount(g); c[2].setAttribute("data-label", t("th_count"));
-    c[3].textContent = g.use[lang]; c[3].setAttribute("data-label", t("th_use"));
+    c[3].textContent = loc(g.use); c[3].setAttribute("data-label", t("th_use"));
     var b = document.createElement("button");
-    b.type = "button"; b.className = "spec-quote"; b.textContent = t("spec_quote") + " →";
+    b.type = "button"; b.className = "spec-quote"; b.textContent = t("spec_quote") + (lang === "ar" ? " ←" : " →");
     b.addEventListener("click", function(){ prefillQuote(g.id, gradeCode(g)); });
     c[4].appendChild(b);
     body.appendChild(tr);
@@ -1499,33 +2011,25 @@ function renderReels(){
   REELS.forEach(function(r){
     var card = document.createElement("div"); card.className = "reel-card";
     var frame = document.createElement("div"); frame.className = "reel-frame";
-    var facade = document.createElement("button");
-    facade.type = "button"; facade.className = "reel-facade";
-    facade.setAttribute("aria-label", t("reel_play") + ": " + r.title[lang]);
-    facade.innerHTML = '<img alt="" loading="lazy" /><span class="shade"></span>' +
-      '<span class="fb-tag">Facebook Reel</span>' +
-      '<span class="play"><svg><use href="#i-play"/></svg></span>' +
-      '<span class="meta"><span class="r-title"></span><span class="r-date"></span></span>';
-    facade.querySelector("img").src = r.img;
-    facade.querySelector(".r-title").textContent = r.title[lang];
-    facade.querySelector(".r-date").textContent = r.date[lang] + " · CAO LẦU FC";
-    facade.addEventListener("click", function(){
-      var iframe = document.createElement("iframe");
-      iframe.src = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(r.url) + "&show_text=false&width=272";
-      iframe.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-      iframe.setAttribute("referrerpolicy","no-referrer");
-      iframe.setAttribute("loading","lazy");
-      iframe.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
-      iframe.setAttribute("allowfullscreen","");
-      iframe.title = r.title[lang];
-      frame.innerHTML = "";
-      frame.appendChild(iframe);
-    });
-    frame.appendChild(facade);
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(r.url) + "&show_text=false&width=272";
+    iframe.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    iframe.setAttribute("referrerpolicy","no-referrer");
+    iframe.setAttribute("loading","lazy");
+    iframe.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+    iframe.setAttribute("allowfullscreen","");
+    iframe.title = t("reel_play") + ": " + loc(r.title);
+    frame.appendChild(iframe);
+    var caption = document.createElement("div"); caption.className = "reel-caption";
+    var capTitle = document.createElement("span"); capTitle.className = "r-title";
+    capTitle.textContent = loc(r.title);
+    var capDate = document.createElement("span"); capDate.className = "r-date";
+    capDate.textContent = loc(r.date) + " · CAO LẦU FC";
+    caption.appendChild(capTitle); caption.appendChild(capDate);
     var link = document.createElement("a");
     link.className = "reel-link"; link.href = r.url; link.target = "_blank"; link.rel = "noopener";
     link.textContent = t("reel_watch");
-    card.appendChild(frame); card.appendChild(link);
+    card.appendChild(frame); card.appendChild(caption); card.appendChild(link);
     rail.appendChild(card);
   });
 }
@@ -1534,7 +2038,7 @@ function renderSelect(){
   sel.innerHTML = "";
   GRADES.forEach(function(g){
     var o = document.createElement("option");
-    o.value = g.id; o.textContent = gradeCode(g) + " — " + g.desc[lang];
+    o.value = g.id; o.textContent = gradeCode(g) + " — " + loc(g.desc);
     sel.appendChild(o);
   });
   var other = document.createElement("option");
@@ -1546,6 +2050,7 @@ function prefillQuote(id, label){
   var sel = $("#fProduct"); sel.value = id;
   var msg = $("#fMsg");
   if(!msg.value.trim() || msg.value === autoMsg){
+    autoGradeId = id;
     autoMsg = t("msg_interest")(label);
     msg.value = autoMsg;
   }
@@ -1565,22 +2070,72 @@ $all("[data-grade]").forEach(function(b){
   });
 });
 function applyLang(next){
+  if(!I18N[next]) next = "vi";
   lang = next;
-  document.documentElement.lang = lang;
+  var meta = LANGS[lang];
+  document.documentElement.lang = meta.html;
+  document.documentElement.dir = meta.dir;
   document.title = t("doc_title");
+  var md = document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content", t("meta_desc"));
   $all("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
   $all("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
-  $("#lang-vi").classList.toggle("active", lang === "vi");
-  $("#lang-en").classList.toggle("active", lang === "en");
-  $("#lang-vi").setAttribute("aria-pressed", lang === "vi");
-  $("#lang-en").setAttribute("aria-pressed", lang === "en");
+  $all("img[alt]").forEach(function(img){
+    if(img.dataset.origAlt === undefined) img.dataset.origAlt = img.getAttribute("alt");
+    var tr = ALT_I18N[img.dataset.origAlt];
+    img.alt = (tr && tr[lang]) ? tr[lang] : img.dataset.origAlt;
+  });
+  $("#langCurrent").textContent = meta.label;
+  $("#langBtn").setAttribute("aria-label", t("aria_lang") + ": " + meta.label);
+  $("#langMenu").setAttribute("aria-label", t("aria_lang"));
+  $all("#langMenu button").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  $("#logoLink").setAttribute("aria-label", t("aria_logo"));
+  $("#mainNav").setAttribute("aria-label", t("aria_main_nav"));
+  $("#mobileNav").setAttribute("aria-label", t("aria_mobile_nav"));
+  $("#burger").setAttribute("aria-label", t("aria_menu"));
+  $("#floatWa").setAttribute("aria-label", t("aria_wa_float"));
+  $("#lightbox").setAttribute("aria-label", t("aria_lightbox"));
+  $("#lbClose").setAttribute("aria-label", t("aria_close"));
   $("#backTop").setAttribute("aria-label", t("back_top"));
   var note = $("#formNote");
   note.textContent = t("f_note"); note.style.color = ""; note.style.fontWeight = "";
   renderMarquee(); renderSpec(); renderReels(); renderSelect();
+  var msg = $("#fMsg");
+  if(autoMsg && msg.value === autoMsg && autoGradeId){
+    var g = GRADES.filter(function(x){ return x.id === autoGradeId; })[0];
+    var label = autoGradeId === "other" ? t("f_other") : gradeCode(g);
+    autoMsg = t("msg_interest")(label);
+    msg.value = autoMsg;
+  }
+  try{ localStorage.setItem("cao-lau-fc-lang", lang); }catch(e){}
 }
-$("#lang-vi").addEventListener("click", function(){ applyLang("vi"); });
-$("#lang-en").addEventListener("click", function(){ applyLang("en"); });
+(function(){
+  var box = $("#langBox"), btn = $("#langBtn"), menu = $("#langMenu");
+  function setOpen(open){
+    menu.hidden = !open;
+    box.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  $all("#langMenu button").forEach(function(b){
+    b.addEventListener("click", function(){
+      applyLang(b.getAttribute("data-lang"));
+      setOpen(false);
+      btn.focus();
+    });
+  });
+  document.addEventListener("click", function(e){
+    if(!menu.hidden && !box.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !menu.hidden){ setOpen(false); btn.focus(); }
+  });
+})();
 
 function productLabel(){
   var sel = $("#fProduct");
@@ -1734,7 +2289,7 @@ $("#backTop").addEventListener("click", function(){
     if(!down) return;
     var dx = e.clientX - startX;
     if(Math.abs(dx) > 6) moved = true;
-    rail.scrollLeft = startScroll - dx;
+    rail.scrollLeft = startScroll - dx * (document.documentElement.dir === "rtl" ? -1 : 1);
   });
   window.addEventListener("pointerup", function(){
     down = false; rail.classList.remove("dragging");
@@ -1745,7 +2300,9 @@ $("#backTop").addEventListener("click", function(){
 })();
 
 $("#year").textContent = new Date().getFullYear();
-applyLang("vi");
+var savedLang = null;
+try{ savedLang = localStorage.getItem("cao-lau-fc-lang"); }catch(e){}
+applyLang(I18N[savedLang] ? savedLang : "vi");
 })();
 </script>
 </body>
