@@ -36,10 +36,10 @@ section{padding:96px 0;position:relative}
 ::selection{background:var(--yellow);color:var(--navy)}
 
 /* ---------- reveal animation ---------- */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .rv-l{opacity:0;transform:translateX(-28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .rv-r{opacity:0;transform:translateX(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .rv.in,.js .rv-l.in,.js .rv-r.in{opacity:1;transform:none}
+.js .rv{transform:translateY(34px);transition:transform .7s var(--ease)}
+.js .rv-l{transform:translateX(-28px);transition:transform .7s var(--ease)}
+.js .rv-r{transform:translateX(28px);transition:transform .7s var(--ease)}
+.js .rv.in,.js .rv-l.in,.js .rv-r.in{transform:none}
 .js .d1{transition-delay:.08s}.js .d2{transition-delay:.16s}.js .d3{transition-delay:.24s}.js .d4{transition-delay:.32s}
 
 /* ---------- shared ---------- */
@@ -274,8 +274,6 @@ table.spec td.muted{color:var(--muted)}
 .reel-frame{position:relative;aspect-ratio:9/16;background:var(--navy);border-radius:10px;overflow:hidden;
   box-shadow:0 6px 18px rgba(17,17,17,.16)}
 .reel-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-  text-transform:uppercase;color:#1d2a38;background:var(--yellow);padding:4px 10px;border-radius:4px}
-  background:rgba(255,255,255,.94);display:grid;place-items:center;transition:transform .4s var(--ease);box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .reel-caption{padding:14px 2px 0}
 .reel-caption .r-title{display:block;font-weight:800;font-size:1rem;line-height:1.45;color:var(--navy)}
 .reel-caption .r-date{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
@@ -637,7 +635,8 @@ footer h4{color:var(--tan)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .js .rv,.js .rv-l,.js .rv-r,.js .hero-fade{opacity:1;transform:none}
+  .js .rv,.js .rv-l,.js .rv-r{transform:none}
+  .js .hero-fade{opacity:1;transform:none}
   .js .hero h1 .line>span{transform:none}
   .marquee-track{animation:none}
 }
@@ -1250,7 +1249,7 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
   </div>
 </footer>
 
-<button class="back-top" id="backTop" type="button" aria-label="Về đầu trang"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+<button class="back-top" id="backTop" type="button" aria-label="Về đầu trang" aria-hidden="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 <a class="float-wa" id="floatWa" href="https://wa.me/84932155039" target="_blank" rel="noopener" aria-label="WhatsApp +84 932 155 039"><svg><use href="#i-wa"/></svg></a>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -1920,9 +1919,9 @@ var REELS = [
 {url:"https://www.facebook.com/reel/819483987512360",img:"img04.webp",
  title:{vi:"Nhà máy hoạt động ổn định mỗi ngày",en:"A factory that runs steadily every day",zh:"工厂每天稳定运转",ja:"毎日安定して稼働する工場",ar:"مصنع يعمل بثبات كل يوم"},
  date:{vi:"Tháng 5/2026",en:"May 2026",zh:"2026年5月",ja:"2026年5月",ar:"مايو 2026"}},
-{url:"https://www.facebook.com/reel/1448261750120145",img:"img15.webp",
- title:{vi:"Sản phẩm đóng gói & nguồn hàng ổn định",en:"Packed products & stable supply",zh:"包装成品与稳定货源",ja:"包装済み製品と安定した供給",ar:"منتجات معبّأة وإمداد مستقر"},
- date:{vi:"Tháng 4/2026",en:"Apr 2026",zh:"2026年4月",ja:"2026年4月",ar:"أبريل 2026"}},
+{url:"https://www.facebook.com/reel/900051675922592",img:"img15.webp",
+ title:{vi:"Thành phẩm đóng túi — nguồn hạt điều chất lượng",en:"Bagged finished cashews — quality cashew sourcing",zh:"袋装成品——优质腰果货源",ja:"袋詰め完成品——高品質なカシューの供給",ar:"منتجات جاهزة معبّأة في أكياس — مصدر كاجو عالي الجودة"},
+ date:{vi:"Tháng 12/2025",en:"Dec 2025",zh:"2025年12月",ja:"2025年12月",ar:"ديسمبر 2025"}},
 {url:"https://www.facebook.com/reel/1515427673843684",img:"img09.webp",
  title:{vi:"Vùng trồng điều vào mùa thu hoạch",en:"Cashew orchards before harvest",zh:"收获季前的腰果产区",ja:"収穫期を迎えるカシュー産地",ar:"بساتين الكاجو قبل الحصاد"},
  date:{vi:"Tháng 3/2026",en:"Mar 2026",zh:"2026年3月",ja:"2026年3月",ar:"مارس 2026"}},
@@ -2257,7 +2256,10 @@ var parallaxEls = $all("[data-parallax]");
 var ticking = false;
 function onScroll(){
   header.classList.toggle("scrolled", window.scrollY > 40);
-  $("#backTop").classList.toggle("show", window.scrollY > 600);
+  var bt = $("#backTop"), btShow = window.scrollY > 600;
+  bt.classList.toggle("show", btShow);
+  bt.setAttribute("aria-hidden", btShow ? "false" : "true");
+  bt.tabIndex = btShow ? 0 : -1;
   if(!reduced){
     parallaxEls.forEach(function(el){
       var rect = el.parentElement.getBoundingClientRect();
