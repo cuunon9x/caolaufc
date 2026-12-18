@@ -715,6 +715,352 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
 [dir="rtl"] a[href*="wa.me"]:not(.float-wa),[dir="rtl"] a[href*="facebook.com"]{
   direction:ltr;unicode-bidi:isolate}
 </style>
+<style>
+/* ===== v10: animation system + new menu + shorter mobile ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* --- reveal: fade + ≤16px rise, 420ms, 60ms stagger capped at 300ms ---
+   Content is visible by default; the animation runs once when the element
+   enters the viewport, so nothing can ever be stranded invisible. */
+.js .rv,.js .rv-l,.js .rv-r{transform:none}
+.js .rv.in,.js .rv-l.in,.js .rv-r.in{animation:rvIn .42s var(--ease) both}
+.js .d1.in{animation-delay:.06s}.js .d2.in{animation-delay:.12s}
+.js .d3.in{animation-delay:.18s}.js .d4.in{animation-delay:.24s}
+@keyframes rvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* --- hero choreography + slow Ken Burns 1.00→1.05 --- */
+.hero-bg img{animation:heroZoom 18s var(--ease) infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+.js .hero h1 .line>span{animation-duration:.95s}
+.js .hero-fade{transform:translateY(16px);animation-duration:.8s}
+.js .hero-fade.f1{animation-delay:.38s}.js .hero-fade.f2{animation-delay:.52s}
+.js .hero-fade.f3{animation-delay:.66s}
+.marquee-track{animation-duration:38s}
+
+/* --- hover / press timing 100–150ms, gentle lifts --- */
+.btn{transition:transform .15s var(--ease),background .15s,color .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn svg{transition:transform .15s var(--ease)}
+.prod-card,.pack-item,.poster{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.prod-card:hover{transform:translateY(-3px)}
+.pack-item:hover,.poster:hover{transform:translateY(-2px)}
+.prod-card .ph img,.ch-media .main img,.g-item img,.step-row .thumb img{transition:transform .45s var(--ease)}
+.prod-card:hover .ph img{transform:scale(1.03)}
+.ch-media:hover .main img{transform:scale(1.03)}
+.g-item:hover img{transform:scale(1.03)}
+.quote-link,.quote-link svg,.spec-quote,.foot-links a{transition:all .15s var(--ease)}
+@media (hover:none){
+  .prod-card:hover,.pack-item:hover,.poster:hover,.btn:hover{transform:none}
+  .prod-card:active,.pack-item:active{transform:scale(.99)}
+  .btn:active,.quote-link:active,.spec-quote:active{transform:scale(.97)}
+  .btn-outline:hover{background:#fff;color:var(--navy)}
+  .spec-quote:hover{background:#fff;color:var(--navy)}
+}
+
+/* --- header: hide on scroll down, slim return on scroll up --- */
+header.site{transition:transform .35s var(--ease),background .35s,border-color .35s,box-shadow .35s}
+header.site.header-hidden{transform:translateY(-110%)}
+nav.main a::after{transition:transform .25s var(--ease);height:2px}
+nav.main a.active::after{transform:scaleX(1)}
+header.site.scrolled nav.main a.active{color:#000}
+.mobile-nav{display:none!important}
+header.site.scrolled .lang-btn,header.site.menu-open .lang-btn{color:#2b2925}
+header.site.scrolled .lang{background:rgba(20,17,12,.05);border-color:#ddd6c8}
+.lang-menu{animation:fadeSlide .22s var(--ease)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details[open] .a{animation:fadeSlide .25s var(--ease)}
+summary .plus{transition:transform .25s var(--ease),background .25s,color .25s}
+main{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+main.lang-fade{opacity:.25;transform:translateY(4px)}
+
+/* --- lightbox fade/scale --- */
+.lightbox{display:none}
+.lightbox.open{display:grid;animation:lbFade .25s var(--ease)}
+@keyframes lbFade{from{opacity:0}to{opacity:1}}
+.lightbox.open figure{animation:lbZoom .28s var(--ease)}
+@keyframes lbZoom{from{transform:scale(.97)}to{transform:none}}
+
+/* --- full-screen mobile menu --- */
+.menu-overlay{position:fixed;inset:0;z-index:85;background:var(--paper);
+  opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;
+  display:none;flex-direction:column;overflow-y:auto;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.menu-overlay.open,.menu-overlay.closing{display:flex}
+.menu-overlay.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+body.menu-lock{overflow:hidden}
+.mo-top{display:flex;align-items:center;justify-content:space-between;min-height:76px;flex:none}
+.mo-top img{height:56px;width:auto}
+.mo-close{width:48px;height:48px;border:1px solid #d8d2c4;border-radius:6px;background:transparent;
+  color:#1a1a1a;font-size:1.25rem;line-height:1;display:grid;place-items:center}
+.mo-nav{display:flex;flex-direction:column;flex:1;justify-content:center;padding-block:12px}
+.mo-nav a{display:flex;align-items:baseline;gap:16px;min-height:56px;padding:10px 2px;
+  color:#1a1a1a;text-decoration:none;font-weight:700;font-size:1.5rem;line-height:1.35;
+  border-bottom:1px solid var(--line);opacity:0;transform:translateY(12px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),color .15s}
+.mo-nav a .mo-no{font-size:.8rem;font-weight:800;color:var(--tan);letter-spacing:.08em}
+.mo-nav a.active{color:var(--tan)}
+.mo-nav a.active .mo-no{color:#1a1a1a}
+.menu-overlay.open .mo-nav a{opacity:1;transform:none}
+.menu-overlay.open .mo-nav a:nth-child(1){transition-delay:.05s}
+.menu-overlay.open .mo-nav a:nth-child(2){transition-delay:.11s}
+.menu-overlay.open .mo-nav a:nth-child(3){transition-delay:.17s}
+.menu-overlay.open .mo-nav a:nth-child(4){transition-delay:.23s}
+.menu-overlay.open .mo-nav a:nth-child(5){transition-delay:.29s}
+.menu-overlay.open .mo-nav a:nth-child(6){transition-delay:.35s}
+.mo-contact{flex:none;padding-block:18px 22px;border-top:1px solid var(--line)}
+.mo-contact .mo-label{font-size:.72rem;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.mo-actions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.mo-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  padding:10px 8px;border-radius:6px;border:1px solid #cfc9bc;background:#fff;color:#161616;
+  font-weight:700;font-size:.92rem;text-decoration:none;text-align:center}
+.mo-actions a svg{width:18px;height:18px;flex:none}
+.mo-actions a.mo-primary{background:#161616;color:#fff;border-color:#161616}
+
+/* --- mobile sticky bottom action bar --- */
+.mobile-bar{display:none}
+.gallery-more{display:none}
+.legal-toggle{display:none}
+.chapter-rail{display:contents}
+.rail-dots{display:none}
+
+@media (max-width:1080px){
+  header.site .bar{gap:12px}
+  header.site .lang{margin-inline-start:auto}
+  header.site .burger{margin-inline-start:2px}
+  .lang-btn{padding:8px 10px;font-size:.86rem;gap:6px}
+}
+
+/* ===== shorter mobile ≤760px ===== */
+@media (max-width:760px){
+  body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .float-wa,.back-top{display:none!important}
+  section{padding:48px 0}
+  .sec-head{margin-bottom:26px;gap:4px}
+  .sec-head h2{font-size:1.55rem}
+  .sec-head .sub{font-size:.95rem}
+  .sec-no{font-size:2rem}
+  .eyebrow{font-size:.66rem}
+
+  /* compact hero */
+  .hero{min-height:auto}
+  .hero-inner{padding-top:148px}
+  .hero h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin:16px 0 12px}
+  .hero-sub{font-size:.96rem}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 30px}
+  .hero-ctas .btn{min-height:50px;padding:11px 12px;font-size:.92rem}
+  .hero-ctas .btn:first-child{grid-column:1/-1}
+  .hero-stats .stat{padding:13px 14px 16px}
+  .hero-stats .stat:nth-child(odd){padding-inline-start:0}
+  .stat .num{font-size:1.22rem}
+  .stat .lbl{font-size:.8rem;margin-top:2px}
+  .marquee{padding:10px 0}
+  .marquee-track .seq{font-size:.82rem;gap:22px;padding-right:22px}
+
+  /* trust strip as rail */
+  .trust-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;
+    margin-inline:-18px;padding:4px 18px 14px;scrollbar-width:none}
+  .trust-grid::-webkit-scrollbar{display:none}
+  .trust-item{flex:0 0 auto;min-width:225px;scroll-snap-align:start;
+    border:1px solid var(--line)!important;border-radius:8px;padding:16px!important;
+    margin-inline-end:12px;background:var(--cream)}
+  .trust-item:last-child{margin-inline-end:0}
+
+  /* generic snap rails */
+  .prod-grid,.chapter-rail,.process-list,.pack-list,.posters{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+    margin-inline:-18px;padding:4px 18px 8px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch}
+  .prod-grid::-webkit-scrollbar,.chapter-rail::-webkit-scrollbar,
+  .process-list::-webkit-scrollbar,.pack-list::-webkit-scrollbar,
+  .posters::-webkit-scrollbar{display:none}
+  .rail-dots{display:flex;justify-content:center;gap:7px;padding:10px 0 2px}
+  .rail-dots i{width:7px;height:7px;border-radius:50%;background:#d8d2c4;
+    transition:background .2s,transform .2s}
+  .rail-dots i.on{background:#161616;transform:scale(1.25)}
+
+  /* products rail */
+  .prod-card,.prod-card.wide,.prod-card.narrow{flex:0 0 78vw;max-width:340px;scroll-snap-align:start}
+  .prod-card .ph img,.prod-card.narrow .ph img{aspect-ratio:16/10}
+  .prod-card .body{padding:20px 20px 22px}
+  .prod-card h3{font-size:1.2rem;margin-bottom:8px}
+  .prod-card p{font-size:.95rem}
+  .quote-link{margin-top:12px}
+
+  /* grades: compact card rows */
+  .spec-grid{gap:28px}
+  table.spec thead{display:none}
+  table.spec tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;
+    grid-template-areas:"g btn" "desc desc" "count use";padding:13px 16px;
+    border-top:1px solid var(--line)}
+  table.spec tbody td{display:block;border-top:0;padding:1px 0}
+  table.spec td.g{grid-area:g;font-size:1.12rem;align-self:center}
+  table.spec tbody td:nth-child(2){grid-area:desc;font-size:.94rem}
+  table.spec tbody td:nth-child(3){grid-area:count;font-size:.88rem}
+  table.spec tbody td:nth-child(4){grid-area:use;font-size:.88rem;text-align:end}
+  table.spec tbody td:nth-child(5){grid-area:btn;align-self:center}
+  table.spec td[data-label]::before{content:attr(data-label)": ";display:inline;
+    font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  table.spec tbody td:nth-child(2)[data-label]::before,
+  table.spec tbody td:nth-child(4)[data-label]::before{content:none}
+  .spec-quote{min-height:44px;padding:7px 12px;font-size:.88rem}
+  .spec-note{margin-top:12px;font-size:.88rem}
+  .posters{max-width:none}
+  .poster{flex:0 0 58vw;max-width:250px;scroll-snap-align:start}
+  .poster img{aspect-ratio:3/3.9}
+  .posters .poster-download{flex:0 0 58vw;max-width:250px;align-self:center;
+    scroll-snap-align:start;width:auto;margin-top:0}
+
+  /* story chapters rail */
+  .chapter-rail{align-items:stretch}
+  .chapter,.chapter.rev{flex:0 0 84vw;max-width:360px;scroll-snap-align:start;
+    display:block;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:20px;margin:0}
+  .chapter:first-of-type{padding-top:20px}
+  .chapter:last-of-type{padding-bottom:20px}
+  .ch-num{font-size:3.4rem;top:10px;inset-inline-end:14px;opacity:.22}
+  .chapter.rev .ch-num{inset-inline-start:auto;inset-inline-end:14px}
+  .ch-media{margin-bottom:16px}
+  .ch-media .main img{aspect-ratio:16/10}
+  .ch-media .inset{display:none}
+  .chapter h3{font-size:1.3rem;margin:10px 0 10px}
+  .ch-copy>p{font-size:.95rem}
+  .ch-points{margin-top:14px}
+  .ch-points li{padding:8px 0;font-size:.92rem}
+
+  /* factory: 2-col thumbs, first 4 + show more */
+  .factory-banner{margin-bottom:16px}
+  .factory-banner img{aspect-ratio:16/10}
+  .factory-banner figcaption{inset-inline-start:12px;bottom:12px;font-size:.85rem;padding:6px 10px}
+  .gallery{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g-item{margin-bottom:0}
+  .g-item img{width:100%;height:100%;aspect-ratio:4/3.4;object-fit:cover}
+  .g-item figcaption{padding:30px 12px 10px;font-size:.78rem;line-height:1.4}
+  .gallery:not(.expanded) .g-item:nth-child(n+5){display:none}
+  .gallery-more{display:inline-flex;width:100%;margin-top:16px;min-height:50px}
+  .gallery-more svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+  .gallery-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .factory-note{margin-top:14px;font-size:.88rem}
+
+  /* process rail */
+  .step-row{flex:0 0 78vw;max-width:340px;scroll-snap-align:start;display:block;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+  .step-row:last-child{border-bottom:1px solid var(--line)}
+  .step-row.active{padding-inline-start:20px}
+  .step-row .no{font-size:2rem;margin-bottom:10px}
+  .step-row h3{font-size:1.08rem}
+  .step-row p{font-size:.93rem;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  .step-row .thumb{margin-top:14px;max-width:none}
+  .step-row .thumb img{aspect-ratio:16/9}
+
+  /* reels tighter */
+  .reel-card{flex-basis:60vw;max-width:236px}
+  .reel-caption{padding-top:10px}
+  .reel-caption .r-title{font-size:.93rem}
+  .reels-foot{justify-content:stretch}
+  .reels-foot .btn{width:100%}
+
+  /* about + legal accordion */
+  .about-grid{gap:28px}
+  .about-copy h2{font-size:1.55rem;margin:10px 0 14px}
+  .about-copy>p{font-size:.97rem;margin-bottom:12px}
+  .serve-line{margin:14px 0;font-size:.95rem}
+  .legal-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;
+    min-height:52px;padding:12px 16px;background:#fff;border:1px solid #d8d3c8;
+    border-radius:8px;font-weight:700;color:var(--navy);font-size:.98rem}
+  .legal-toggle svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+  .legal-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .legal-toggle[aria-expanded="true"]{border-radius:8px 8px 0 0;border-bottom:0}
+  .legal-list{display:none}
+  .legal-list.open{display:block;border-radius:0 0 8px 8px}
+  .legal-list .row{grid-template-columns:130px 1fr}
+  .legal-list .k{padding:10px 12px;font-size:.85rem}
+  .legal-list .v{padding:10px 12px;font-size:.9rem}
+  .about-media{grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+  .logo-box{padding:14px;display:grid;place-items:center}
+  .logo-box img{width:min(150px,92%)}
+  .about-photo img{height:100%;aspect-ratio:auto;object-fit:cover}
+  .about-photo figcaption{inset-inline-start:10px;bottom:10px;font-size:.78rem;padding:5px 9px}
+
+  /* packing rail + compact order steps */
+  .pack-grid{gap:30px}
+  .pack-item{flex:0 0 78vw;max-width:340px;scroll-snap-align:start;
+    grid-template-columns:46px 1fr;gap:14px;padding:18px}
+  .pack-item .ic{width:46px;height:46px}
+  .pack-item h3{font-size:1rem}
+  .pack-item p{font-size:.92rem}
+  .order-steps li{grid-template-columns:44px 1fr;gap:14px;padding:14px 0}
+  .order-steps .n{width:38px;height:38px}
+  .pack-side{gap:12px;margin-top:20px}
+  .pack-side img{aspect-ratio:16/11}
+
+  /* faq + contact tighter */
+  summary{padding:16px 2px;font-size:.99rem;min-height:56px}
+  summary .plus{width:34px;height:34px}
+  details .a{padding:0 2px 18px;font-size:.95rem}
+  .contact-grid{gap:24px}
+  .contact-block .head{padding:20px 20px 2px}
+  .contact-rows{padding:8px 20px 14px}
+  .c-row{grid-template-columns:118px 1fr;gap:12px;padding:11px 0;font-size:.93rem}
+  .quote-form{padding:22px 18px}
+  .form-grid{gap:13px}
+  .field textarea{min-height:82px}
+  .form-actions{gap:12px;margin-top:20px}
+  .form-actions .btn{min-height:52px}
+
+  /* footer compact */
+  footer{padding-top:48px}
+  .foot-big{font-size:2.5rem;margin-bottom:26px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:22px 18px;padding-bottom:30px}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  .foot-logo img{height:76px}
+  .foot-logo{margin-bottom:12px}
+
+  /* sticky bottom bar */
+  .mobile-bar{display:flex;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:58;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(252,251,248,.92);backdrop-filter:blur(14px) saturate(1.15);
+    -webkit-backdrop-filter:blur(14px) saturate(1.15);border-top:1px solid var(--line);
+    transform:translateY(115%);opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .3s var(--ease),opacity .3s var(--ease),visibility .3s}
+  .mobile-bar.show{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;padding:10px 8px;border-radius:6px;border:1px solid #cfc9bc;
+    background:#fff;color:#161616;font-weight:700;font-size:.92rem;
+    text-decoration:none;text-align:center;flex:1;line-height:1.3}
+  .mobile-bar a svg{width:18px;height:18px;flex:none}
+  .mobile-bar a.mb-primary{background:#161616;color:#fff;border-color:#161616;flex:1.3}
+  .mobile-bar a:active{transform:scale(.97)}
+}
+@media (max-width:560px){
+  header.site .bar{min-height:68px}
+  .logo-link img{height:54px}
+  header.site.scrolled .logo-link img{height:46px}
+  .c-row{grid-template-columns:104px 1fr}
+}
+
+@media print{
+  .js .rv,.js .rv-l,.js .rv-r{opacity:1!important;transform:none!important}
+  .mobile-bar,.menu-overlay,.float-wa,.back-top{display:none!important}
+  .legal-list{display:block!important}
+  .gallery .g-item{display:block!important}
+}
+/* --- reduced motion: everything still, everything visible --- */
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none}
+  .js .rv.in,.js .rv-l.in,.js .rv-r.in{animation:none}
+  .hero-bg img{animation:none}
+  .menu-overlay,.mo-nav a,.mobile-bar,header.site{transition:none}
+  .lightbox.open,.lightbox.open figure{animation:none}
+  .mo-nav a{opacity:1;transform:none}
+  .lang-menu,details[open] .a{animation:none}
+  main{transition:none}
+}
+</style>
 <link rel="canonical" href="https://cuunon9x.github.io/caolaufc/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="CAO LẦU FC" />
@@ -793,6 +1139,29 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
     <a class="btn btn-yellow" href="#contact" data-i18n="nav_quote">Nhận báo giá</a>
   </nav>
 </header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+  <div class="wrap mo-top">
+    <img src="img01.webp" alt="Logo CAO LẦU FC — Import &amp; Export" />
+    <button class="mo-close" id="menuClose" type="button"><span aria-hidden="true">✕</span><span class="sr-only" data-i18n="aria_close">Đóng</span></button>
+  </div>
+  <nav class="wrap mo-nav" id="menuNav" aria-label="Mobile">
+    <a href="#products"><span class="mo-no">01</span><span data-i18n="nav_products">Sản phẩm</span></a>
+    <a href="#story"><span class="mo-no">02</span><span data-i18n="nav_story">Câu chuyện</span></a>
+    <a href="#factory"><span class="mo-no">03</span><span data-i18n="nav_factory">Nhà máy</span></a>
+    <a href="#process"><span class="mo-no">04</span><span data-i18n="nav_process">Quy trình</span></a>
+    <a href="#about"><span class="mo-no">05</span><span data-i18n="nav_about">Giới thiệu</span></a>
+    <a href="#contact"><span class="mo-no">06</span><span data-i18n="nav_contact">Liên hệ</span></a>
+  </nav>
+  <div class="wrap mo-contact">
+    <div class="mo-label" data-i18n="menu_contact">Liên hệ nhanh</div>
+    <div class="mo-actions">
+      <a class="mo-primary" href="#contact"><span data-i18n="nav_quote">Nhận báo giá</span></a>
+      <a href="https://wa.me/84932155039" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <a href="mailto:ntlam1229@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Email</span></a>
+    </div>
+  </div>
+</div>
 
 <main id="top">
 <!-- HERO -->
@@ -1037,6 +1406,7 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
         <figcaption data-i18n="g6_cap">Hạt điều rang đóng túi hút chân không</figcaption>
       </figure>
     </div>
+    <button class="btn btn-outline gallery-more" id="galleryMore" type="button" aria-expanded="false"><span data-i18n="show_more">Xem thêm ảnh</span><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
     <p class="factory-note rv" data-i18n="factory_note">Hình ảnh thực tế từ xưởng chế biến &amp; đóng gói, đăng trên trang Facebook của công ty.</p>
   </div>
 </section>
@@ -1090,7 +1460,8 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
       <p data-i18n="about_p1">Công ty TNHH Thương mại và Xuất Nhập Khẩu Cao Lầu FC chuyên cung cấp nhân hạt điều Việt Nam cho bán buôn và xuất khẩu: nhân trắng W240, W320, W450, hạt vỡ, hạt băm SSP và hạt nguyên rang muối.</p>
       <p data-i18n="about_p2">Với công suất đóng gói 5 tấn/ngày, quy cách đóng gói linh hoạt và hỗ trợ bao bì OEM/nhãn riêng, công ty đồng hành cùng khách hàng từ gửi mẫu, báo giá đến đóng gói và giao hàng. Mọi yêu cầu được trao đổi trực tiếp với người đại diện — anh Nguyễn Thành Lâm.</p>
       <p class="serve-line"><b data-i18n="serve_t">Khách hàng phục vụ:</b> <span data-i18n="serve_d">nhà nhập khẩu, nhà phân phối, nhà máy chế biến thực phẩm. Dòng bán lẻ &amp; quà tặng trong nước mang nhãn Bếp Phèn Food.</span></p>
-      <div class="legal-list">
+      <button class="legal-toggle" id="legalToggle" type="button" aria-expanded="false"><span data-i18n="legal_info">Thông tin pháp lý</span><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <div class="legal-list" id="legalList">
         <div class="row"><div class="k" data-i18n="legal_name_k">Tên pháp lý</div><div class="v" data-i18n="legal_name_v">Công ty TNHH Thương mại và Xuất Nhập Khẩu Cao Lầu FC</div></div>
         <div class="row"><div class="k" data-i18n="legal_tax_k">Mã số thuế</div><div class="v">3604040586</div></div>
         <div class="row"><div class="k" data-i18n="legal_addr_k">Địa chỉ</div><div class="v" data-i18n="legal_addr_v">Số 68, tổ 7, Ấp 2, Xã Xuân Bắc, Tỉnh Đồng Nai, Việt Nam</div></div>
@@ -1252,6 +1623,12 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
 <button class="back-top" id="backTop" type="button" aria-label="Về đầu trang" aria-hidden="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 <a class="float-wa" id="floatWa" href="https://wa.me/84932155039" target="_blank" rel="noopener" aria-label="WhatsApp +84 932 155 039"><svg><use href="#i-wa"/></svg></a>
 
+<nav class="mobile-bar" id="mobileBar" aria-label="Quick actions" inert>
+  <a class="mb-primary" href="#contact"><span data-i18n="nav_quote">Nhận báo giá</span></a>
+  <a href="https://wa.me/84932155039" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a href="catalogue.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="download_catalogue">Tải catalogue</span></a>
+</nav>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
   <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
@@ -1377,7 +1754,7 @@ vi:{
   f_note:"Form mở ứng dụng WhatsApp/email của bạn với nội dung soạn sẵn — thông tin không được lưu trên trang này.",
   f_required:"Vui lòng nhập họ tên để chúng tôi tiện xưng hô khi phản hồi.",
   f_other:"Khác / OEM — nhãn riêng",
-  back_top:"Về đầu trang",
+  back_top:"Về đầu trang",show_more:"Xem thêm ảnh",show_less:"Thu gọn",legal_info:"Thông tin pháp lý",menu_contact:"Liên hệ nhanh",
   foot_links:"Liên kết nhanh",foot_contact:"Liên hệ",foot_packing:"Đóng gói & đặt hàng",
   foot_reels:"Reel nhà máy trên Facebook",foot_rights:"Bảo lưu mọi quyền.",
   foot_retail:"Bếp Phèn Food là dòng bán lẻ & quà tặng của Cao Lầu FC.",
@@ -1502,7 +1879,7 @@ en:{
   f_note:"This form opens your WhatsApp/email app with a pre-composed message — nothing is stored on this page.",
   f_required:"Please enter your name so we know how to address you.",
   f_other:"Other / OEM — Private Label",
-  back_top:"Back to top",
+  back_top:"Back to top",show_more:"Show more photos",show_less:"Show less",legal_info:"Legal information",menu_contact:"Quick contact",
   foot_links:"Quick links",foot_contact:"Contact",foot_packing:"Packing & ordering",
   foot_reels:"Factory reels on Facebook",foot_rights:"All rights reserved.",
   foot_retail:"Bep Phen Food is the retail & gift line of Cao Lau FC.",
@@ -1627,7 +2004,7 @@ zh:{
   f_note:"此表单会打开您的 WhatsApp/电子邮件应用并预填内容——本页不会保存任何信息。",
   f_required:"请输入您的姓名，以便我们在回复时称呼您。",
   f_other:"其他 / OEM——自有品牌",
-  back_top:"返回顶部",
+  back_top:"返回顶部",show_more:"查看更多照片",show_less:"收起",legal_info:"法律信息",menu_contact:"快速联系",
   foot_links:"快速链接",foot_contact:"联系我们",foot_packing:"包装与订购",
   foot_reels:"Facebook 上的工厂视频",foot_rights:"版权所有。",
   foot_retail:"Bếp Phèn Food 是 Cao Lầu FC 的零售与礼盒产品线。",
@@ -1752,7 +2129,7 @@ ja:{
   f_note:"このフォームは、作成済みメッセージでWhatsApp／メールアプリを開きます——このページに情報は保存されません。",
   f_required:"返信時のお呼び方のため、お名前をご入力ください。",
   f_other:"その他 / OEM——プライベートブランド",
-  back_top:"トップへ戻る",
+  back_top:"トップへ戻る",show_more:"写真をもっと見る",show_less:"折りたたむ",legal_info:"法人情報",menu_contact:"クイック連絡先",
   foot_links:"クイックリンク",foot_contact:"お問い合わせ",foot_packing:"包装・ご注文",
   foot_reels:"Facebookの工場動画",foot_rights:"無断転載を禁じます。",
   foot_retail:"Bếp Phèn Food は Cao Lầu FC の小売・ギフトラインです。",
@@ -1877,7 +2254,7 @@ ar:{
   f_note:"يفتح هذا النموذج تطبيق WhatsApp/البريد الإلكتروني لديكم مع رسالة مجهّزة مسبقًا — لا تُحفظ أي معلومات في هذه الصفحة.",
   f_required:"يرجى إدخال اسمكم حتى نعرف كيف نخاطبكم عند الرد.",
   f_other:"أخرى / OEM — علامة خاصة",
-  back_top:"العودة إلى الأعلى",
+  back_top:"العودة إلى الأعلى",show_more:"عرض المزيد من الصور",show_less:"عرض أقل",legal_info:"المعلومات القانونية",menu_contact:"تواصل سريع",
   foot_links:"روابط سريعة",foot_contact:"التواصل",foot_packing:"التعبئة والطلب",
   foot_reels:"فيديوهات المصنع على فيسبوك",foot_rights:"جميع الحقوق محفوظة.",
   foot_retail:"Bếp Phèn Food هو خط التجزئة والهدايا التابع لـ Cao Lầu FC.",
@@ -2229,7 +2606,7 @@ if("IntersectionObserver" in window && !reduced){
         io.unobserve(en.target);
       }
     });
-  }, {threshold: 0.03, rootMargin: "0px 0px 45% 0px"});
+  }, {threshold: 0.03, rootMargin: "0px 0px 12% 0px"});
   $all(".rv,.rv-l,.rv-r").forEach(function(el){ io.observe(el); });
 
   var stepIO = new IntersectionObserver(function(entries){
@@ -2305,6 +2682,213 @@ $("#year").textContent = new Date().getFullYear();
 var savedLang = null;
 try{ savedLang = localStorage.getItem("cao-lau-fc-lang"); }catch(e){}
 applyLang(I18N[savedLang] ? savedLang : "vi");
+})();
+</script>
+<script>
+/* ===== v10: menu, scrollspy, header hide, mobile bar, rails ===== */
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s){ return document.querySelector(s); }
+function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+var header = $("#header"), burger = $("#burger"), overlay = $("#menuOverlay");
+
+/* language selector lives in the sticky header on mobile/tablet */
+var langBox = $("#langBox"), topWrap = $(".topbar .wrap"), headerBar = $("header.site .bar");
+function placeLang(){
+  if(window.innerWidth <= 1080){ headerBar.insertBefore(langBox, burger); }
+  else { topWrap.appendChild(langBox); }
+}
+placeLang();
+
+/* wrap story chapters so they can become a snap rail on mobile
+   (display:contents keeps the desktop layout untouched) */
+(function(){
+  var chapters = $all("#story .chapter");
+  if(!chapters.length) return;
+  var rail = document.createElement("div");
+  rail.className = "chapter-rail";
+  chapters[0].parentNode.insertBefore(rail, chapters[0]);
+  chapters.forEach(function(c){ rail.appendChild(c); });
+})();
+
+/* progress dots under mobile rails */
+$all(".prod-grid,.chapter-rail,.process-list,.pack-list").forEach(function(rail){
+  var dots = document.createElement("div");
+  dots.className = "rail-dots"; dots.setAttribute("aria-hidden","true");
+  var n = rail.children.length;
+  for(var i = 0; i < n; i++){ dots.appendChild(document.createElement("i")); }
+  if(dots.firstChild) dots.firstChild.className = "on";
+  rail.parentNode.insertBefore(dots, rail.nextSibling);
+  var tick = false;
+  rail.addEventListener("scroll", function(){
+    if(tick) return; tick = true;
+    requestAnimationFrame(function(){
+      tick = false;
+      var card = rail.children[0]; if(!card) return;
+      var step = card.getBoundingClientRect().width + 16;
+      var idx = Math.max(0, Math.min(n - 1, Math.round(Math.abs(rail.scrollLeft) / step)));
+      Array.prototype.forEach.call(dots.children, function(d, j){
+        d.className = j === idx ? "on" : "";
+      });
+    });
+  }, {passive: true});
+});
+
+/* after a reveal finishes, drop the reveal classes so hover timing is snappy */
+document.addEventListener("animationend", function(e){
+  var el = e.target;
+  if(e.animationName !== "rvIn" || !el.classList) return;
+  if(el.classList.contains("in") &&
+     (el.classList.contains("rv") || el.classList.contains("rv-l") || el.classList.contains("rv-r"))){
+    el.classList.remove("rv","rv-l","rv-r","in","d1","d2","d3","d4");
+  }
+});
+
+/* ---------- full-screen mobile menu ---------- */
+var menuOpen = false;
+var menuCloseTimer = null;
+function setMenu(open){
+  if(menuCloseTimer){ clearTimeout(menuCloseTimer); menuCloseTimer = null; }
+  if(!open && menuOpen && !reduced){
+    overlay.classList.add("closing");
+    menuCloseTimer = setTimeout(function(){
+      overlay.classList.remove("closing"); menuCloseTimer = null;
+    }, 300);
+  } else {
+    overlay.classList.remove("closing");
+  }
+  menuOpen = open;
+  overlay.classList.toggle("open", open);
+  overlay.setAttribute("aria-hidden", open ? "false" : "true");
+  if(open){ overlay.removeAttribute("inert"); } else { overlay.setAttribute("inert",""); }
+  document.body.classList.toggle("menu-lock", open);
+  header.classList.toggle("menu-open", open);
+  header.classList.remove("header-hidden");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+  if(open){ $("#menuClose").focus({preventScroll: true}); }
+}
+burger.addEventListener("click", function(){ setMenu(!menuOpen); });
+$("#menuClose").addEventListener("click", function(){
+  setMenu(false); burger.focus({preventScroll: true});
+});
+$all("#menuNav a, .mo-actions a[href^='#']").forEach(function(a){
+  a.addEventListener("click", function(){ setMenu(false); });
+});
+document.addEventListener("keydown", function(e){
+  if(!menuOpen) return;
+  if(e.key === "Escape"){ setMenu(false); burger.focus({preventScroll: true}); return; }
+  if(e.key === "Tab"){
+    var focusables = $all("#menuOverlay a[href], #menuOverlay button");
+    if(!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener("resize", function(){
+  placeLang();
+  if(window.innerWidth > 1080 && menuOpen) setMenu(false);
+});
+
+/* ---------- scrollspy ---------- */
+var spyIds = ["products","story","factory","process","about","contact"];
+function setActive(id){
+  $all("#mainNav a, #menuNav a").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+  });
+}
+if("IntersectionObserver" in window){
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting) setActive(en.target.id);
+    });
+  }, {rootMargin: "-38% 0px -55% 0px"});
+  spyIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) spy.observe(el);
+  });
+}
+
+/* ---------- header hide/show + mobile bottom bar ---------- */
+var bar = $("#mobileBar"), contact = $("#contact"), hero = $(".hero");
+var contactInView = false, keyboardOpen = false, lastY = window.scrollY, ticking = false;
+function updateBar(){
+  var pastHero = window.scrollY > (hero ? hero.offsetHeight * 0.72 : 520);
+  var show = pastHero && !contactInView && !keyboardOpen && !menuOpen;
+  bar.classList.toggle("show", show);
+  if(show){ bar.removeAttribute("inert"); } else { bar.setAttribute("inert",""); }
+}
+if("IntersectionObserver" in window && contact){
+  new IntersectionObserver(function(entries){
+    contactInView = entries[0].isIntersecting;
+    updateBar();
+  }, {threshold: 0.08}).observe(contact);
+}
+if(window.visualViewport){
+  var baseH = window.visualViewport.height;
+  window.visualViewport.addEventListener("resize", function(){
+    keyboardOpen = window.visualViewport.height < baseH - 150;
+    if(!keyboardOpen) baseH = Math.max(baseH, window.visualViewport.height);
+    updateBar();
+  });
+}
+function onScrollV10(){
+  var y = window.scrollY, dy = y - lastY;
+  if(!reduced && !menuOpen){
+    if(y > 520 && dy > 6) header.classList.add("header-hidden");
+    else if(dy < -4 || y <= 520) header.classList.remove("header-hidden");
+  }
+  if(Math.abs(dy) > 2) lastY = y;
+  updateBar();
+  ticking = false;
+}
+window.addEventListener("scroll", function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(onScrollV10); }
+}, {passive: true});
+updateBar();
+
+/* ---------- gallery show more (mobile) + legal accordion (mobile) ---------- */
+var gallery = $(".gallery"), moreBtn = $("#galleryMore");
+if(gallery && moreBtn){
+  moreBtn.addEventListener("click", function(){
+    var expanded = gallery.classList.toggle("expanded");
+    moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var label = moreBtn.querySelector("[data-i18n]");
+    label.setAttribute("data-i18n", expanded ? "show_less" : "show_more");
+    label.textContent = dynamicLabel(expanded ? "show_less" : "show_more");
+  });
+}
+var legalToggle = $("#legalToggle"), legalList = $("#legalList");
+if(legalToggle && legalList){
+  legalToggle.addEventListener("click", function(){
+    var open = legalList.classList.toggle("open");
+    legalToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+}
+/* labels for stateful toggles, kept in sync with the page language */
+var DYN = {
+  vi:{show_more:"Xem thêm ảnh",show_less:"Thu gọn"},
+  en:{show_more:"Show more photos",show_less:"Show less"},
+  "zh-CN":{show_more:"查看更多照片",show_less:"收起"},
+  ja:{show_more:"写真をもっと見る",show_less:"折りたたむ"},
+  ar:{show_more:"عرض المزيد من الصور",show_less:"عرض أقل"}
+};
+function dynamicLabel(key){
+  var dict = DYN[document.documentElement.lang] || DYN.vi;
+  return dict[key] || key;
+}
+
+/* ---------- gentle fade on language switch ---------- */
+var main = $("main"), firstLang = false;
+new MutationObserver(function(){
+  if(firstLang){ firstLang = false; return; }
+  if(reduced) return;
+  main.classList.add("lang-fade");
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ main.classList.remove("lang-fade"); });
+  });
+}).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
 })();
 </script>
 </body>
