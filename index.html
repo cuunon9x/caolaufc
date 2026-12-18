@@ -787,30 +787,35 @@ main.lang-fade{opacity:.25;transform:translateY(4px)}
   opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
   transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;
   display:none;flex-direction:column;overflow-y:auto;
+  padding-top:env(safe-area-inset-top,0px);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .menu-overlay.open,.menu-overlay.closing{display:flex}
 .menu-overlay.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 body.menu-lock{overflow:hidden}
-.mo-top{display:flex;align-items:center;justify-content:space-between;min-height:76px;flex:none}
-.mo-top img{height:56px;width:auto}
-.mo-close{width:48px;height:48px;border:1px solid #d8d2c4;border-radius:6px;background:transparent;
-  color:#1a1a1a;font-size:1.25rem;line-height:1;display:grid;place-items:center}
-.mo-nav{display:flex;flex-direction:column;flex:1;justify-content:center;padding-block:12px}
-.mo-nav a{display:flex;align-items:baseline;gap:16px;min-height:56px;padding:10px 2px;
+/* top-aligned: header row, then nav right below it; the one calm gap
+   sits between the nav list and the quick-contact block (margin-top:auto) */
+.mo-top{display:flex;align-items:center;justify-content:space-between;flex:none;
+  padding-block:14px 0}
+.mo-top img{height:60px;width:auto}
+.mo-close{width:48px;height:48px;flex:none;border:1px solid #e8e3d8;border-radius:10px;
+  background:#fff;color:#1a1a1a;font-size:1.05rem;line-height:1;display:grid;place-items:center}
+.mo-nav{display:flex;flex-direction:column;flex:none;justify-content:flex-start;
+  padding-block:20px 24px}
+.mo-nav a{display:flex;align-items:baseline;gap:16px;min-height:60px;padding:12px 2px;
   color:#1a1a1a;text-decoration:none;font-weight:700;font-size:1.5rem;line-height:1.35;
-  border-bottom:1px solid var(--line);opacity:0;transform:translateY(12px);
-  transition:opacity .3s var(--ease),transform .3s var(--ease),color .15s}
+  border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);
+  transition:opacity .25s var(--ease),transform .25s var(--ease),color .15s}
 .mo-nav a .mo-no{font-size:.8rem;font-weight:800;color:var(--tan);letter-spacing:.08em}
 .mo-nav a.active{color:var(--tan)}
 .mo-nav a.active .mo-no{color:#1a1a1a}
 .menu-overlay.open .mo-nav a{opacity:1;transform:none}
-.menu-overlay.open .mo-nav a:nth-child(1){transition-delay:.05s}
-.menu-overlay.open .mo-nav a:nth-child(2){transition-delay:.11s}
-.menu-overlay.open .mo-nav a:nth-child(3){transition-delay:.17s}
-.menu-overlay.open .mo-nav a:nth-child(4){transition-delay:.23s}
-.menu-overlay.open .mo-nav a:nth-child(5){transition-delay:.29s}
-.menu-overlay.open .mo-nav a:nth-child(6){transition-delay:.35s}
-.mo-contact{flex:none;padding-block:18px 22px;border-top:1px solid var(--line)}
+.menu-overlay.open .mo-nav a:nth-child(1){transition-delay:0s}
+.menu-overlay.open .mo-nav a:nth-child(2){transition-delay:.04s}
+.menu-overlay.open .mo-nav a:nth-child(3){transition-delay:.08s}
+.menu-overlay.open .mo-nav a:nth-child(4){transition-delay:.12s}
+.menu-overlay.open .mo-nav a:nth-child(5){transition-delay:.16s}
+.menu-overlay.open .mo-nav a:nth-child(6){transition-delay:.2s}
+.mo-contact{flex:none;margin-top:auto;padding-block:18px 22px;border-top:1px solid var(--line)}
 .mo-contact .mo-label{font-size:.72rem;font-weight:800;letter-spacing:.18em;
   text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .mo-actions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
@@ -837,7 +842,26 @@ body.menu-lock{overflow:hidden}
 /* ===== shorter mobile ≤760px ===== */
 @media (max-width:760px){
   body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .float-wa,.back-top{display:none!important}
+  /* floating stack restored on mobile: WhatsApp disc + back-to-top disc
+     above it, rising clear of the sticky bottom bar when the bar shows
+     (bar = 70px + safe-area; stack sits 12px above it). inset-inline-end
+     mirrors the stack to bottom-left in RTL. JS toggles .show on each disc
+     and body.bar-show; both hide at the contact form, footer, and menu. */
+  .float-wa{inset-inline-end:16px;width:52px;height:52px;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+    transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s,bottom .3s var(--ease)}
+  .float-wa svg{width:26px;height:26px}
+  .float-wa.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .float-wa:active{transform:scale(.96)}
+  body.bar-show .float-wa{
+    bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .back-top{inset-inline-end:18px;border-radius:50%;
+    bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s,
+      bottom .3s var(--ease),background .3s}
+  body.bar-show .back-top{
+    bottom:calc(144px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   section{padding:48px 0}
   .sec-head{margin-bottom:26px;gap:4px}
   .sec-head h2{font-size:1.55rem}
@@ -890,23 +914,42 @@ body.menu-lock{overflow:hidden}
   .prod-card p{font-size:.95rem}
   .quote-link{margin-top:12px}
 
-  /* grades: compact card rows */
+  /* grades: compact card rows — table/tbody become blocks so each row grid
+     spans the full card width (a grid <tr> inside a table shrink-wraps to
+     its content, which made the quote button drift per card) */
   .spec-grid{gap:28px}
+  table.spec,table.spec tbody{display:block;width:100%}
   table.spec thead{display:none}
-  table.spec tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;
-    grid-template-areas:"g btn" "desc desc" "count use";padding:13px 16px;
+  table.spec tbody tr{display:grid;width:100%;
+    /* count column floor keeps the nowrap label from overflowing into the
+       use column when the use text is long (e.g. W450) */
+    grid-template-columns:minmax(168px,1fr) auto;
+    column-gap:14px;row-gap:3px;
+    grid-template-areas:"g btn" "desc desc" "count use";padding:16px 18px;
     border-top:1px solid var(--line)}
-  table.spec tbody td{display:block;border-top:0;padding:1px 0}
+  table.spec tbody tr:first-child{border-top:0}
+  table.spec tbody td{display:block;border-top:0;padding:0;min-width:0}
   table.spec td.g{grid-area:g;font-size:1.12rem;align-self:center}
   table.spec tbody td:nth-child(2){grid-area:desc;font-size:.94rem}
-  table.spec tbody td:nth-child(3){grid-area:count;font-size:.88rem}
-  table.spec tbody td:nth-child(4){grid-area:use;font-size:.88rem;text-align:end}
-  table.spec tbody td:nth-child(5){grid-area:btn;align-self:center}
+  /* count label + value never wrap mid-label; the use column wraps instead */
+  table.spec tbody td:nth-child(3){grid-area:count;font-size:.88rem;white-space:nowrap}
+  table.spec tbody td:nth-child(4){grid-area:use;font-size:.88rem;text-align:end;
+    justify-self:end;overflow-wrap:break-word}
+  table.spec tbody td:nth-child(5){grid-area:btn;align-self:center;justify-self:end}
   table.spec td[data-label]::before{content:attr(data-label)": ";display:inline;
+    white-space:nowrap;
     font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   table.spec tbody td:nth-child(2)[data-label]::before,
   table.spec tbody td:nth-child(4)[data-label]::before{content:none}
-  .spec-quote{min-height:44px;padding:7px 12px;font-size:.88rem}
+  /* fixed minimum width + pinned to the card's end edge: same x on every card */
+  .spec-quote{min-width:108px;min-height:46px;padding:9px 14px;font-size:.88rem;
+    white-space:nowrap;text-align:center}
+  /* very narrow: meta stacks vertically instead of squeezing */
+  @media (max-width:380px){
+    table.spec tbody tr{grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"g btn" "desc desc" "count count" "use use"}
+    table.spec tbody td:nth-child(4){text-align:start;justify-self:start}
+  }
   .spec-note{margin-top:12px;font-size:.88rem}
   .posters{max-width:none}
   .poster{flex:0 0 58vw;max-width:250px;scroll-snap-align:start}
@@ -1054,7 +1097,7 @@ body.menu-lock{overflow:hidden}
   .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none}
   .js .rv.in,.js .rv-l.in,.js .rv-r.in{animation:none}
   .hero-bg img{animation:none}
-  .menu-overlay,.mo-nav a,.mobile-bar,header.site{transition:none}
+  .menu-overlay,.mo-nav a,.mobile-bar,.float-wa,.back-top,header.site{transition:none}
   .lightbox.open,.lightbox.open figure{animation:none}
   .mo-nav a{opacity:1;transform:none}
   .lang-menu,details[open] .a{animation:none}
@@ -2633,10 +2676,8 @@ var parallaxEls = $all("[data-parallax]");
 var ticking = false;
 function onScroll(){
   header.classList.toggle("scrolled", window.scrollY > 40);
-  var bt = $("#backTop"), btShow = window.scrollY > 600;
-  bt.classList.toggle("show", btShow);
-  bt.setAttribute("aria-hidden", btShow ? "false" : "true");
-  bt.tabIndex = btShow ? 0 : -1;
+  /* back-to-top visibility is owned by updateBar() below, which also
+     knows about the contact section, footer, menu, and bottom bar */
   if(!reduced){
     parallaxEls.forEach(function(el){
       var rect = el.parentElement.getBoundingClientRect();
@@ -2767,6 +2808,7 @@ function setMenu(open){
   header.classList.remove("header-hidden");
   burger.setAttribute("aria-expanded", open ? "true" : "false");
   if(open){ $("#menuClose").focus({preventScroll: true}); }
+  updateBar(); /* bottom bar + floating discs hide while the menu is open */
 }
 burger.addEventListener("click", function(){ setMenu(!menuOpen); });
 $("#menuClose").addEventListener("click", function(){
@@ -2810,14 +2852,34 @@ if("IntersectionObserver" in window){
   });
 }
 
-/* ---------- header hide/show + mobile bottom bar ---------- */
+/* ---------- header hide/show + mobile bottom bar + floating stack ---------- */
 var bar = $("#mobileBar"), contact = $("#contact"), hero = $(".hero");
-var contactInView = false, keyboardOpen = false, lastY = window.scrollY, ticking = false;
+var floatWa = $("#floatWa"), backTop = $("#backTop"), footerEl = $("footer");
+var contactInView = false, footerInView = false, keyboardOpen = false,
+    lastY = window.scrollY, ticking = false;
 function updateBar(){
-  var pastHero = window.scrollY > (hero ? hero.offsetHeight * 0.72 : 520);
+  var y = window.scrollY;
+  var pastHero = y > (hero ? hero.offsetHeight * 0.72 : 520);
   var show = pastHero && !contactInView && !keyboardOpen && !menuOpen;
   bar.classList.toggle("show", show);
   if(show){ bar.removeAttribute("inert"); } else { bar.setAttribute("inert",""); }
+  /* floating stack rises above the bar while the bar is on screen */
+  document.body.classList.toggle("bar-show", show);
+  /* on mobile both discs hide at the quote form/contact, the footer,
+     the open menu, and while the keyboard is up; desktop is unchanged
+     (the .show class only has a hiding counterpart in the ≤760px CSS) */
+  var floatBlocked = contactInView || footerInView || keyboardOpen || menuOpen;
+  var waShow = y > 240 && !floatBlocked;
+  floatWa.classList.toggle("show", waShow);
+  /* while hidden on mobile it is also out of the tab order / AT tree;
+     on desktop the disc is always visible, so leave it reachable there */
+  var waHidden = window.innerWidth <= 760 && !waShow;
+  floatWa.setAttribute("aria-hidden", waHidden ? "true" : "false");
+  floatWa.tabIndex = waHidden ? -1 : 0;
+  var btShow = y > 600 && !(window.innerWidth <= 760 && floatBlocked);
+  backTop.classList.toggle("show", btShow);
+  backTop.setAttribute("aria-hidden", btShow ? "false" : "true");
+  backTop.tabIndex = btShow ? 0 : -1;
 }
 if("IntersectionObserver" in window && contact){
   new IntersectionObserver(function(entries){
@@ -2825,6 +2887,13 @@ if("IntersectionObserver" in window && contact){
     updateBar();
   }, {threshold: 0.08}).observe(contact);
 }
+if("IntersectionObserver" in window && footerEl){
+  new IntersectionObserver(function(entries){
+    footerInView = entries[0].isIntersecting;
+    updateBar();
+  }, {threshold: 0.05}).observe(footerEl);
+}
+window.addEventListener("resize", updateBar);
 if(window.visualViewport){
   var baseH = window.visualViewport.height;
   window.visualViewport.addEventListener("resize", function(){
