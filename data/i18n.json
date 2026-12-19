@@ -239,7 +239,10 @@
   "doc3_cap": "Kế hoạch thu hồi sản phẩm — Cao Lầu FC, 29/10/2025",
   "g8_cap": "Xe nâng chuyển bao bulk trong xưởng",
   "g9_cap": "Kho bao thành phẩm xếp pallet",
-  "g10_cap": "Dây chuyền phân loại nhân điều bằng tay"
+  "g10_cap": "Dây chuyền phân loại nhân điều bằng tay",
+  "cert_eyebrow": "Chứng nhận & giấy tờ",
+  "cert_title": "Hồ sơ chất lượng minh bạch",
+  "cert_sub": "Phiếu phân tích của Vinacontrol và các văn bản công bố của công ty. Bấm vào từng ảnh để xem lớn."
  },
  "en": {
   "nav_story": "Our Story",
@@ -481,7 +484,10 @@
   "doc3_cap": "Product recall plan — Cao Lau FC, 29 Oct 2025",
   "g8_cap": "Forklift moving bulk bags in the factory",
   "g9_cap": "Finished-goods warehouse with palletised bags",
-  "g10_cap": "Hand-sorting line for cashew kernels"
+  "g10_cap": "Hand-sorting line for cashew kernels",
+  "cert_eyebrow": "Certificates & documents",
+  "cert_title": "Transparent quality documentation",
+  "cert_sub": "Vinacontrol analysis report and company declarations. Tap any image to enlarge."
  },
  "zh": {
   "nav_story": "我们的故事",
@@ -723,7 +729,10 @@
   "doc3_cap": "产品召回计划 — Cao Lau FC，2025年10月29日",
   "g8_cap": "叉车在工厂内搬运散装袋",
   "g9_cap": "成品仓库，袋装货物码放在托盘上",
-  "g10_cap": "腰果仁手工分拣线"
+  "g10_cap": "腰果仁手工分拣线",
+  "cert_eyebrow": "证书与文件",
+  "cert_title": "透明的质量文件",
+  "cert_sub": "Vinacontrol 检测报告与公司声明文件。点击任意图片放大查看。"
  },
  "ja": {
   "nav_story": "私たちの物語",
@@ -965,7 +974,10 @@
   "doc3_cap": "製品リコール計画 — Cao Lau FC、2025年10月29日",
   "g8_cap": "工場内でバルク袋を運ぶフォークリフト",
   "g9_cap": "パレット積みされた完成品倉庫",
-  "g10_cap": "カシューナッツの手選別ライン"
+  "g10_cap": "カシューナッツの手選別ライン",
+  "cert_eyebrow": "認証・書類",
+  "cert_title": "透明性のある品質書類",
+  "cert_sub": "Vinacontrol 分析報告書と会社の声明書類。各画像をタップで拡大。"
  },
  "ar": {
   "nav_story": "قصتنا",
@@ -1207,6 +1219,9 @@
   "doc3_cap": "خطة استدعاء المنتج — Cao Lau FC، 29 أكتوبر 2025",
   "g8_cap": "رافعة شوكية تنقل أكياسًا كبيرة داخل المصنع",
   "g9_cap": "مستودع المنتجات الجاهزة مع أكياس على منصات",
-  "g10_cap": "خط فرز يدوي لحبات الكاجو"
+  "g10_cap": "خط فرز يدوي لحبات الكاجو",
+  "cert_eyebrow": "الشهادات والمستندات",
+  "cert_title": "وثائق جودة شفافة",
+  "cert_sub": "تقرير تحليل Vinacontrol وإعلانات الشركة. اضغط على أي صورة للتكبير."
  }
 }
