@@ -265,3 +265,8 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
 .lb-close{position:absolute;top:20px;inset-inline-end:20px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);
   background:transparent;color:#fff;font-size:1.4rem;line-height:1}
 .lb-close:hover{background:#fff;color:var(--navy);border-color:#fff}
+
+/* ---------- test certificate ---------- */
+.cert-figure{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:zoom-in}
+.cert-figure img{width:100%;height:auto;border-radius:8px}
+.cert-figure figcaption{margin-top:10px;font-size:.86rem;color:var(--muted);text-align:center}
