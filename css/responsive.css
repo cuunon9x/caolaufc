@@ -125,11 +125,10 @@ header.site .header-cta:hover{background:#fff;color:#161616}
 header.site.scrolled .header-cta,header.site.menu-open .header-cta{background:#161616;color:#fff;border-color:#161616}
 header.site.scrolled .header-cta:hover{background:#33302b}
 
-/* hero: photo stays bright, shade only behind the text */
+/* hero shade: dark on the text side + deep bottom band, same overlay
+   in every language (RTL mirrors the side gradient in i18n.css) */
 .hero{margin-top:-146px;min-height:min(100svh,980px);background:#e9e4d8}
-.hero-shade{background:
-  radial-gradient(ellipse 95% 58% at 26% 92%,rgba(18,15,11,.5),rgba(18,15,11,0) 72%),
-  linear-gradient(180deg,rgba(22,19,15,.4) 0%,rgba(22,19,15,.1) 26%,rgba(22,19,15,.04) 48%,rgba(20,17,13,.42) 80%,rgba(17,14,11,.62) 100%)}
+.hero-shade{background:linear-gradient(90deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.34) 46%,rgba(10,10,10,.08) 78%),linear-gradient(180deg,rgba(17,17,17,.30) 0%,rgba(17,17,17,.10) 34%,rgba(10,10,10,.82) 84%,rgba(10,10,10,.94) 100%)}
 .hero-tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);color:#fff;
   letter-spacing:.18em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hero h1{font-weight:680;text-shadow:0 2px 34px rgba(15,12,9,.42)}
