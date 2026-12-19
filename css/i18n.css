@@ -1,0 +1,73 @@
+/* ---------- multilingual: zh-CN / ja / ar (RTL) ---------- */
+:root{--font-body:"Be Vietnam Pro",Arial,sans-serif}
+body{font-family:var(--font-body)}
+html[lang="zh-CN"]{--font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif}
+html[lang="ja"]{--font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --font-display:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+html[lang="ar"]{--font-body:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-display:"Noto Naskh Arabic","Amiri",serif}
+html[lang="zh-CN"] body,html[lang="ja"] body{line-height:1.78}
+html[lang="ar"] body{line-height:1.92}
+.factory .ghost{font-family:var(--font-display)}
+/* brand wordmark + outline numerals keep Fraunces in every language */
+html[lang="zh-CN"] .foot-big,html[lang="ja"] .foot-big,html[lang="ar"] .foot-big,
+html[lang="zh-CN"] .sec-no,html[lang="ja"] .sec-no,html[lang="ar"] .sec-no,
+html[lang="zh-CN"] .ch-num,html[lang="ja"] .ch-num,html[lang="ar"] .ch-num,
+html[lang="zh-CN"] .step-row .no,html[lang="ja"] .step-row .no,html[lang="ar"] .step-row .no{
+  font-family:"Fraunces",Georgia,"Times New Roman",serif}
+/* generous headline leading so CJK / Arabic glyphs never clip */
+html[lang="zh-CN"] .hero h1,html[lang="ja"] .hero h1{
+  font-size:clamp(2.05rem,5.4vw,4.3rem);line-height:1.4;font-weight:900}
+html[lang="ar"] .hero h1{font-size:clamp(2rem,5.2vw,4.15rem);line-height:1.62;font-weight:700}
+html[lang="zh-CN"] .sec-head h2,html[lang="ja"] .sec-head h2,
+html[lang="zh-CN"] .about-copy h2,html[lang="ja"] .about-copy h2,
+html[lang="zh-CN"] .chapter h3,html[lang="ja"] .chapter h3,
+html[lang="zh-CN"] .prod-card h3,html[lang="ja"] .prod-card h3,
+html[lang="zh-CN"] .step-row h3,html[lang="ja"] .step-row h3{line-height:1.45}
+html[lang="ar"] .sec-head h2,html[lang="ar"] .about-copy h2,html[lang="ar"] .chapter h3,
+html[lang="ar"] .prod-card h3,html[lang="ar"] .step-row h3{line-height:1.68;font-weight:700}
+html[lang="ar"] .stat .num{font-weight:700}
+/* letter-spacing breaks Arabic letter joining; ease it for CJK */
+html[lang="ar"] body *{letter-spacing:normal!important}
+html[lang="ar"] .eyebrow,html[lang="ar"] nav.main a,html[lang="ar"] .hero-tag,
+html[lang="ar"] .marquee-track .seq,html[lang="ar"] .mobile-nav a{text-transform:none}
+html[lang="zh-CN"] .eyebrow,html[lang="ja"] .eyebrow{letter-spacing:.08em}
+html[lang="zh-CN"] nav.main a,html[lang="ja"] nav.main a{letter-spacing:.03em}
+html[lang="zh-CN"] .marquee-track .seq,html[lang="ja"] .marquee-track .seq{letter-spacing:.06em}
+
+/* language selector (dropdown) */
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;
+  background:transparent;border:0;color:#fff;font-weight:700;font-size:.9rem;border-radius:6px;white-space:nowrap}
+.lang-btn svg{width:17px;height:17px;flex:none}
+.lang-btn .chev{width:14px;height:14px;transition:transform .3s var(--ease)}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:216px;z-index:120;
+  background:#fff;color:#1c1c1e;border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 18px 44px rgba(20,17,12,.22);padding:6px;text-shadow:none}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
+  padding:10px 14px;background:none;border:0;border-radius:7px;text-align:start;
+  font-weight:600;font-size:.98rem;color:#2b2925}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--cream)}
+.lang-menu button[aria-selected="true"]{background:var(--cream)}
+.lang-menu .check{width:18px;height:18px;flex:none;color:var(--tan);opacity:0}
+.lang-menu button[aria-selected="true"] .check{opacity:1}
+.lang-menu .code{margin-inline-start:auto;font-size:.72rem;font-weight:800;
+  letter-spacing:.08em;color:var(--muted)}
+body:has(header.site.menu-open) .lang-btn{color:#2b2925}
+
+/* RTL mirroring */
+[dir="rtl"] nav.main a::after{transform-origin:right}
+[dir="rtl"] .orchard-shade{background:linear-gradient(270deg,rgba(20,17,13,.74) 0%,rgba(20,17,13,.44) 52%,rgba(20,17,13,.1) 100%)}
+[dir="rtl"] .foot-links a:hover{transform:translateX(-4px)}
+[dir="rtl"] .btn svg:has(use[href="#i-arrow"]),[dir="rtl"] .quote-link svg{transform:scaleX(-1)}
+[dir="rtl"] .btn:hover svg:has(use[href="#i-arrow"]),
+[dir="rtl"] .quote-link:hover svg{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .marquee-track{animation-name:marqueeRtl}
+@keyframes marqueeRtl{to{transform:translateX(50%)}}
+/* phone / email / URLs stay LTR inside Arabic text */
+[dir="rtl"] a[href^="tel:"],[dir="rtl"] a[href^="mailto:"],
+[dir="rtl"] a[href*="wa.me"]:not(.float-wa),[dir="rtl"] a[href*="facebook.com"]{
+  direction:ltr;unicode-bidi:isolate}

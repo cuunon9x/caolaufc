@@ -1,0 +1,119 @@
+/* ===== v14: logo blend + language dropdown above menu + unified icons =====
+   One icon format everywhere: cream disc, brass-gold outline, black glyph,
+   round caps/joins, one stroke weight. Framed controls (language pill,
+   burger) carry the gold outline on the frame with black glyphs inside. */
+:root{--gold:#b8923a;--icon-bg:#f7f2e7;--icon-ink:#161616}
+
+/* --- 1) logo sinks into the header: whenever the header carries a fill
+       (scrolled / menu open) it is solid white, matching the badge
+       interior — no grey frosted tint, no shadow halo around the logo.
+       At the very top the header stays transparent over the hero photo. --- */
+header.site.scrolled,header.site.menu-open{background:#fff;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+body:has(header.site.menu-open) .topbar{background:#fff}
+.logo-link{background:transparent;border:0;box-shadow:none}
+
+/* --- 2) language dropdown above the open mobile menu ---
+   .lang has backdrop-filter, which traps the dropdown (z-index 120) inside
+   .lang's own stacking context at level auto — under .qmg-menu (z 65).
+   Lifting .lang itself puts the whole selector above the panel. */
+.lang{position:relative;z-index:130;background:#fff;
+  border:1.5px solid var(--gold);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lang-menu{z-index:140}
+.lang .lang-btn{color:var(--icon-ink)} /* beats legacy .lang button{color:#fff} */
+.lang-btn svg{color:var(--icon-ink)}
+header.site.scrolled .lang,body:has(header.site.menu-open) .lang{
+  background:#fff;border-color:var(--gold)}
+.lang-menu .check{width:21px;height:21px;padding:4.5px;color:var(--icon-ink)}
+
+/* --- 3) unified icon format --- */
+svg{color:var(--icon-ink)}
+svg path,svg rect,svg circle{stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn svg,.quote-link svg,.spec-quote svg,.qmg-item .qmg-ic,.qmg-chev svg,
+.qmg-cta svg,.legal-toggle svg,.mobile-bar a svg,.lang-menu .check{
+  background:var(--icon-bg);border:1.5px solid var(--gold);border-radius:50%;
+  color:var(--icon-ink);flex:none;box-sizing:border-box}
+.btn svg{width:27px;height:27px;padding:6px}
+.btn-outline{border-color:var(--gold)}
+.quote-link svg{width:25px;height:25px;padding:5.5px}
+.spec-quote{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.spec-quote svg{width:23px;height:23px;padding:5px}
+[dir="rtl"] .spec-quote svg{transform:scaleX(-1)}
+.burger{border:1.5px solid var(--gold);background:#fff;color:var(--icon-ink);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+header.site.scrolled .burger,header.site.menu-open .burger{
+  border-color:var(--gold);background:#fff;color:var(--icon-ink)}
+.burger svg{width:21px;height:21px;color:var(--icon-ink)}
+
+/* framed discs: trust strip, packing, order steps, FAQ plus */
+.trust-item .ic,.pack-item .ic{background:var(--icon-bg);
+  border:1.5px solid var(--gold);border-radius:50%;color:var(--icon-ink)}
+.pack-item .ic svg{width:25px;height:25px}
+.order-steps .n{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink)}
+summary .plus{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink)}
+details[open] summary .plus{background:var(--icon-bg);
+  border-color:var(--gold);color:var(--icon-ink)}
+.ch-points li{align-items:center}
+.ch-points li::before{content:"\2713";width:22px;height:22px;flex:none;
+  display:grid;place-items:center;background:var(--icon-bg);
+  border:1.5px solid var(--gold);border-radius:50%;color:var(--icon-ink);
+  font-size:.72rem;font-weight:900;line-height:1}
+
+/* floating discs + lightbox close: same disc, legible on photo/dark */
+.float-wa,.back-top{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink)}
+.float-wa svg{color:var(--icon-ink)}
+.back-top{border-radius:50%}
+.back-top:hover{background:#fff;color:var(--icon-ink)}
+.lb-close{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink);display:grid;place-items:center}
+.lb-close svg{width:22px;height:22px;color:var(--icon-ink)}
+.lb-close:hover{background:#fff;color:var(--icon-ink);border-color:var(--gold)}
+
+/* small markers follow the same gold-ring / black-core format */
+.marquee-track .dot{background:var(--icon-ink);border:1.5px solid var(--gold);
+  width:10px;height:10px}
+.rail-dots i{background:var(--icon-bg);border:1px solid var(--gold);
+  width:8px;height:8px}
+.rail-dots i.on{background:var(--icon-ink)}
+
+@media (max-width:1080px){
+  .qmg-item{display:flex;align-items:center;min-height:43px;
+    padding-top:8px;padding-bottom:8px}
+  .qmg-item .qmg-ic{width:27px;height:27px;padding:5.5px;
+    margin-inline-end:10px;vertical-align:middle}
+  .qmg-chev{color:var(--icon-ink)}
+  .qmg-chev svg{width:25px;height:25px;padding:6px}
+  .qmg-cta svg{width:25px;height:25px;padding:5.5px}
+}
+@media (max-width:760px){
+  .mobile-bar a svg{width:25px;height:25px;padding:5.5px}
+  .legal-toggle{border-color:var(--gold)}
+  .legal-toggle svg{width:25px;height:25px;padding:6px}
+  .gallery-more svg{width:27px;height:27px;padding:6px}
+}
+
+/* ===== v15: mobile hero — photo bleeds the full first screen =====
+   The factory photo covers the entire hero top to bottom (behind the
+   headline, CTAs and the 2x2 stats) and flows down to the marquee edge:
+   no cutoff seam, no separate dark band under the stats. The shade is
+   one soft gradient — light through the middle so the photo stays
+   visible, deepening only toward the bottom for stats readability.
+   Desktop/tablet (>760px) untouched. */
+@media (max-width:760px){
+  .hero{min-height:100svh}
+  /* extra bleed so parallax + Ken Burns never expose an edge */
+  .hero-bg{inset:-10% 0}
+  .hero-bg img{object-position:center 58%}
+  .hero-shade{background:
+    radial-gradient(ellipse 115% 52% at 28% 90%,rgba(18,15,11,.26),rgba(18,15,11,0) 72%),
+    linear-gradient(180deg,rgba(22,19,15,.42) 0%,rgba(22,19,15,.14) 24%,
+      rgba(22,19,15,.06) 46%,rgba(20,17,13,.28) 74%,rgba(17,14,11,.5) 100%)}
+  .hero h1{text-shadow:0 2px 30px rgba(15,12,9,.5)}
+  .hero-stats{border-top-color:rgba(255,255,255,.45)}
+  .hero-stats .stat{border-inline-start-color:rgba(255,255,255,.45)}
+  .hero-stats .stat:nth-child(n+3){border-top-color:rgba(255,255,255,.45)}
+  .stat .num,.stat .lbl{text-shadow:0 1px 16px rgba(15,12,9,.55)}
+}

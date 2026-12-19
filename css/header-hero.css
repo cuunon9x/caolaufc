@@ -1,0 +1,85 @@
+/* ---------- topbar + header ---------- */
+.topbar{background:var(--navy);color:#fff;font-size:.85rem;position:relative;z-index:70}
+.topbar .wrap{display:flex;align-items:center;gap:6px 26px;min-height:40px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.topbar a{color:#fff;text-decoration:none;font-weight:700}
+.topbar a:hover{color:var(--yellow)}
+.topbar .spacer{flex:1}
+.topbar .std{font-weight:700;letter-spacing:.05em;color:var(--gold-soft)}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:6px;padding:3px}
+.lang button{background:transparent;border:0;color:#fff;font-weight:700;font-size:.8rem;padding:4px 14px;min-height:28px;border-radius:4px;transition:background .3s,color .3s}
+.lang button.active{background:var(--yellow);color:#1d2a38}
+header.site{position:sticky;top:0;z-index:60;background:rgba(250,249,246,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);transition:box-shadow .4s}
+header.site.scrolled{box-shadow:0 4px 16px rgba(17,17,17,.1)}
+header.site .bar{display:flex;align-items:center;gap:30px;min-height:88px;transition:min-height .4s var(--ease)}
+header.site.scrolled .bar{min-height:66px}
+.logo-link{flex:none;display:block}
+.logo-link img{height:72px;width:auto;transition:height .4s var(--ease)}
+header.site.scrolled .logo-link img{height:54px}
+nav.main{display:flex;gap:4px;margin-inline-start:auto}
+nav.main a{position:relative;color:var(--ink);text-decoration:none;font-weight:700;font-size:.97rem;padding:10px 13px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:3px;background:var(--yellow);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav.main a:hover{color:var(--navy)}
+nav.main a:hover::after{transform:scaleX(1)}
+.header-cta{flex:none;min-height:48px;padding:10px 24px}
+.burger{display:none;margin-inline-start:auto;width:48px;height:48px;border:1px solid #cfc9bc;border-radius:6px;
+  background:transparent;color:var(--navy);place-items:center}
+.burger svg{width:22px;height:22px}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 24px 24px;background:var(--paper)}
+.mobile-nav a{display:flex;align-items:center;min-height:54px;color:var(--navy);text-decoration:none;font-weight:800;
+  font-size:1.15rem;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mobile-nav .btn{margin-top:18px;width:100%}
+header.site.menu-open .mobile-nav{display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(94svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+.hero-bg{position:absolute;inset:-6% 0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%;
+  animation:heroZoom 22s var(--ease) infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.34) 0%,rgba(17,17,17,.12) 34%,rgba(10,10,10,.88) 82%,rgba(10,10,10,.96) 100%)}
+.hero-inner{position:relative;z-index:2;width:min(1240px,100% - 48px);margin-inline:auto;padding:150px 0 0}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:#1d2a38;
+  font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:4px}
+.hero h1{font-size:clamp(2.2rem,5.9vw,4.75rem);text-transform:uppercase;line-height:1.24;
+  letter-spacing:0;margin:24px 0 4px;text-shadow:0 3px 24px rgba(0,0,0,.4);font-variation-settings:"opsz" 144}
+/* padded mask: room for stacked Vietnamese marks (Ề Ệ Ớ) and dot-below (Ạ Ị) */
+.hero h1 .line{display:block;overflow:hidden;padding:.18em 0 .22em;margin:-.18em 0 -.22em}
+.hero h1 .line>span{display:block}
+.js .hero h1 .line>span{transform:translateY(150%);animation:lineUp 1.05s var(--ease) forwards}
+.js .hero h1 .line:nth-child(2)>span{animation-delay:.16s}
+@keyframes lineUp{to{transform:none}}
+.hero h1 .accent{color:var(--gold-soft)}
+.js .hero-fade{opacity:0;transform:translateY(26px);animation:heroFade 1s var(--ease) forwards}
+.js .hero-fade.f1{animation-delay:.45s}.js .hero-fade.f2{animation-delay:.6s}.js .hero-fade.f3{animation-delay:.78s}
+@keyframes heroFade{to{opacity:1;transform:none}}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 48px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.35)}
+.hero-stats .stat{padding:24px 26px 30px;border-inline-start:1px solid rgba(255,255,255,.35)}
+.hero-stats .stat:first-child{border-inline-start:0;padding-inline-start:0}
+.stat .num{font-size:clamp(1.55rem,3.2vw,2.35rem);color:var(--gold-soft);line-height:1.28;padding-block:.06em}
+.stat .lbl{font-size:.92rem;color:rgba(255,255,255,.85);margin-top:4px}
+.hero-cap{position:absolute;inset-inline-end:24px;top:22px;z-index:2;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.85);
+  background:rgba(10,10,10,.6);padding:5px 12px;border-radius:4px}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--yellow);color:#1d2a38;overflow:hidden;padding:13px 0;border-block:2px solid var(--navy)}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track .seq{display:flex;align-items:center;gap:34px;padding-right:34px;font-weight:900;
+  font-size:1.15rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;line-height:1.5}
+.marquee-track .dot{width:11px;height:11px;border-radius:50%;background:var(--navy);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+
+/* ---------- trust strip ---------- */
+.trust-strip{background:var(--paper);border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.trust-item{display:flex;align-items:center;gap:14px;padding:26px 22px;border-inline-start:1px solid var(--line)}
+.trust-item:first-child{border-inline-start:0;padding-inline-start:0}
+.trust-item .ic{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--yellow);
+  color:var(--navy);display:grid;place-items:center;background:var(--cream)}
+.trust-item .ic svg{width:22px;height:22px}
+.trust-item b{display:block;color:var(--navy);font-size:1.02rem;line-height:1.35}
+.trust-item span{display:block;color:var(--muted);font-size:.85rem;line-height:1.45;margin-top:2px}
