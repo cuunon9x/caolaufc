@@ -232,7 +232,8 @@
   "msg_product": "Sản phẩm/Grade",
   "msg_qty": "Số lượng dự kiến",
   "msg_note": "Nội dung",
-  "msg_subject": "Yêu cầu báo giá hạt điều — "
+  "msg_subject": "Yêu cầu báo giá hạt điều — ",
+  "cert_cap": "Phiếu phân tích Vinacontrol — hạt điều rang muối, 17/12/2025"
  },
  "en": {
   "nav_story": "Our Story",
@@ -467,7 +468,8 @@
   "msg_product": "Product/Grade",
   "msg_qty": "Estimated quantity",
   "msg_note": "Requirements",
-  "msg_subject": "Cashew quote request — "
+  "msg_subject": "Cashew quote request — ",
+  "cert_cap": "Vinacontrol analysis report — salted cashew kernels, 17 Dec 2025"
  },
  "zh": {
   "nav_story": "我们的故事",
@@ -702,7 +704,8 @@
   "msg_product": "产品/等级",
   "msg_qty": "预计数量",
   "msg_note": "需求说明",
-  "msg_subject": "腰果报价请求——"
+  "msg_subject": "腰果报价请求——",
+  "cert_cap": "Vinacontrol 检测报告 — 盐焗腰果，2025年12月17日"
  },
  "ja": {
   "nav_story": "私たちの物語",
@@ -937,7 +940,8 @@
   "msg_product": "製品/グレード",
   "msg_qty": "予定数量",
   "msg_note": "ご要望",
-  "msg_subject": "カシュー見積もり依頼——"
+  "msg_subject": "カシュー見積もり依頼——",
+  "cert_cap": "Vinacontrol 分析報告書 — 塩味カシューナッツ、2025年12月17日"
  },
  "ar": {
   "nav_story": "قصتنا",
@@ -1172,6 +1176,7 @@
   "msg_product": "المنتج/الدرجة",
   "msg_qty": "الكمية المتوقعة",
   "msg_note": "المتطلبات",
-  "msg_subject": "طلب عرض سعر كاجو — "
+  "msg_subject": "طلب عرض سعر كاجو — ",
+  "cert_cap": "تقرير تحليل Vinacontrol — كاجو مملح، 17 ديسمبر 2025"
  }
 }
