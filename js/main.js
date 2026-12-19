@@ -165,6 +165,11 @@ function applyLang(next){
     msg.value = autoMsg;
   }
   try{ localStorage.setItem("cao-lau-fc-lang", lang); }catch(e){}
+  try{
+    var u = new URL(window.location.href);
+    if(lang === "vi") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang);
+    window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }catch(e){}
 }
 (function(){
   var box = $("#langBox"), btn = $("#langBtn"), menu = $("#langMenu");
@@ -348,7 +353,12 @@ $("#backTop").addEventListener("click", function(){
 $("#year").textContent = new Date().getFullYear();
 var savedLang = null;
 try{ savedLang = localStorage.getItem("cao-lau-fc-lang"); }catch(e){}
-applyLang(I18N[savedLang] ? savedLang : "vi");
+var urlLang = null;
+try{
+  urlLang = new URLSearchParams(window.location.search).get("lang");
+  if(urlLang) urlLang = urlLang.toLowerCase().split("-")[0];
+}catch(e){}
+applyLang(I18N[urlLang] ? urlLang : (I18N[savedLang] ? savedLang : "vi"));
   }).catch(function (err) {
     console.error("Failed to load site data", err);
   });
