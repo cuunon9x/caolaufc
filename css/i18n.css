@@ -62,8 +62,14 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
 [dir="rtl"] nav.main a::after{transform-origin:right}
 /* hero copy sits on the right in RTL, so the dark shade must follow it */
 [dir="rtl"] .hero-shade{background:linear-gradient(270deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.34) 46%,rgba(10,10,10,.08) 78%),linear-gradient(180deg,rgba(17,17,17,.30) 0%,rgba(17,17,17,.10) 34%,rgba(10,10,10,.82) 84%,rgba(10,10,10,.94) 100%)}
-/* Arabic body leading (1.92) inflates the language pill past the topbar */
-html[lang="ar"] .lang-btn{min-height:40px;padding:4px 12px;line-height:1.5}
+/* Arabic body leading (1.92) inflates the language pill past the topbar;
+   on desktop it lives in the utility bar, so keep it to that bar's height
+   (on mobile it moves into the header and keeps its full tap target) */
+@media (min-width:1081px){
+  html[lang="ar"] .topbar .lang{padding:1px}
+  html[lang="ar"] .topbar .lang-btn{min-height:30px;padding:2px 10px;
+    font-size:.85rem;line-height:1.35}
+}
 /* Latin stat values (HACCP · ISO 22000:2018) stay one LTR run, sized to fit */
 [dir="rtl"] .stat .num{direction:ltr;unicode-bidi:isolate;text-align:right;
   font-size:clamp(1.35rem,2.7vw,2rem)}
