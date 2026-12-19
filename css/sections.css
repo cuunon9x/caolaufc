@@ -277,3 +277,16 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
 .certificates{padding:56px 0 8px}
 .doc-grid-4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.doc-grid-4{grid-template-columns:1fr 1fr}}
+
+/* ---------- compact professional footer ---------- */
+footer{padding:44px 0 0}
+.foot-grid{grid-template-columns:1.5fr 1fr 1fr;gap:36px;padding-bottom:30px}
+.foot-logo{margin-bottom:12px}
+.foot-logo img{height:62px}
+footer p{font-size:.88rem;line-height:1.55;margin-bottom:5px;color:rgba(255,255,255,.78)}
+footer h4{color:#fff;font-size:.78rem;letter-spacing:.14em;margin-bottom:12px}
+.foot-links{gap:0}
+.foot-links a{min-height:31px;font-size:.9rem;font-weight:500;color:rgba(255,255,255,.82)}
+.foot-links a:hover{color:#fff;transform:none;text-decoration:underline;text-underline-offset:3px}
+.foot-bottom{padding:14px 0 calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.82rem;color:rgba(255,255,255,.65)}
+@media(max-width:760px){footer{padding-top:34px}.foot-grid{gap:26px;padding-bottom:22px}}
