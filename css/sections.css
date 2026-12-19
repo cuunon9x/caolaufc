@@ -274,3 +274,6 @@ footer h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.12em;text-tran
 .doc-grid .cert-figure{margin-top:0;padding:10px}
 .doc-grid figcaption{font-size:.76rem}
 @media(max-width:640px){.doc-grid{grid-template-columns:1fr 1fr}}
+.certificates{padding:56px 0 8px}
+.doc-grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.doc-grid-4{grid-template-columns:1fr 1fr}}
