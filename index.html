@@ -116,7 +116,7 @@ header.site.menu-open .mobile-nav{display:block}
 .hero-tag{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:#1d2a38;
   font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:4px}
 .hero h1{font-size:clamp(2.2rem,5.9vw,4.75rem);text-transform:uppercase;line-height:1.24;
-  letter-spacing:0;margin:24px 0 18px;text-shadow:0 3px 24px rgba(0,0,0,.4);font-variation-settings:"opsz" 144}
+  letter-spacing:0;margin:24px 0 4px;text-shadow:0 3px 24px rgba(0,0,0,.4);font-variation-settings:"opsz" 144}
 /* padded mask: room for stacked Vietnamese marks (Ề Ệ Ớ) and dot-below (Ạ Ị) */
 .hero h1 .line{display:block;overflow:hidden;padding:.18em 0 .22em;margin:-.18em 0 -.22em}
 .hero h1 .line>span{display:block}
@@ -124,11 +124,10 @@ header.site.menu-open .mobile-nav{display:block}
 .js .hero h1 .line:nth-child(2)>span{animation-delay:.16s}
 @keyframes lineUp{to{transform:none}}
 .hero h1 .accent{color:var(--gold-soft)}
-.hero-sub{max-width:640px;font-size:clamp(1rem,1.6vw,1.14rem);color:rgba(255,255,255,.92)}
 .js .hero-fade{opacity:0;transform:translateY(26px);animation:heroFade 1s var(--ease) forwards}
 .js .hero-fade.f1{animation-delay:.45s}.js .hero-fade.f2{animation-delay:.6s}.js .hero-fade.f3{animation-delay:.78s}
 @keyframes heroFade{to{opacity:1;transform:none}}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 48px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 48px}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.35)}
 .hero-stats .stat{padding:24px 26px 30px;border-inline-start:1px solid rgba(255,255,255,.35)}
 .hero-stats .stat:first-child{border-inline-start:0;padding-inline-start:0}
@@ -562,7 +561,6 @@ header.site.scrolled .header-cta:hover{background:#33302b}
   letter-spacing:.18em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hero h1{font-weight:680;text-shadow:0 2px 34px rgba(15,12,9,.42)}
 .hero h1 .accent{color:#fff}
-.hero-sub{text-shadow:0 1px 18px rgba(15,12,9,.5)}
 .hero .btn-ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hero-stats{border-top-color:rgba(255,255,255,.42)}
 .hero-stats .stat{border-inline-start-color:rgba(255,255,255,.42)}
@@ -872,9 +870,8 @@ body.menu-lock{overflow:hidden}
   /* compact hero */
   .hero{min-height:auto}
   .hero-inner{padding-top:148px}
-  .hero h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin:16px 0 12px}
-  .hero-sub{font-size:.96rem}
-  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 30px}
+  .hero h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin:16px 0 2px}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 30px}
   .hero-ctas .btn{min-height:50px;padding:11px 12px;font-size:.92rem}
   .hero-ctas .btn:first-child{grid-column:1/-1}
   .hero-stats .stat{padding:13px 14px 16px}
@@ -885,13 +882,23 @@ body.menu-lock{overflow:hidden}
   .marquee-track .seq{font-size:.82rem;gap:22px;padding-right:22px}
 
   /* trust strip as rail */
+  /* the rail itself carries .wrap, so reset its width/margins instead of
+     pulling it out with negative margins (that double-counted the inset) */
   .trust-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;
-    margin-inline:-18px;padding:4px 18px 14px;scrollbar-width:none}
+    width:100%;margin-inline:0;padding:4px 0 14px;padding-inline-start:18px;
+    scroll-padding-inline-start:18px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch}
   .trust-grid::-webkit-scrollbar{display:none}
-  .trust-item{flex:0 0 auto;min-width:225px;scroll-snap-align:start;
-    border:1px solid var(--line)!important;border-radius:8px;padding:16px!important;
-    margin-inline-end:12px;background:var(--cream)}
-  .trust-item:last-child{margin-inline-end:0}
+  /* fixed basis: every card the same width (~72vw + peek of the next),
+     text wraps inside instead of stretching the card past the viewport */
+  .trust-item{flex:0 0 min(72vw,300px);min-width:0;scroll-snap-align:start;
+    border:1px solid var(--line)!important;border-radius:8px;padding:15px 16px!important;
+    gap:12px;margin-inline-end:12px;background:var(--cream)}
+  .trust-item:last-child{margin-inline-end:18px}
+  .trust-item>div{min-width:0}
+  .trust-item .ic{width:40px;height:40px}
+  .trust-item b{font-size:.98rem;overflow-wrap:break-word}
+  .trust-item span{font-size:.83rem;overflow-wrap:break-word}
 
   /* generic snap rails */
   .prod-grid,.chapter-rail,.process-list,.pack-list,.posters{
@@ -917,32 +924,34 @@ body.menu-lock{overflow:hidden}
   /* grades: compact card rows — table/tbody become blocks so each row grid
      spans the full card width (a grid <tr> inside a table shrink-wraps to
      its content, which made the quote button drift per card) */
-  .spec-grid{gap:28px}
+  #grades{padding:40px 0}
+  #grades .sec-head{margin-bottom:18px}
+  .spec-grid{gap:20px}
   table.spec,table.spec tbody{display:block;width:100%}
   table.spec thead{display:none}
   table.spec tbody tr{display:grid;width:100%;
     /* count column floor keeps the nowrap label from overflowing into the
        use column when the use text is long (e.g. W450) */
-    grid-template-columns:minmax(168px,1fr) auto;
-    column-gap:14px;row-gap:3px;
-    grid-template-areas:"g btn" "desc desc" "count use";padding:16px 18px;
+    grid-template-columns:minmax(150px,1fr) auto;
+    column-gap:10px;row-gap:1px;
+    grid-template-areas:"g btn" "desc desc" "count use";padding:11px 14px;
     border-top:1px solid var(--line)}
   table.spec tbody tr:first-child{border-top:0}
-  table.spec tbody td{display:block;border-top:0;padding:0;min-width:0}
-  table.spec td.g{grid-area:g;font-size:1.12rem;align-self:center}
-  table.spec tbody td:nth-child(2){grid-area:desc;font-size:.94rem}
+  table.spec tbody td{display:block;border-top:0;padding:0;min-width:0;line-height:1.4}
+  table.spec td.g{grid-area:g;font-size:1.02rem;line-height:1.25;align-self:center}
+  table.spec tbody td:nth-child(2){grid-area:desc;font-size:.88rem}
   /* count label + value never wrap mid-label; the use column wraps instead */
-  table.spec tbody td:nth-child(3){grid-area:count;font-size:.88rem;white-space:nowrap}
-  table.spec tbody td:nth-child(4){grid-area:use;font-size:.88rem;text-align:end;
+  table.spec tbody td:nth-child(3){grid-area:count;font-size:.82rem;white-space:nowrap}
+  table.spec tbody td:nth-child(4){grid-area:use;font-size:.82rem;text-align:end;
     justify-self:end;overflow-wrap:break-word}
   table.spec tbody td:nth-child(5){grid-area:btn;align-self:center;justify-self:end}
   table.spec td[data-label]::before{content:attr(data-label)": ";display:inline;
     white-space:nowrap;
-    font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+    font-size:.66rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
   table.spec tbody td:nth-child(2)[data-label]::before,
   table.spec tbody td:nth-child(4)[data-label]::before{content:none}
   /* fixed minimum width + pinned to the card's end edge: same x on every card */
-  .spec-quote{min-width:108px;min-height:46px;padding:9px 14px;font-size:.88rem;
+  .spec-quote{min-width:96px;min-height:40px;padding:7px 10px;font-size:.84rem;
     white-space:nowrap;text-align:center}
   /* very narrow: meta stacks vertically instead of squeezing */
   @media (max-width:380px){
@@ -950,11 +959,11 @@ body.menu-lock{overflow:hidden}
       grid-template-areas:"g btn" "desc desc" "count count" "use use"}
     table.spec tbody td:nth-child(4){text-align:start;justify-self:start}
   }
-  .spec-note{margin-top:12px;font-size:.88rem}
+  .spec-note{margin-top:10px;font-size:.84rem;line-height:1.55}
   .posters{max-width:none}
-  .poster{flex:0 0 58vw;max-width:250px;scroll-snap-align:start}
-  .poster img{aspect-ratio:3/3.9}
-  .posters .poster-download{flex:0 0 58vw;max-width:250px;align-self:center;
+  .poster{flex:0 0 50vw;max-width:215px;scroll-snap-align:start}
+  .poster img{aspect-ratio:3/3.6}
+  .posters .poster-download{flex:0 0 50vw;max-width:215px;align-self:center;
     scroll-snap-align:start;width:auto;margin-top:0}
 
   /* story chapters rail */
@@ -1218,13 +1227,12 @@ body.menu-lock{overflow:hidden}
       <span class="line"><span data-i18n="hero_l1">Hạt điều Việt Nam</span></span>
       <span class="line"><span class="accent" data-i18n="hero_l2">cho thị trường toàn cầu</span></span>
     </h1>
-    <p class="hero-sub hero-fade f1" data-i18n="hero_sub">Nhân trắng W240, W320, W450, hạt vỡ, hạt băm SSP và hạt rang muối cho nhà nhập khẩu, nhà phân phối và nhà máy thực phẩm. Đóng gói linh hoạt, hỗ trợ OEM/nhãn riêng, gửi mẫu và báo giá theo yêu cầu.</p>
-    <div class="hero-ctas hero-fade f2">
+    <div class="hero-ctas hero-fade f1">
       <a class="btn btn-yellow" href="#contact"><span data-i18n="hero_cta1">Nhận báo giá</span><svg><use href="#i-arrow"/></svg></a>
       <a class="btn btn-ghost" href="catalogue.pdf" download><svg><use href="#i-download"/></svg><span data-i18n="download_catalogue">Tải catalogue</span></a>
       <a class="btn btn-ghost" href="#factory" data-i18n="hero_cta2">Xem hình ảnh xưởng</a>
     </div>
-    <div class="hero-stats hero-fade f3">
+    <div class="hero-stats hero-fade f2">
       <div class="stat"><div class="num"><span data-count="5">5</span> <span data-i18n="stat1_unit">tấn/ngày</span></div><div class="lbl" data-i18n="stat1_lbl">Công suất đóng gói</div></div>
       <div class="stat"><div class="num">W240–W450</div><div class="lbl" data-i18n="stat2_lbl">Nhân trắng, hạt vỡ &amp; SSP</div></div>
       <div class="stat"><div class="num">HACCP · ISO</div><div class="lbl">22000:2018</div></div>
@@ -1713,7 +1721,6 @@ vi:{
   nav_about:"Giới thiệu",nav_products:"Sản phẩm",nav_process:"Quy trình",nav_factory:"Nhà máy",nav_contact:"Liên hệ",nav_quote:"Nhận báo giá",
   hero_tag:"Bán buôn · Xuất khẩu · OEM",
   hero_l1:"Hạt điều Việt Nam",hero_l2:"cho thị trường toàn cầu",
-  hero_sub:"Nhân trắng W240, W320, W450, hạt vỡ, hạt băm SSP và hạt rang muối cho nhà nhập khẩu, nhà phân phối và nhà máy thực phẩm. Đóng gói linh hoạt, hỗ trợ OEM/nhãn riêng, gửi mẫu và báo giá theo yêu cầu.",
   hero_cta1:"Nhận báo giá",hero_cta2:"Xem hình ảnh xưởng",
   hero_cap:"Ảnh thực tế tại xưởng chế biến & đóng gói",
   stat1_unit:"tấn/ngày",stat1_lbl:"Công suất đóng gói",stat2_lbl:"Nhân trắng, hạt vỡ & SSP",
@@ -1838,7 +1845,6 @@ en:{
   nav_about:"About",nav_products:"Products",nav_process:"Process",nav_factory:"Factory",nav_contact:"Contact",nav_quote:"Request a Quote",
   hero_tag:"Wholesale · Export · OEM",
   hero_l1:"Vietnamese cashew",hero_l2:"for global markets",
-  hero_sub:"White kernels W240, W320 and W450, broken pieces, SSP chopped pieces and roasted salted cashews for importers, distributors and food manufacturers. Flexible packing, OEM/private-label support, samples and quotations on request.",
   hero_cta1:"Request a Quote",hero_cta2:"See the Facility",
   hero_cap:"Real photo from the processing & packing facility",
   stat1_unit:"tons/day",stat1_lbl:"Packing capacity",stat2_lbl:"White kernels, broken & SSP",
@@ -1963,7 +1969,6 @@ zh:{
   nav_about:"公司介绍",nav_products:"产品",nav_process:"流程",nav_factory:"工厂",nav_contact:"联系我们",nav_quote:"获取报价",
   hero_tag:"批发 · 出口 · OEM",
   hero_l1:"越南腰果",hero_l2:"走向全球市场",
-  hero_sub:"白仁 W240、W320、W450、碎仁、SSP 小碎粒与盐焗腰果，面向进口商、经销商与食品加工企业。包装灵活，支持 OEM/自有品牌，可应要求提供样品与报价。",
   hero_cta1:"获取报价",hero_cta2:"查看工厂实景",
   hero_cap:"加工包装工厂实拍照片",
   stat1_unit:"吨/天",stat1_lbl:"包装产能",stat2_lbl:"白仁、碎仁与 SSP",
@@ -2088,7 +2093,6 @@ ja:{
   nav_about:"会社概要",nav_products:"製品",nav_process:"工程",nav_factory:"工場",nav_contact:"お問い合わせ",nav_quote:"見積もり依頼",
   hero_tag:"卸売 · 輸出 · OEM",
   hero_l1:"ベトナム産カシュー",hero_l2:"世界の市場へ",
-  hero_sub:"ホワイトカーネル W240、W320、W450、ブロークンピース、SSP小粒チョップ、塩味ローストカシューを、輸入業者・流通業者・食品メーカーへ。柔軟な包装、OEM／プライベートブランド対応、サンプルとお見積もりはご要望に応じて承ります。",
   hero_cta1:"見積もり依頼",hero_cta2:"工場を見る",
   hero_cap:"加工・包装工場の実写写真",
   stat1_unit:"トン/日",stat1_lbl:"包装能力",stat2_lbl:"ホワイト・ブロークン・SSP",
@@ -2213,7 +2217,6 @@ ar:{
   nav_about:"من نحن",nav_products:"المنتجات",nav_process:"العملية",nav_factory:"المصنع",nav_contact:"اتصلوا بنا",nav_quote:"اطلبوا عرض سعر",
   hero_tag:"جملة · تصدير · OEM",
   hero_l1:"كاجو فيتنامي",hero_l2:"للأسواق العالمية",
-  hero_sub:"حبات بيضاء W240 وW320 وW450 وقطع مكسّرة وقطع SSP الصغيرة وكاجو محمّص مملّح للمستوردين والموزّعين ومصنّعي الأغذية. تعبئة مرنة ودعم OEM/علامة خاصة، وعيّنات وعروض أسعار عند الطلب.",
   hero_cta1:"اطلبوا عرض سعر",hero_cta2:"شاهدوا المصنع",
   hero_cap:"صورة حقيقية من مصنع المعالجة والتعبئة",
   stat1_unit:"طن/يوم",stat1_lbl:"طاقة التعبئة",stat2_lbl:"حبات بيضاء ومكسّرة وSSP",
