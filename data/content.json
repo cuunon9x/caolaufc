@@ -1,0 +1,415 @@
+{
+ "grades": [
+  {
+   "id": "w240",
+   "code": "W240",
+   "desc": {
+    "vi": "Nhân trắng nguyên hạt, cỡ lớn",
+    "en": "Whole white kernels, large",
+    "zh": "整粒白仁，大规格",
+    "ja": "ホールホワイトカーネル（大粒）",
+    "ar": "حبات بيضاء كاملة، حجم كبير"
+   },
+   "count": "220–240",
+   "use": {
+    "vi": "Bán lẻ cao cấp, quà tặng",
+    "en": "Premium retail, gift packs",
+    "zh": "高端零售、礼盒",
+    "ja": "高級小売、ギフト",
+    "ar": "تجزئة فاخرة وهدايا"
+   }
+  },
+  {
+   "id": "w320",
+   "code": "W320",
+   "desc": {
+    "vi": "Nhân trắng nguyên hạt, grade phổ biến",
+    "en": "Whole white kernels, standard grade",
+    "zh": "整粒白仁，通用等级",
+    "ja": "ホールホワイトカーネル（標準グレード）",
+    "ar": "حبات بيضاء كاملة، درجة قياسية"
+   },
+   "count": "300–320",
+   "use": {
+    "vi": "Bán lẻ, rang muối, OEM",
+    "en": "Retail, roasted salted, OEM",
+    "zh": "零售、盐焗、OEM",
+    "ja": "小売、塩味ロースト、OEM",
+    "ar": "تجزئة ومحمّص مملّح وOEM"
+   }
+  },
+  {
+   "id": "w450",
+   "code": "W450",
+   "desc": {
+    "vi": "Nhân trắng nguyên hạt, cỡ nhỏ",
+    "en": "Whole white kernels, smaller size",
+    "zh": "整粒白仁，小规格",
+    "ja": "ホールホワイトカーネル（小粒）",
+    "ar": "حبات بيضاء كاملة، حجم أصغر"
+   },
+   "count": "400–450",
+   "use": {
+    "vi": "Snack, dòng giá tốt, chế biến",
+    "en": "Snacks, value lines, processing",
+    "zh": "零食、经济型产品线、食品加工",
+    "ja": "スナック、バリューライン、加工",
+    "ar": "وجبات خفيفة وخطوط اقتصادية وتصنيع"
+   }
+  },
+  {
+   "id": "broken",
+   "code": {
+    "vi": "Hạt vỡ",
+    "en": "Broken",
+    "zh": "碎仁",
+    "ja": "ブロークン",
+    "ar": "قطع مكسّرة"
+   },
+   "desc": {
+    "vi": "Nhân vỡ (WS / LP / SP) cho chế biến",
+    "en": "Broken pieces (WS / LP / SP) for processing",
+    "zh": "供食品加工的碎仁（WS / LP / SP）",
+    "ja": "加工用ブロークンピース（WS / LP / SP）",
+    "ar": "قطع مكسّرة (WS / LP / SP) للتصنيع"
+   },
+   "count": "—",
+   "use": {
+    "vi": "Bánh kẹo, kem, ngũ cốc",
+    "en": "Bakery, ice cream, cereals",
+    "zh": "烘焙、冰淇淋、谷物",
+    "ja": "製菓・製パン、アイスクリーム、シリアル",
+    "ar": "مخبوزات وآيس كريم وحبوب"
+   }
+  },
+  {
+   "id": "ssp",
+   "code": "SSP",
+   "desc": {
+    "vi": "Hạt băm nhỏ SSP",
+    "en": "SSP small chopped pieces",
+    "zh": "SSP 小碎粒",
+    "ja": "SSP小粒チョップ",
+    "ar": "قطع SSP الصغيرة المفرومة"
+   },
+   "count": "—",
+   "use": {
+    "vi": "Topping, bánh kẹo, kem, nhân thực phẩm",
+    "en": "Toppings, bakery, ice cream, fillings",
+    "zh": "配料、烘焙、冰淇淋、食品馅料",
+    "ja": "トッピング、製菓、アイスクリーム、フィリング",
+    "ar": "إضافات ومخبوزات وآيس كريم وحشوات"
+   }
+  },
+  {
+   "id": "roasted",
+   "code": {
+    "vi": "Rang muối",
+    "en": "Roasted",
+    "zh": "盐焗",
+    "ja": "塩味ロースト",
+    "ar": "محمّص مملّح"
+   },
+   "desc": {
+    "vi": "Hạt nguyên rang muối",
+    "en": "Whole roasted salted cashews",
+    "zh": "整粒盐焗腰果",
+    "ja": "ホール塩味ローストカシュー",
+    "ar": "كاجو كامل محمّص مملّح"
+   },
+   "count": {
+    "vi": "Theo grade",
+    "en": "By grade",
+    "zh": "按等级",
+    "ja": "グレードによる",
+    "ar": "حسب الدرجة"
+   },
+   "use": {
+    "vi": "Bán lẻ, quà tặng, OEM",
+    "en": "Retail, gift packs, OEM",
+    "zh": "零售、礼盒、OEM",
+    "ja": "小売、ギフト、OEM",
+    "ar": "تجزئة وهدايا وOEM"
+   }
+  }
+ ],
+ "reels": [
+  {
+   "url": "https://www.facebook.com/reel/3296140237214215",
+   "img": "img13.webp",
+   "title": {
+    "vi": "Đóng gói hạt điều tại nhà máy",
+    "en": "Cashew packing at the factory",
+    "zh": "工厂腰果包装",
+    "ja": "工場でのカシュー包装",
+    "ar": "تعبئة الكاجو في المصنع"
+   },
+   "date": {
+    "vi": "Tháng 6/2026",
+    "en": "Jun 2026",
+    "zh": "2026年6月",
+    "ja": "2026年6月",
+    "ar": "يونيو 2026"
+   }
+  },
+  {
+   "url": "https://www.facebook.com/reel/1697187544757590",
+   "img": "img02.webp",
+   "title": {
+    "vi": "Máy tách vỏ lụa đang vận hành",
+    "en": "Skin-peeling machine in operation",
+    "zh": "去皮机运行中",
+    "ja": "皮むき機の稼働の様子",
+    "ar": "آلة التقشير أثناء العمل"
+   },
+   "date": {
+    "vi": "Tháng 5/2026",
+    "en": "May 2026",
+    "zh": "2026年5月",
+    "ja": "2026年5月",
+    "ar": "مايو 2026"
+   }
+  },
+  {
+   "url": "https://www.facebook.com/reel/819483987512360",
+   "img": "img04.webp",
+   "title": {
+    "vi": "Nhà máy hoạt động ổn định mỗi ngày",
+    "en": "A factory that runs steadily every day",
+    "zh": "工厂每天稳定运转",
+    "ja": "毎日安定して稼働する工場",
+    "ar": "مصنع يعمل بثبات كل يوم"
+   },
+   "date": {
+    "vi": "Tháng 5/2026",
+    "en": "May 2026",
+    "zh": "2026年5月",
+    "ja": "2026年5月",
+    "ar": "مايو 2026"
+   }
+  },
+  {
+   "url": "https://www.facebook.com/reel/900051675922592",
+   "img": "img15.webp",
+   "title": {
+    "vi": "Thành phẩm đóng túi — nguồn hạt điều chất lượng",
+    "en": "Bagged finished cashews — quality cashew sourcing",
+    "zh": "袋装成品——优质腰果货源",
+    "ja": "袋詰め完成品——高品質なカシューの供給",
+    "ar": "منتجات جاهزة معبّأة في أكياس — مصدر كاجو عالي الجودة"
+   },
+   "date": {
+    "vi": "Tháng 12/2025",
+    "en": "Dec 2025",
+    "zh": "2025年12月",
+    "ja": "2025年12月",
+    "ar": "ديسمبر 2025"
+   }
+  },
+  {
+   "url": "https://www.facebook.com/reel/1515427673843684",
+   "img": "img09.webp",
+   "title": {
+    "vi": "Vùng trồng điều vào mùa thu hoạch",
+    "en": "Cashew orchards before harvest",
+    "zh": "收获季前的腰果产区",
+    "ja": "収穫期を迎えるカシュー産地",
+    "ar": "بساتين الكاجو قبل الحصاد"
+   },
+   "date": {
+    "vi": "Tháng 3/2026",
+    "en": "Mar 2026",
+    "zh": "2026年3月",
+    "ja": "2026年3月",
+    "ar": "مارس 2026"
+   }
+  },
+  {
+   "url": "https://www.facebook.com/reel/1273329998198479",
+   "img": "img10.webp",
+   "title": {
+    "vi": "Vườn điều",
+    "en": "Cashew grove",
+    "zh": "腰果园",
+    "ja": "カシュー園",
+    "ar": "بستان كاجو"
+   },
+   "date": {
+    "vi": "Tháng 3/2026",
+    "en": "Mar 2026",
+    "zh": "2026年3月",
+    "ja": "2026年3月",
+    "ar": "مارس 2026"
+   }
+  }
+ ],
+ "altI18n": {
+  "Logo CAO LẦU FC — Import & Export": {
+   "zh": "CAO LẦU FC 标志——进出口",
+   "ja": "CAO LẦU FC ロゴ——輸出入",
+   "ar": "شعار CAO LẦU FC — استيراد وتصدير"
+  },
+  "Logo CAO LẦU FC — Quality, Import & Export": {
+   "zh": "CAO LẦU FC 标志——品质、进出口",
+   "ja": "CAO LẦU FC ロゴ——品質、輸出入",
+   "ar": "شعار CAO LẦU FC — جودة واستيراد وتصدير"
+  },
+  "Xưởng chế biến hạt điều với đống nhân điều và công nhân phân loại / Cashew processing facility with kernel pile and sorting workers": {
+   "zh": "腰果加工工厂，堆放的腰果仁与分级工人",
+   "ja": "カシュー加工工場、カーネルの山と選別作業員",
+   "ar": "مصنع معالجة كاجو مع كومة حبات وعمال فرز"
+  },
+  "Nhân điều trắng nguyên hạt / Whole white cashew kernels": {
+   "zh": "整粒白腰果仁",
+   "ja": "ホールホワイトカシューカーネル",
+   "ar": "حبات كاجو بيضاء كاملة"
+  },
+  "Công nhân phân loại nhân điều tại xưởng / Workers sorting cashew kernels at the facility": {
+   "zh": "工人在工厂分级腰果仁",
+   "ja": "工場でカシューカーネルを選別する作業員",
+   "ar": "عمال يفرزون حبات الكاجو في المصنع"
+  },
+  "Hạt điều nguyên rang muối / Roasted salted whole cashews": {
+   "zh": "整粒盐焗腰果",
+   "ja": "ホール塩味ローストカシュー",
+   "ar": "كاجو كامل محمّص مملّح"
+  },
+  "Hũ và túi hạt điều đóng gói bán lẻ / Retail jars and pouches of packed cashews": {
+   "zh": "零售包装的腰果罐与袋",
+   "ja": "小売包装のカシューの瓶とパウチ",
+   "ar": "برطمانات وأكياس كاجو معبّأة للتجزئة"
+  },
+  "Catalogue các grade nhân điều Cao Lầu FC / Cao Lau FC cashew kernel grades catalogue": {
+   "zh": "Cao Lầu FC 腰果仁等级目录",
+   "ja": "Cao Lầu FC カシューカーネル・グレードカタログ",
+   "ar": "كتالوج درجات حبات الكاجو من Cao Lầu FC"
+  },
+  "Catalogue cung ứng hạt điều Cao Lầu FC / Cao Lau FC premium cashew supply catalogue": {
+   "zh": "Cao Lầu FC 优质腰果供应目录",
+   "ja": "Cao Lầu FC プレミアムカシュー供給カタログ",
+   "ar": "كتالوج توريد الكاجو الفاخر من Cao Lầu FC"
+  },
+  "Hoa điều nở trên cành / Cashew blossoms on the branch": {
+   "zh": "枝头绽放的腰果花",
+   "ja": "枝に咲くカシューの花",
+   "ar": "أزهار الكاجو على الغصن"
+  },
+  "Cây điều trong vườn / Cashew tree in the orchard": {
+   "zh": "果园里的腰果树",
+   "ja": "果樹園のカシューの木",
+   "ar": "شجرة كاجو في البستان"
+  },
+  "Bao hạt điều trên cân điện tử / Cashew sack on a digital scale": {
+   "zh": "电子秤上的腰果袋",
+   "ja": "デジタル秤の上のカシューの袋",
+   "ar": "كيس كاجو على ميزان رقمي"
+  },
+  "Túi hạt điều rang hút chân không / Vacuum-packed roasted cashews": {
+   "zh": "真空包装的烘烤腰果",
+   "ja": "真空包装のローストカシュー",
+   "ar": "كاجو محمّص معبّأ بتفريغ الهواء"
+  },
+  "Khu vực đóng gói với bao hạt điều và két nhựa xanh / Packing area with cashew sacks and blue crates": {
+   "zh": "包装区，腰果袋与蓝色周转筐",
+   "ja": "包装エリア、カシューの袋と青いクレート",
+   "ar": "منطقة التعبئة مع أكياس كاجو وصناديق زرقاء"
+  },
+  "Công nhân phân loại nhân điều bằng tay / Workers hand-sorting cashew kernels": {
+   "zh": "工人手工分级腰果仁",
+   "ja": "手作業でカシューカーネルを選別する作業員",
+   "ar": "عمال يفرزون حبات الكاجو يدويًا"
+  },
+  "Kiểm tra nhân điều tại bàn phân loại / Inspecting kernels at the sorting table": {
+   "zh": "在分级台检验腰果仁",
+   "ja": "選別台でのカーネル検査",
+   "ar": "فحص الحبات على طاولة الفرز"
+  },
+  "Bao hạt điều trắng xếp chồng trong kho / Stacked white cashew sacks in the warehouse": {
+   "zh": "仓库里堆叠的白色腰果袋",
+   "ja": "倉庫に積まれた白いカシューの袋",
+   "ar": "أكياس كاجو بيضاء مكدّسة في المستودع"
+  },
+  "Xe tải chở hạt điều thô tại sân xưởng / Truck with raw cashews in the facility yard": {
+   "zh": "工厂院内装载原料腰果的卡车",
+   "ja": "工場ヤードの原料カシューを積んだトラック",
+   "ar": "شاحنة تحمل كاجو خامًا في ساحة المصنع"
+  },
+  "Túi hạt điều rang còn vỏ hút chân không / Vacuum-packed roasted in-shell cashews": {
+   "zh": "真空包装的带壳烘烤腰果",
+   "ja": "真空包装の殻付きローストカシュー",
+   "ar": "كاجو محمّص بقشره معبّأ بتفريغ الهواء"
+  },
+  "Xe tải hạt điều thô / Raw cashew truck": {
+   "zh": "原料腰果卡车",
+   "ja": "原料カシューのトラック",
+   "ar": "شاحنة كاجو خام"
+  },
+  "Xưởng chế biến hạt điều / Cashew processing facility": {
+   "zh": "腰果加工工厂",
+   "ja": "カシュー加工工場",
+   "ar": "مصنع معالجة الكاجو"
+  },
+  "Phân loại nhân điều / Sorting cashew kernels": {
+   "zh": "分级腰果仁",
+   "ja": "カシューカーネルの選別",
+   "ar": "فرز حبات الكاجو"
+  },
+  "Kiểm tra chất lượng nhân điều / Kernel quality inspection": {
+   "zh": "腰果仁质量检验",
+   "ja": "カーネルの品質検査",
+   "ar": "فحص جودة الحبات"
+  },
+  "Cân đóng bao hạt điều / Weighing packed cashew sacks": {
+   "zh": "称重已包装的腰果袋",
+   "ja": "包装済みカシュー袋の計量",
+   "ar": "وزن أكياس الكاجو المعبّأة"
+  },
+  "Bao thành phẩm trong kho / Finished sacks in warehouse": {
+   "zh": "仓库里的成品袋",
+   "ja": "倉庫の完成品の袋",
+   "ar": "أكياس جاهزة في المستودع"
+  },
+  "Khu vực đóng gói hạt điều / Cashew packing area": {
+   "zh": "腰果包装区",
+   "ja": "カシュー包装エリア",
+   "ar": "منطقة تعبئة الكاجو"
+  },
+  "Poster hạt điều rang muối Cao Lầu FC / Cao Lau FC salt roasted cashew poster": {
+   "zh": "Cao Lầu FC 盐焗腰果海报",
+   "ja": "Cao Lầu FC 塩味ローストカシューのポスター",
+   "ar": "ملصق الكاجو المحمّص المملّح من Cao Lầu FC"
+  },
+  "Túi hút chân không hạt điều rang / Vacuum bag of roasted cashews": {
+   "zh": "烘烤腰果真空袋",
+   "ja": "ローストカシューの真空袋",
+   "ar": "كيس مفرّغ من الهواء للكاجو المحمّص"
+  }
+ },
+ "langs": {
+  "vi": {
+   "html": "vi",
+   "dir": "ltr",
+   "label": "VI"
+  },
+  "en": {
+   "html": "en",
+   "dir": "ltr",
+   "label": "EN"
+  },
+  "zh": {
+   "html": "zh-CN",
+   "dir": "ltr",
+   "label": "中文"
+  },
+  "ja": {
+   "html": "ja",
+   "dir": "ltr",
+   "label": "日本語"
+  },
+  "ar": {
+   "html": "ar",
+   "dir": "rtl",
+   "label": "العربية"
+  }
+ }
+}
