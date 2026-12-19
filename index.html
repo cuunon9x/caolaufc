@@ -1120,6 +1120,104 @@ header.site.menu-open .burger .ic-close{display:block}
   main{transition:none}
 }
 </style>
+<style>
+/* ===== v14: logo blend + language dropdown above menu + unified icons =====
+   One icon format everywhere: cream disc, brass-gold outline, black glyph,
+   round caps/joins, one stroke weight. Framed controls (language pill,
+   burger) carry the gold outline on the frame with black glyphs inside. */
+:root{--gold:#b8923a;--icon-bg:#f7f2e7;--icon-ink:#161616}
+
+/* --- 1) logo sinks into the header: whenever the header carries a fill
+       (scrolled / menu open) it is solid white, matching the badge
+       interior — no grey frosted tint, no shadow halo around the logo.
+       At the very top the header stays transparent over the hero photo. --- */
+header.site.scrolled,header.site.menu-open{background:#fff;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+body:has(header.site.menu-open) .topbar{background:#fff}
+.logo-link{background:transparent;border:0;box-shadow:none}
+
+/* --- 2) language dropdown above the open mobile menu ---
+   .lang has backdrop-filter, which traps the dropdown (z-index 120) inside
+   .lang's own stacking context at level auto — under .qmg-menu (z 65).
+   Lifting .lang itself puts the whole selector above the panel. */
+.lang{position:relative;z-index:130;background:#fff;
+  border:1.5px solid var(--gold);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lang-menu{z-index:140}
+.lang .lang-btn{color:var(--icon-ink)} /* beats legacy .lang button{color:#fff} */
+.lang-btn svg{color:var(--icon-ink)}
+header.site.scrolled .lang,body:has(header.site.menu-open) .lang{
+  background:#fff;border-color:var(--gold)}
+.lang-menu .check{width:21px;height:21px;padding:4.5px;color:var(--icon-ink)}
+
+/* --- 3) unified icon format --- */
+svg{color:var(--icon-ink)}
+svg path,svg rect,svg circle{stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn svg,.quote-link svg,.spec-quote svg,.qmg-item .qmg-ic,.qmg-chev svg,
+.qmg-cta svg,.legal-toggle svg,.mobile-bar a svg,.lang-menu .check{
+  background:var(--icon-bg);border:1.5px solid var(--gold);border-radius:50%;
+  color:var(--icon-ink);flex:none;box-sizing:border-box}
+.btn svg{width:27px;height:27px;padding:6px}
+.btn-outline{border-color:var(--gold)}
+.quote-link svg{width:25px;height:25px;padding:5.5px}
+.spec-quote{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.spec-quote svg{width:23px;height:23px;padding:5px}
+[dir="rtl"] .spec-quote svg{transform:scaleX(-1)}
+.burger{border:1.5px solid var(--gold);background:#fff;color:var(--icon-ink);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+header.site.scrolled .burger,header.site.menu-open .burger{
+  border-color:var(--gold);background:#fff;color:var(--icon-ink)}
+.burger svg{width:21px;height:21px;color:var(--icon-ink)}
+
+/* framed discs: trust strip, packing, order steps, FAQ plus */
+.trust-item .ic,.pack-item .ic{background:var(--icon-bg);
+  border:1.5px solid var(--gold);border-radius:50%;color:var(--icon-ink)}
+.pack-item .ic svg{width:25px;height:25px}
+.order-steps .n{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink)}
+summary .plus{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink)}
+details[open] summary .plus{background:var(--icon-bg);
+  border-color:var(--gold);color:var(--icon-ink)}
+.ch-points li{align-items:center}
+.ch-points li::before{content:"\2713";width:22px;height:22px;flex:none;
+  display:grid;place-items:center;background:var(--icon-bg);
+  border:1.5px solid var(--gold);border-radius:50%;color:var(--icon-ink);
+  font-size:.72rem;font-weight:900;line-height:1}
+
+/* floating discs + lightbox close: same disc, legible on photo/dark */
+.float-wa,.back-top{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink)}
+.float-wa svg{color:var(--icon-ink)}
+.back-top{border-radius:50%}
+.back-top:hover{background:#fff;color:var(--icon-ink)}
+.lb-close{background:var(--icon-bg);border:1.5px solid var(--gold);
+  color:var(--icon-ink);display:grid;place-items:center}
+.lb-close svg{width:22px;height:22px;color:var(--icon-ink)}
+.lb-close:hover{background:#fff;color:var(--icon-ink);border-color:var(--gold)}
+
+/* small markers follow the same gold-ring / black-core format */
+.marquee-track .dot{background:var(--icon-ink);border:1.5px solid var(--gold);
+  width:10px;height:10px}
+.rail-dots i{background:var(--icon-bg);border:1px solid var(--gold);
+  width:8px;height:8px}
+.rail-dots i.on{background:var(--icon-ink)}
+
+@media (max-width:1080px){
+  .qmg-item{display:flex;align-items:center;min-height:43px;
+    padding-top:8px;padding-bottom:8px}
+  .qmg-item .qmg-ic{width:27px;height:27px;padding:5.5px;
+    margin-inline-end:10px;vertical-align:middle}
+  .qmg-chev{color:var(--icon-ink)}
+  .qmg-chev svg{width:25px;height:25px;padding:6px}
+  .qmg-cta svg{width:25px;height:25px;padding:5.5px}
+}
+@media (max-width:760px){
+  .mobile-bar a svg{width:25px;height:25px;padding:5.5px}
+  .legal-toggle{border-color:var(--gold)}
+  .legal-toggle svg{width:25px;height:25px;padding:6px}
+  .gallery-more svg{width:27px;height:27px;padding:6px}
+}
+</style>
 <link rel="canonical" href="https://cuunon9x.github.io/caolaufc/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="CAO LẦU FC" />
@@ -1155,6 +1253,7 @@ header.site.menu-open .burger .ic-close{display:block}
 <symbol id="i-process" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></g></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></g></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></g></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></g></symbol>
 </defs></svg>
 
 <div class="topbar">
@@ -1219,7 +1318,7 @@ header.site.menu-open .burger .ic-close{display:block}
         <a href="catalogue.pdf" download><span data-i18n="download_catalogue">Tải catalogue</span></a>
         <a href="https://www.facebook.com/caolaufc/" target="_blank" rel="noopener">Facebook</a>
       </div>
-      <a class="qmg-cta" href="tel:+84932155039"><span data-i18n="nav_call">Gọi tư vấn ngay</span></a>
+      <a class="qmg-cta" href="tel:+84932155039"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="nav_call">Gọi tư vấn ngay</span></a>
     </nav>
   </div>
 </header>
@@ -1690,7 +1789,7 @@ header.site.menu-open .burger .ic-close{display:block}
 </nav>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
 </div>
 
@@ -2431,7 +2530,9 @@ function renderSpec(){
     c[2].textContent = gradeCount(g); c[2].setAttribute("data-label", t("th_count"));
     c[3].textContent = loc(g.use); c[3].setAttribute("data-label", t("th_use"));
     var b = document.createElement("button");
-    b.type = "button"; b.className = "spec-quote"; b.textContent = t("spec_quote") + (lang === "ar" ? " ←" : " →");
+    b.type = "button"; b.className = "spec-quote";
+    b.innerHTML = "<span></span><svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>";
+    b.firstChild.textContent = t("spec_quote");
     b.addEventListener("click", function(){ prefillQuote(g.id, gradeCode(g)); });
     c[4].appendChild(b);
     body.appendChild(tr);
