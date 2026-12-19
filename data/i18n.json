@@ -233,7 +233,13 @@
   "msg_qty": "Số lượng dự kiến",
   "msg_note": "Nội dung",
   "msg_subject": "Yêu cầu báo giá hạt điều — ",
-  "cert_cap": "Phiếu phân tích Vinacontrol — hạt điều rang muối, 17/12/2025"
+  "cert_cap": "Phiếu phân tích Vinacontrol — hạt điều rang muối, 17/12/2025",
+  "doc1_cap": "Công bố Non-GMO — Cao Lầu FC, 29/10/2025",
+  "doc2_cap": "Công bố chất gây dị ứng — Cao Lầu FC",
+  "doc3_cap": "Kế hoạch thu hồi sản phẩm — Cao Lầu FC, 29/10/2025",
+  "g8_cap": "Xe nâng chuyển bao bulk trong xưởng",
+  "g9_cap": "Kho bao thành phẩm xếp pallet",
+  "g10_cap": "Dây chuyền phân loại nhân điều bằng tay"
  },
  "en": {
   "nav_story": "Our Story",
@@ -469,7 +475,13 @@
   "msg_qty": "Estimated quantity",
   "msg_note": "Requirements",
   "msg_subject": "Cashew quote request — ",
-  "cert_cap": "Vinacontrol analysis report — salted cashew kernels, 17 Dec 2025"
+  "cert_cap": "Vinacontrol analysis report — salted cashew kernels, 17 Dec 2025",
+  "doc1_cap": "Non-GMO statement — Cao Lau FC, 29 Oct 2025",
+  "doc2_cap": "Allergen declaration — Cao Lau FC",
+  "doc3_cap": "Product recall plan — Cao Lau FC, 29 Oct 2025",
+  "g8_cap": "Forklift moving bulk bags in the factory",
+  "g9_cap": "Finished-goods warehouse with palletised bags",
+  "g10_cap": "Hand-sorting line for cashew kernels"
  },
  "zh": {
   "nav_story": "我们的故事",
@@ -705,7 +717,13 @@
   "msg_qty": "预计数量",
   "msg_note": "需求说明",
   "msg_subject": "腰果报价请求——",
-  "cert_cap": "Vinacontrol 检测报告 — 盐焗腰果，2025年12月17日"
+  "cert_cap": "Vinacontrol 检测报告 — 盐焗腰果，2025年12月17日",
+  "doc1_cap": "Non-GMO 声明 — Cao Lau FC，2025年10月29日",
+  "doc2_cap": "过敏原声明 — Cao Lau FC",
+  "doc3_cap": "产品召回计划 — Cao Lau FC，2025年10月29日",
+  "g8_cap": "叉车在工厂内搬运散装袋",
+  "g9_cap": "成品仓库，袋装货物码放在托盘上",
+  "g10_cap": "腰果仁手工分拣线"
  },
  "ja": {
   "nav_story": "私たちの物語",
@@ -941,7 +959,13 @@
   "msg_qty": "予定数量",
   "msg_note": "ご要望",
   "msg_subject": "カシュー見積もり依頼——",
-  "cert_cap": "Vinacontrol 分析報告書 — 塩味カシューナッツ、2025年12月17日"
+  "cert_cap": "Vinacontrol 分析報告書 — 塩味カシューナッツ、2025年12月17日",
+  "doc1_cap": "Non-GMO 声明 — Cao Lau FC、2025年10月29日",
+  "doc2_cap": "アレルゲン声明 — Cao Lau FC",
+  "doc3_cap": "製品リコール計画 — Cao Lau FC、2025年10月29日",
+  "g8_cap": "工場内でバルク袋を運ぶフォークリフト",
+  "g9_cap": "パレット積みされた完成品倉庫",
+  "g10_cap": "カシューナッツの手選別ライン"
  },
  "ar": {
   "nav_story": "قصتنا",
@@ -1177,6 +1201,12 @@
   "msg_qty": "الكمية المتوقعة",
   "msg_note": "المتطلبات",
   "msg_subject": "طلب عرض سعر كاجو — ",
-  "cert_cap": "تقرير تحليل Vinacontrol — كاجو مملح، 17 ديسمبر 2025"
+  "cert_cap": "تقرير تحليل Vinacontrol — كاجو مملح، 17 ديسمبر 2025",
+  "doc1_cap": "بيان عدم التعديل الوراثي — Cao Lau FC، 29 أكتوبر 2025",
+  "doc2_cap": "إعلان مسببات الحساسية — Cao Lau FC",
+  "doc3_cap": "خطة استدعاء المنتج — Cao Lau FC، 29 أكتوبر 2025",
+  "g8_cap": "رافعة شوكية تنقل أكياسًا كبيرة داخل المصنع",
+  "g9_cap": "مستودع المنتجات الجاهزة مع أكياس على منصات",
+  "g10_cap": "خط فرز يدوي لحبات الكاجو"
  }
 }
