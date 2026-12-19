@@ -1217,6 +1217,29 @@ details[open] summary .plus{background:var(--icon-bg);
   .legal-toggle svg{width:25px;height:25px;padding:6px}
   .gallery-more svg{width:27px;height:27px;padding:6px}
 }
+
+/* ===== v15: mobile hero — photo bleeds the full first screen =====
+   The factory photo covers the entire hero top to bottom (behind the
+   headline, CTAs and the 2x2 stats) and flows down to the marquee edge:
+   no cutoff seam, no separate dark band under the stats. The shade is
+   one soft gradient — light through the middle so the photo stays
+   visible, deepening only toward the bottom for stats readability.
+   Desktop/tablet (>760px) untouched. */
+@media (max-width:760px){
+  .hero{min-height:100svh}
+  /* extra bleed so parallax + Ken Burns never expose an edge */
+  .hero-bg{inset:-10% 0}
+  .hero-bg img{object-position:center 58%}
+  .hero-shade{background:
+    radial-gradient(ellipse 115% 52% at 28% 90%,rgba(18,15,11,.26),rgba(18,15,11,0) 72%),
+    linear-gradient(180deg,rgba(22,19,15,.42) 0%,rgba(22,19,15,.14) 24%,
+      rgba(22,19,15,.06) 46%,rgba(20,17,13,.28) 74%,rgba(17,14,11,.5) 100%)}
+  .hero h1{text-shadow:0 2px 30px rgba(15,12,9,.5)}
+  .hero-stats{border-top-color:rgba(255,255,255,.45)}
+  .hero-stats .stat{border-inline-start-color:rgba(255,255,255,.45)}
+  .hero-stats .stat:nth-child(n+3){border-top-color:rgba(255,255,255,.45)}
+  .stat .num,.stat .lbl{text-shadow:0 1px 16px rgba(15,12,9,.55)}
+}
 </style>
 <link rel="canonical" href="https://cuunon9x.github.io/caolaufc/" />
 <meta property="og:type" content="website" />
