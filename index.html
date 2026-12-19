@@ -763,7 +763,6 @@ header.site.header-hidden{transform:translateY(-110%)}
 nav.main a::after{transition:transform .25s var(--ease);height:2px}
 nav.main a.active::after{transform:scaleX(1)}
 header.site.scrolled nav.main a.active{color:#000}
-.mobile-nav{display:none!important}
 header.site.scrolled .lang-btn,header.site.menu-open .lang-btn{color:#2b2925}
 header.site.scrolled .lang{background:rgba(20,17,12,.05);border-color:#ddd6c8}
 .lang-menu{animation:fadeSlide .22s var(--ease)}
@@ -780,48 +779,57 @@ main.lang-fade{opacity:.25;transform:translateY(4px)}
 .lightbox.open figure{animation:lbZoom .28s var(--ease)}
 @keyframes lbZoom{from{transform:scale(.97)}to{transform:none}}
 
-/* --- full-screen mobile menu --- */
-.menu-overlay{position:fixed;inset:0;z-index:85;background:var(--paper);
-  opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
-  transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;
-  display:none;flex-direction:column;overflow-y:auto;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.menu-overlay.open,.menu-overlay.closing{display:flex}
-.menu-overlay.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-body.menu-lock{overflow:hidden}
-/* top-aligned: header row, then nav right below it; the one calm gap
-   sits between the nav list and the quick-contact block (margin-top:auto) */
-.mo-top{display:flex;align-items:center;justify-content:space-between;flex:none;
-  padding-block:14px 0}
-.mo-top img{height:60px;width:auto}
-.mo-close{width:48px;height:48px;flex:none;border:1px solid #e8e3d8;border-radius:10px;
-  background:#fff;color:#1a1a1a;font-size:1.05rem;line-height:1;display:grid;place-items:center}
-.mo-nav{display:flex;flex-direction:column;flex:none;justify-content:flex-start;
-  padding-block:20px 24px}
-.mo-nav a{display:flex;align-items:baseline;gap:16px;min-height:60px;padding:12px 2px;
-  color:#1a1a1a;text-decoration:none;font-weight:700;font-size:1.5rem;line-height:1.35;
-  border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);
-  transition:opacity .25s var(--ease),transform .25s var(--ease),color .15s}
-.mo-nav a .mo-no{font-size:.8rem;font-weight:800;color:var(--tan);letter-spacing:.08em}
-.mo-nav a.active{color:var(--tan)}
-.mo-nav a.active .mo-no{color:#1a1a1a}
-.menu-overlay.open .mo-nav a{opacity:1;transform:none}
-.menu-overlay.open .mo-nav a:nth-child(1){transition-delay:0s}
-.menu-overlay.open .mo-nav a:nth-child(2){transition-delay:.04s}
-.menu-overlay.open .mo-nav a:nth-child(3){transition-delay:.08s}
-.menu-overlay.open .mo-nav a:nth-child(4){transition-delay:.12s}
-.menu-overlay.open .mo-nav a:nth-child(5){transition-delay:.16s}
-.menu-overlay.open .mo-nav a:nth-child(6){transition-delay:.2s}
-.mo-contact{flex:none;margin-top:auto;padding-block:18px 22px;border-top:1px solid var(--line)}
-.mo-contact .mo-label{font-size:.72rem;font-weight:800;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.mo-actions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
-.mo-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
-  padding:10px 8px;border-radius:6px;border:1px solid #cfc9bc;background:#fff;color:#161616;
-  font-weight:700;font-size:.92rem;text-decoration:none;text-align:center}
-.mo-actions a svg{width:18px;height:18px;flex:none}
-.mo-actions a.mo-primary{background:#161616;color:#fff;border-color:#161616}
+/* --- QMG-style mobile dropdown menu (Navbar.jsx pattern, black/ivory) ---
+   Panel hangs under the sticky header; closed = max-height 0 + opacity 0,
+   open = max-height 80vh + opacity 1 + overflow-y auto, 300ms transition. */
+.qmg-menu{display:none}
+.burger .ic-close{display:none}
+header.site.menu-open .burger .ic-open{display:none}
+header.site.menu-open .burger .ic-close{display:block}
+@media (max-width:1080px){
+  .qmg-menu{display:block;position:absolute;top:100%;inset-inline:0;z-index:65;
+    overflow:hidden;max-height:0;opacity:0;visibility:hidden;
+    transition:all .3s ease;box-shadow:0 18px 32px rgba(17,17,17,.14)}
+  .qmg-menu.open{max-height:80vh;overflow-y:auto;opacity:1;visibility:visible;
+    -webkit-overflow-scrolling:touch}
+  .qmg-inner{background:#fff;border-top:1px solid #f3f4f6;padding:12px 16px;
+    display:flex;flex-direction:column;gap:4px}
+  .qmg-item{display:block;padding:10px 16px;border-radius:8px;font-size:14px;
+    font-weight:500;line-height:1.45;color:#374151;text-decoration:none;
+    transition:all .2s ease}
+  .qmg-item:hover,.qmg-item:active{background:#f4f1ea;color:#161616}
+  .qmg-item.active{background:#161616;color:#fff}
+  .qmg-item .qmg-ic{width:18px;height:18px;margin-inline-end:8px;
+    vertical-align:-4px;flex:none}
+  .qmg-row{display:flex;align-items:stretch}
+  .qmg-row .qmg-item{flex:1;border-radius:0;
+    border-start-start-radius:8px;border-end-start-radius:8px}
+  .qmg-chev{padding:10px 12px;border:0;background:transparent;color:#6b7280;
+    border-radius:0;border-start-end-radius:8px;border-end-end-radius:8px;
+    display:grid;place-items:center;transition:all .2s ease}
+  .qmg-chev:hover,.qmg-chev:active{background:#f4f1ea;color:#161616}
+  .qmg-chev svg{width:16px;height:16px;transition:transform .25s ease}
+  .qmg-chev[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .qmg-subs{padding-inline-start:24px;display:flex;flex-direction:column;
+    gap:2px;margin:4px 0}
+  .qmg-subs[hidden]{display:none}
+  .qmg-sub{display:block;padding:8px 16px;border-radius:8px;font-size:12px;
+    font-weight:500;line-height:1.45;color:#4b5563;text-decoration:none;
+    transition:all .2s ease}
+  .qmg-sub:hover,.qmg-sub:active{background:#f4f1ea;color:#161616}
+  .qmg-sub.active{background:rgba(22,22,22,.08);color:#161616;font-weight:600}
+  .qmg-small{margin-top:8px;border-top:1px solid #f3f4f6;padding-top:8px;
+    display:flex;flex-direction:column;gap:4px}
+  .qmg-small a{display:block;padding:8px 16px;border-radius:8px;font-size:12px;
+    font-weight:500;line-height:1.45;color:#6b7280;text-decoration:none;
+    transition:all .2s ease}
+  .qmg-small a:hover,.qmg-small a:active{background:#f4f1ea;color:#161616}
+  .qmg-cta{margin-top:8px;display:flex;align-items:center;justify-content:center;
+    gap:8px;background:#161616;color:#fff;padding:10px;border-radius:999px;
+    font-weight:700;font-size:14px;line-height:1.45;text-decoration:none;
+    transition:background .2s ease}
+  .qmg-cta:hover,.qmg-cta:active{background:#33302b}
+}
 
 /* --- mobile sticky bottom action bar --- */
 .mobile-bar{display:none}
@@ -1097,7 +1105,7 @@ body.menu-lock{overflow:hidden}
 
 @media print{
   .js .rv,.js .rv-l,.js .rv-r{opacity:1!important;transform:none!important}
-  .mobile-bar,.menu-overlay,.float-wa,.back-top{display:none!important}
+  .mobile-bar,.qmg-menu,.float-wa,.back-top{display:none!important}
   .legal-list{display:block!important}
   .gallery .g-item{display:block!important}
 }
@@ -1106,9 +1114,8 @@ body.menu-lock{overflow:hidden}
   .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none}
   .js .rv.in,.js .rv-l.in,.js .rv-r.in{animation:none}
   .hero-bg img{animation:none}
-  .menu-overlay,.mo-nav a,.mobile-bar,.float-wa,.back-top,header.site{transition:none}
+  .qmg-menu,.qmg-chev svg,.mobile-bar,.float-wa,.back-top,header.site{transition:none}
   .lightbox.open,.lightbox.open figure{animation:none}
-  .mo-nav a{opacity:1;transform:none}
   .lang-menu,details[open] .a{animation:none}
   main{transition:none}
 }
@@ -1142,6 +1149,11 @@ body.menu-lock{overflow:hidden}
 <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></g></symbol>
+<symbol id="i-process" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></g></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></g></symbol>
 </defs></svg>
 
@@ -1179,41 +1191,38 @@ body.menu-lock{overflow:hidden}
       <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
     </nav>
     <a class="btn btn-yellow header-cta" href="#contact" data-i18n="nav_quote">Nhận báo giá</a>
-    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="qmgMenu"><svg class="ic-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic-close" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-    <a href="#products" data-i18n="nav_products">Sản phẩm</a>
-    <a href="#story" data-i18n="nav_story">Câu chuyện</a>
-    <a href="#factory" data-i18n="nav_factory">Nhà máy</a>
-    <a href="#process" data-i18n="nav_process">Quy trình</a>
-    <a href="#about" data-i18n="nav_about">Giới thiệu</a>
-    <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
-    <a class="btn btn-yellow" href="#contact" data-i18n="nav_quote">Nhận báo giá</a>
-  </nav>
+  <div class="qmg-menu" id="qmgMenu" aria-hidden="true" inert>
+    <nav class="qmg-inner" id="mobileNav" aria-label="Mobile">
+      <a class="qmg-item active" href="#top" data-spy="top"><span data-i18n="nav_home">Trang Chủ</span></a>
+      <div class="qmg-acc">
+        <div class="qmg-row">
+          <a class="qmg-item" href="#products" data-spy="products"><svg class="qmg-ic" aria-hidden="true"><use href="#i-box"/></svg><span data-i18n="nav_products">Sản phẩm</span></a>
+          <button class="qmg-chev" id="qmgChev" type="button" aria-expanded="false" aria-controls="qmgSubs" aria-label="Sản phẩm"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="qmg-subs" id="qmgSubs" hidden>
+          <a class="qmg-sub" href="#grades" data-sub-grade="w240">W240</a>
+          <a class="qmg-sub" href="#grades" data-sub-grade="w320">W320</a>
+          <a class="qmg-sub" href="#grades" data-sub-grade="w450">W450</a>
+          <a class="qmg-sub" href="#grades" data-sub-grade="broken"><span data-i18n="nav_broken">Hạt vỡ</span></a>
+          <a class="qmg-sub" href="#grades" data-sub-grade="ssp">SSP</a>
+          <a class="qmg-sub" href="#grades" data-sub-grade="roasted"><span data-i18n="nav_roasted">Rang muối</span></a>
+        </div>
+      </div>
+      <a class="qmg-item" href="#story" data-spy="story"><svg class="qmg-ic" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav_story">Câu chuyện</span></a>
+      <a class="qmg-item" href="#factory" data-spy="factory"><svg class="qmg-ic" aria-hidden="true"><use href="#i-factory"/></svg><span data-i18n="nav_factory">Nhà máy</span></a>
+      <a class="qmg-item" href="#process" data-spy="process"><svg class="qmg-ic" aria-hidden="true"><use href="#i-process"/></svg><span data-i18n="nav_process">Quy trình</span></a>
+      <a class="qmg-item" href="#about" data-spy="about"><svg class="qmg-ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="nav_about">Giới thiệu</span></a>
+      <a class="qmg-item" href="#contact" data-spy="contact"><svg class="qmg-ic" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav_contact">Liên hệ</span></a>
+      <div class="qmg-small">
+        <a href="catalogue.pdf" download><span data-i18n="download_catalogue">Tải catalogue</span></a>
+        <a href="https://www.facebook.com/caolaufc/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <a class="qmg-cta" href="tel:+84932155039"><span data-i18n="nav_call">Gọi tư vấn ngay</span></a>
+    </nav>
+  </div>
 </header>
-
-<div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
-  <div class="wrap mo-top">
-    <img src="img01.webp" alt="Logo CAO LẦU FC — Import &amp; Export" />
-    <button class="mo-close" id="menuClose" type="button"><span aria-hidden="true">✕</span><span class="sr-only" data-i18n="aria_close">Đóng</span></button>
-  </div>
-  <nav class="wrap mo-nav" id="menuNav" aria-label="Mobile">
-    <a href="#products"><span class="mo-no">01</span><span data-i18n="nav_products">Sản phẩm</span></a>
-    <a href="#story"><span class="mo-no">02</span><span data-i18n="nav_story">Câu chuyện</span></a>
-    <a href="#factory"><span class="mo-no">03</span><span data-i18n="nav_factory">Nhà máy</span></a>
-    <a href="#process"><span class="mo-no">04</span><span data-i18n="nav_process">Quy trình</span></a>
-    <a href="#about"><span class="mo-no">05</span><span data-i18n="nav_about">Giới thiệu</span></a>
-    <a href="#contact"><span class="mo-no">06</span><span data-i18n="nav_contact">Liên hệ</span></a>
-  </nav>
-  <div class="wrap mo-contact">
-    <div class="mo-label" data-i18n="menu_contact">Liên hệ nhanh</div>
-    <div class="mo-actions">
-      <a class="mo-primary" href="#contact"><span data-i18n="nav_quote">Nhận báo giá</span></a>
-      <a href="https://wa.me/84932155039" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-      <a href="mailto:ntlam1229@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Email</span></a>
-    </div>
-  </div>
-</div>
 
 <main id="top">
 <!-- HERO -->
@@ -1804,7 +1813,7 @@ vi:{
   f_note:"Form mở ứng dụng WhatsApp/email của bạn với nội dung soạn sẵn — thông tin không được lưu trên trang này.",
   f_required:"Vui lòng nhập họ tên để chúng tôi tiện xưng hô khi phản hồi.",
   f_other:"Khác / OEM — nhãn riêng",
-  back_top:"Về đầu trang",show_more:"Xem thêm ảnh",show_less:"Thu gọn",legal_info:"Thông tin pháp lý",menu_contact:"Liên hệ nhanh",
+  back_top:"Về đầu trang",show_more:"Xem thêm ảnh",show_less:"Thu gọn",legal_info:"Thông tin pháp lý",menu_contact:"Liên hệ nhanh",nav_home:"Trang Chủ",nav_call:"Gọi tư vấn ngay",nav_broken:"Hạt vỡ",nav_roasted:"Rang muối",
   foot_links:"Liên kết nhanh",foot_contact:"Liên hệ",foot_packing:"Đóng gói & đặt hàng",
   foot_reels:"Reel nhà máy trên Facebook",foot_rights:"Bảo lưu mọi quyền.",
   foot_retail:"Bếp Phèn Food là dòng bán lẻ & quà tặng của Cao Lầu FC.",
@@ -1928,7 +1937,7 @@ en:{
   f_note:"This form opens your WhatsApp/email app with a pre-composed message — nothing is stored on this page.",
   f_required:"Please enter your name so we know how to address you.",
   f_other:"Other / OEM — Private Label",
-  back_top:"Back to top",show_more:"Show more photos",show_less:"Show less",legal_info:"Legal information",menu_contact:"Quick contact",
+  back_top:"Back to top",show_more:"Show more photos",show_less:"Show less",legal_info:"Legal information",menu_contact:"Quick contact",nav_home:"Home",nav_call:"Call for advice",nav_broken:"Broken",nav_roasted:"Roasted salted",
   foot_links:"Quick links",foot_contact:"Contact",foot_packing:"Packing & ordering",
   foot_reels:"Factory reels on Facebook",foot_rights:"All rights reserved.",
   foot_retail:"Bep Phen Food is the retail & gift line of Cao Lau FC.",
@@ -2052,7 +2061,7 @@ zh:{
   f_note:"此表单会打开您的 WhatsApp/电子邮件应用并预填内容——本页不会保存任何信息。",
   f_required:"请输入您的姓名，以便我们在回复时称呼您。",
   f_other:"其他 / OEM——自有品牌",
-  back_top:"返回顶部",show_more:"查看更多照片",show_less:"收起",legal_info:"法律信息",menu_contact:"快速联系",
+  back_top:"返回顶部",show_more:"查看更多照片",show_less:"收起",legal_info:"法律信息",menu_contact:"快速联系",nav_home:"首页",nav_call:"立即致电咨询",nav_broken:"碎仁",nav_roasted:"盐焗",
   foot_links:"快速链接",foot_contact:"联系我们",foot_packing:"包装与订购",
   foot_reels:"Facebook 上的工厂视频",foot_rights:"版权所有。",
   foot_retail:"Bếp Phèn Food 是 Cao Lầu FC 的零售与礼盒产品线。",
@@ -2176,7 +2185,7 @@ ja:{
   f_note:"このフォームは、作成済みメッセージでWhatsApp／メールアプリを開きます——このページに情報は保存されません。",
   f_required:"返信時のお呼び方のため、お名前をご入力ください。",
   f_other:"その他 / OEM——プライベートブランド",
-  back_top:"トップへ戻る",show_more:"写真をもっと見る",show_less:"折りたたむ",legal_info:"法人情報",menu_contact:"クイック連絡先",
+  back_top:"トップへ戻る",show_more:"写真をもっと見る",show_less:"折りたたむ",legal_info:"法人情報",menu_contact:"クイック連絡先",nav_home:"ホーム",nav_call:"今すぐ電話で相談",nav_broken:"ブロークン",nav_roasted:"塩味ロースト",
   foot_links:"クイックリンク",foot_contact:"お問い合わせ",foot_packing:"包装・ご注文",
   foot_reels:"Facebookの工場動画",foot_rights:"無断転載を禁じます。",
   foot_retail:"Bếp Phèn Food は Cao Lầu FC の小売・ギフトラインです。",
@@ -2300,7 +2309,7 @@ ar:{
   f_note:"يفتح هذا النموذج تطبيق WhatsApp/البريد الإلكتروني لديكم مع رسالة مجهّزة مسبقًا — لا تُحفظ أي معلومات في هذه الصفحة.",
   f_required:"يرجى إدخال اسمكم حتى نعرف كيف نخاطبكم عند الرد.",
   f_other:"أخرى / OEM — علامة خاصة",
-  back_top:"العودة إلى الأعلى",show_more:"عرض المزيد من الصور",show_less:"عرض أقل",legal_info:"المعلومات القانونية",menu_contact:"تواصل سريع",
+  back_top:"العودة إلى الأعلى",show_more:"عرض المزيد من الصور",show_less:"عرض أقل",legal_info:"المعلومات القانونية",menu_contact:"تواصل سريع",nav_home:"الرئيسية",nav_call:"اتصل للاستشارة الآن",nav_broken:"قطع مكسّرة",nav_roasted:"محمّص مملّح",
   foot_links:"روابط سريعة",foot_contact:"التواصل",foot_packing:"التعبئة والطلب",
   foot_reels:"فيديوهات المصنع على فيسبوك",foot_rights:"جميع الحقوق محفوظة.",
   foot_retail:"Bếp Phèn Food هو خط التجزئة والهدايا التابع لـ Cao Lầu FC.",
@@ -2484,6 +2493,15 @@ function prefillQuote(id, label){
     $("#fName").focus({preventScroll:true});
   }, reduced ? 60 : 650);
 }
+window.__caoSetGrade = function(id){
+  var g = GRADES.filter(function(x){ return x.id === id; })[0];
+  if(!g) return;
+  $("#fProduct").value = id;
+  var msg = $("#fMsg");
+  if(!msg.value.trim() || msg.value === autoMsg){
+    autoGradeId = id; autoMsg = t("msg_interest")(gradeCode(g)); msg.value = autoMsg;
+  }
+};
 $all("[data-grade]").forEach(function(b){
   b.addEventListener("click", function(){
     var id = b.getAttribute("data-grade");
@@ -2517,6 +2535,7 @@ function applyLang(next){
   $("#mainNav").setAttribute("aria-label", t("aria_main_nav"));
   $("#mobileNav").setAttribute("aria-label", t("aria_mobile_nav"));
   $("#burger").setAttribute("aria-label", t("aria_menu"));
+  $("#qmgChev").setAttribute("aria-label", t("nav_products"));
   $("#floatWa").setAttribute("aria-label", t("aria_wa_float"));
   $("#lightbox").setAttribute("aria-label", t("aria_lightbox"));
   $("#lbClose").setAttribute("aria-label", t("aria_close"));
@@ -2592,17 +2611,7 @@ $("#sendMail").addEventListener("click", function(){
     "&body=" + encodeURIComponent(composeMessage());
 });
 
-var header = $("#header"), burger = $("#burger");
-burger.addEventListener("click", function(){
-  var open = header.classList.toggle("menu-open");
-  burger.setAttribute("aria-expanded", open);
-});
-$all("#mobileNav a").forEach(function(a){
-  a.addEventListener("click", function(){
-    header.classList.remove("menu-open");
-    burger.setAttribute("aria-expanded","false");
-  });
-});
+var header = $("#header");
 
 /* ---------- lightbox ---------- */
 var lightbox = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
@@ -2735,7 +2744,7 @@ applyLang(I18N[savedLang] ? savedLang : "vi");
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function $(s){ return document.querySelector(s); }
 function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
-var header = $("#header"), burger = $("#burger"), overlay = $("#menuOverlay");
+var header = $("#header"), burger = $("#burger"), panel = $("#qmgMenu");
 
 /* language selector lives in the sticky header on mobile/tablet */
 var langBox = $("#langBox"), topWrap = $(".topbar .wrap"), headerBar = $("header.site .bar");
@@ -2789,47 +2798,55 @@ document.addEventListener("animationend", function(e){
   }
 });
 
-/* ---------- full-screen mobile menu ---------- */
+/* ---------- QMG-style mobile dropdown menu ---------- */
 var menuOpen = false;
-var menuCloseTimer = null;
 function setMenu(open){
-  if(menuCloseTimer){ clearTimeout(menuCloseTimer); menuCloseTimer = null; }
-  if(!open && menuOpen && !reduced){
-    overlay.classList.add("closing");
-    menuCloseTimer = setTimeout(function(){
-      overlay.classList.remove("closing"); menuCloseTimer = null;
-    }, 300);
-  } else {
-    overlay.classList.remove("closing");
-  }
   menuOpen = open;
-  overlay.classList.toggle("open", open);
-  overlay.setAttribute("aria-hidden", open ? "false" : "true");
-  if(open){ overlay.removeAttribute("inert"); } else { overlay.setAttribute("inert",""); }
-  document.body.classList.toggle("menu-lock", open);
+  panel.classList.toggle("open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  if(open){ panel.removeAttribute("inert"); } else { panel.setAttribute("inert",""); }
   header.classList.toggle("menu-open", open);
   header.classList.remove("header-hidden");
   burger.setAttribute("aria-expanded", open ? "true" : "false");
-  if(open){ $("#menuClose").focus({preventScroll: true}); }
   updateBar(); /* bottom bar + floating discs hide while the menu is open */
 }
 burger.addEventListener("click", function(){ setMenu(!menuOpen); });
-$("#menuClose").addEventListener("click", function(){
-  setMenu(false); burger.focus({preventScroll: true});
+/* Sản phẩm accordion (only one, so opening it closes any other state) */
+var qmgChev = $("#qmgChev"), qmgSubs = $("#qmgSubs");
+qmgChev.addEventListener("click", function(){
+  var open = qmgSubs.hidden;
+  qmgSubs.hidden = !open;
+  qmgChev.setAttribute("aria-expanded", open ? "true" : "false");
 });
-$all("#menuNav a, .mo-actions a[href^='#']").forEach(function(a){
-  a.addEventListener("click", function(){ setMenu(false); });
+/* tapping any item closes the menu; grade subs also prefill the quote form */
+$all("#mobileNav a").forEach(function(a){
+  a.addEventListener("click", function(e){
+    var grade = a.getAttribute("data-sub-grade");
+    if(grade){
+      e.preventDefault();
+      $all("#mobileNav .qmg-sub").forEach(function(x){
+        x.classList.toggle("active", x === a);
+      });
+      if(window.__caoSetGrade) window.__caoSetGrade(grade);
+      setMenu(false);
+      document.getElementById("grades").scrollIntoView(
+        {behavior: reduced ? "auto" : "smooth"});
+      return;
+    }
+    setMenu(false);
+    if(a.getAttribute("href") === "#top"){
+      e.preventDefault();
+      window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    }
+  });
 });
 document.addEventListener("keydown", function(e){
-  if(!menuOpen) return;
-  if(e.key === "Escape"){ setMenu(false); burger.focus({preventScroll: true}); return; }
-  if(e.key === "Tab"){
-    var focusables = $all("#menuOverlay a[href], #menuOverlay button");
-    if(!focusables.length) return;
-    var first = focusables[0], last = focusables[focusables.length - 1];
-    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  if(menuOpen && e.key === "Escape"){
+    setMenu(false); burger.focus({preventScroll: true});
   }
+});
+document.addEventListener("click", function(e){
+  if(menuOpen && !header.contains(e.target)) setMenu(false);
 });
 window.addEventListener("resize", function(){
   placeLang();
@@ -2839,10 +2856,14 @@ window.addEventListener("resize", function(){
 /* ---------- scrollspy ---------- */
 var spyIds = ["products","story","factory","process","about","contact"];
 function setActive(id){
-  $all("#mainNav a, #menuNav a").forEach(function(a){
+  $all("#mainNav a").forEach(function(a){
     a.classList.toggle("active", a.getAttribute("href") === "#" + id);
   });
+  $all("#mobileNav a[data-spy]").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("data-spy") === id);
+  });
 }
+setActive("top");
 if("IntersectionObserver" in window){
   var spy = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
@@ -2907,6 +2928,8 @@ if(window.visualViewport){
 }
 function onScrollV10(){
   var y = window.scrollY, dy = y - lastY;
+  var firstSec = document.getElementById("products");
+  if(firstSec && y < firstSec.offsetTop - window.innerHeight * 0.45) setActive("top");
   if(!reduced && !menuOpen){
     if(y > 520 && dy > 6) header.classList.add("header-hidden");
     else if(dy < -4 || y <= 520) header.classList.remove("header-hidden");
