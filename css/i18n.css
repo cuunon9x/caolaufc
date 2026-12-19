@@ -60,6 +60,20 @@ body:has(header.site.menu-open) .lang-btn{color:#2b2925}
 
 /* RTL mirroring */
 [dir="rtl"] nav.main a::after{transform-origin:right}
+/* hero copy sits on the right in RTL, so the dark shade must follow it */
+[dir="rtl"] .hero-shade{background:linear-gradient(270deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.34) 46%,rgba(10,10,10,.08) 78%),linear-gradient(180deg,rgba(17,17,17,.30) 0%,rgba(17,17,17,.10) 34%,rgba(10,10,10,.82) 84%,rgba(10,10,10,.94) 100%)}
+/* Arabic body leading (1.92) inflates the language pill past the topbar */
+html[lang="ar"] .lang-btn{min-height:40px;padding:4px 12px;line-height:1.5}
+/* Latin stat values (HACCP · ISO 22000:2018) stay one LTR run, sized to fit */
+[dir="rtl"] .stat .num{direction:ltr;unicode-bidi:isolate;text-align:right;
+  font-size:clamp(1.35rem,2.7vw,2rem)}
+/* marquee gap belongs on the inline-end side so the RTL loop stays seamless */
+[dir="rtl"] .marquee-track .seq{padding-right:0;padding-inline-end:34px}
+@media (max-width:760px){[dir="rtl"] .marquee-track .seq{padding-inline-end:22px}
+  [dir="rtl"] .stat .num{font-size:1.22rem}}
+/* non-arrow button icons nudge toward the reading direction on hover */
+[dir="rtl"] .btn:hover svg{transform:translateX(-4px)}
+[dir="rtl"] .btn:hover svg:has(use[href="#i-arrow"]){transform:scaleX(-1) translateX(4px)}
 [dir="rtl"] .orchard-shade{background:linear-gradient(270deg,rgba(20,17,13,.74) 0%,rgba(20,17,13,.44) 52%,rgba(20,17,13,.1) 100%)}
 [dir="rtl"] .foot-links a:hover{transform:translateX(-4px)}
 [dir="rtl"] .btn svg:has(use[href="#i-arrow"]),[dir="rtl"] .quote-link svg{transform:scaleX(-1)}
