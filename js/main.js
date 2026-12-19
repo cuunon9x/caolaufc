@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   Promise.all([
-    fetch("data/i18n.json").then(function (r) { return r.json(); }),
-    fetch("data/content.json").then(function (r) { return r.json(); })
+    fetch("data/i18n.json?v=20261219").then(function (r) { return r.json(); }),
+    fetch("data/content.json?v=20261219").then(function (r) { return r.json(); })
   ]).then(function (res) {
     var I18N = res[0];
     var GRADES = res[1].grades;
