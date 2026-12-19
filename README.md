@@ -4,7 +4,7 @@ Trang giới thiệu 5 ngôn ngữ (Việt · English · 中文 · 日本語 · 
 
 - Website: https://caolaufc.com/
 - Facebook: https://www.facebook.com/caolaufc/
-- Liên hệ: Nguyễn Thành Lâm — 093 215 50 39 — ntlam1229@gmail.com
+- Liên hệ: Nguyễn Trường Lâm — 093 215 50 39 — ntlam1229@gmail.com
 
 Trang tĩnh, không backend; form báo giá gửi qua WhatsApp/email.
 
