@@ -115,7 +115,7 @@ window.addEventListener("resize", function(){
 });
 
 /* ---------- scrollspy ---------- */
-var spyIds = ["products","story","factory","process","about","contact"];
+var spyIds = ["certificates","products","story","factory","process","about","contact"];
 function setActive(id){
   $all("#mainNav a").forEach(function(a){
     a.classList.toggle("active", a.getAttribute("href") === "#" + id);
