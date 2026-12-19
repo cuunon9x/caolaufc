@@ -2,7 +2,7 @@
    One icon format everywhere: cream disc, brass-gold outline, black glyph,
    round caps/joins, one stroke weight. Framed controls (language pill,
    burger) carry the gold outline on the frame with black glyphs inside. */
-:root{--gold:#b8923a;--icon-bg:#f7f2e7;--icon-ink:#161616}
+:root{--gold:#161616;--icon-bg:#ffffff;--icon-ink:#161616}
 
 /* --- 1) logo sinks into the header: whenever the header carries a fill
        (scrolled / menu open) it is solid white, matching the badge
